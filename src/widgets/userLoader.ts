@@ -89,6 +89,27 @@ module.exports = {
 };
 `;
 
+/** Localize the generated sample's UI strings without introducing runtime dependencies. */
+function localizedDemoTemplate(): string {
+  const keys = [
+    "示例时钟与问候",
+    "展示动态走动的当前时间与温馨问候语（自定义组件示例）",
+    "欢迎使用 Home Pages",
+    "刷新问候",
+    "今天也要元气满满！",
+    "保持专注，创造价值",
+    "千里之行，始于足下",
+    "享受当下的宁静与思考",
+    "卡片上方显示的文本",
+    "显示秒数",
+    "是否在时钟末尾显示秒数",
+    "问候语"
+  ] as const;
+  let script = DEMO_WIDGET_TEMPLATE;
+  for (const key of keys) script = script.split(JSON.stringify(key)).join(JSON.stringify(translateUi(key)));
+  return script;
+}
+
 /** 执行并验证一个用户组件脚本，返回标准的 WidgetDefinition */
 export async function evaluateWidgetScript(
   source: string,
@@ -582,7 +603,7 @@ export class CustomWidgetManager {
     }
 
     try {
-      const createdFile = await vault.create(targetPath, DEMO_WIDGET_TEMPLATE);
+      const createdFile = await vault.create(targetPath, localizedDemoTemplate());
       new Notice(translateUi("已创建示例组件：{path}", { path: targetPath }));
       await this.loadFile(createdFile, true);
       const leaf = this.plugin.app.workspace.getLeaf(false);

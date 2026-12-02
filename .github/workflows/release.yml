@@ -1,7 +1,10 @@
 name: Build, attest, and publish release
 
 on:
+  workflow_dispatch:
   push:
+    branches: [main]
+    paths: [manifest.json]
     tags:
       - "v*"
       - "[0-9]*"
@@ -19,6 +22,7 @@ concurrency:
 jobs:
   release:
     name: Build and attest release assets
+    if: github.event_name != 'workflow_dispatch' || github.ref == 'refs/heads/main'
     runs-on: ubuntu-latest
 
     steps:
@@ -34,11 +38,13 @@ jobs:
       - name: Install dependencies
         run: npm ci
 
-      - name: Verify tag and manifest versions
+      - name: Resolve release version
+        id: version
         env:
-          RELEASE_TAG: ${{ github.ref_name }}
+          REF_NAME: ${{ github.ref_name }}
+          REF_TYPE: ${{ github.ref_type }}
         run: |
-          node -e "const manifest=require('./manifest.json'); const tag=process.env.RELEASE_TAG.replace(/^v/, ''); if (manifest.version !== tag) { console.error('Tag version ' + tag + ' does not match manifest version ' + manifest.version); process.exit(1); }"
+          node -e "const fs=require('fs'); const version=require('./manifest.json').version; const tag=process.env.REF_TYPE==='tag'?process.env.REF_NAME:version; if(tag.replace(/^v/,'')!==version) throw Error('Tag and manifest versions differ'); fs.appendFileSync(process.env.GITHUB_OUTPUT, 'tag='+tag+'\n');"
 
       - name: Lint plugin source
         run: npm run lint
@@ -46,6 +52,10 @@ jobs:
       - name: Build plugin
         run: npm run build
 
+      - name: Run tests
+        run: |
+          node scripts/test-i18n.mjs
+          npm test
       - name: Generate build provenance attestations
         uses: actions/attest@v4
         with:
@@ -57,13 +67,13 @@ jobs:
       - name: Create or update GitHub release
         env:
           GH_TOKEN: ${{ github.token }}
-          RELEASE_TAG: ${{ github.ref_name }}
+          RELEASE_TAG: ${{ steps.version.outputs.tag }}
         run: |
           set -euo pipefail
           if ! gh release view "$RELEASE_TAG" --repo "$GITHUB_REPOSITORY" >/dev/null 2>&1; then
             gh release create "$RELEASE_TAG" \
               --repo "$GITHUB_REPOSITORY" \
-              --verify-tag \
+              --target "$GITHUB_SHA" \
               --title "Home Pages ${RELEASE_TAG}" \
               --generate-notes
           fi

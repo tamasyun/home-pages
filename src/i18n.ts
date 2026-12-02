@@ -3106,6 +3106,50 @@ const messages = {
   "今日 {today} · 本周 {week}{pending}": {
     "ja": "今日 {today}・今週 {week}{pending}",
     "en": "Today {today} · This week {week}{pending}"
+  },
+  "示例时钟与问候": {
+    "ja": "サンプル時計と挨拶",
+    "en": "Demo clock and greeting"
+  },
+  "展示动态走动的当前时间与温馨问候语（自定义组件示例）": {
+    "ja": "現在時刻と挨拶を表示するカスタムウィジェットのサンプル",
+    "en": "Custom widget example displaying current time and a greeting"
+  },
+  "欢迎使用 Home Pages": {
+    "ja": "Home Pagesへようこそ",
+    "en": "Welcome to Home Pages"
+  },
+  "刷新问候": {
+    "ja": "挨拶を更新",
+    "en": "Refresh greeting"
+  },
+  "今天也要元气满满！": {
+    "ja": "今日も元気に過ごしましょう。",
+    "en": "Have a great day!"
+  },
+  "保持专注，创造价值": {
+    "ja": "集中して価値を生み出そう。",
+    "en": "Stay focused and create value."
+  },
+  "千里之行，始于足下": {
+    "ja": "千里の道も一歩から。",
+    "en": "A journey of a thousand miles begins with a single step."
+  },
+  "享受当下的宁静与思考": {
+    "ja": "今この瞬間の静けさと思考を大切に。",
+    "en": "Enjoy this moment of quiet reflection."
+  },
+  "卡片上方显示的文本": {
+    "ja": "カード上部に表示するテキスト",
+    "en": "Text at the top of the card"
+  },
+  "显示秒数": {
+    "ja": "秒を表示",
+    "en": "Show seconds"
+  },
+  "是否在时钟末尾显示秒数": {
+    "ja": "時計に秒を表示するかどうか",
+    "en": "Whether to display seconds"
   }
 } as const;
 
@@ -3119,5 +3163,5 @@ export function translateForLanguage(languageCode: string, key: MessageKey, para
 }
 
 export function translate(key: MessageKey, params: Params = {}): string {
-  return translateForLanguage(typeof getLanguage === "function" ? getLanguage() : "zh", key, params);
+  return translateForLanguage(typeof getLanguage === "function" ? (getLanguage() || "en") : "zh", key, params);
 }

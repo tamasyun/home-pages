@@ -164,7 +164,7 @@ export class HomePagesSettingTab extends PluginSettingTab {
     new Setting(containerEl).setName(translateUi("页面")).setHeading();
     containerEl.createEl("p", { cls: "setting-item-description", text: translateUi("可以创建多个首页（例如“工作”“生活”），在首页顶部的标签栏切换。组件的添加、排序、尺寸与配置请在首页中点击“编辑布局”完成。") });
     for (const page of settings.pages) {
-      const row = new Setting(containerEl).setName(page.name).setDesc(translateUi("{count} 个组件{active}", { count: page.widgets.length, active: page.id === settings.activePageId ? translateUi(" · 当前") : "" }));
+      const row = new Setting(containerEl).setName(page.name === "首页" ? translateUi("首页") : page.name).setDesc(translateUi("{count} 个组件{active}", { count: page.widgets.length, active: page.id === settings.activePageId ? translateUi(" · 当前") : "" }));
       row.addButton((button) => button.setButtonText(translateUi("重命名")).onClick(() => {
         new PromptModal(this.app, { title: translateUi("重命名页面"), value: page.name }, async (value) => {
           page.name = value;
