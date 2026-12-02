@@ -1,4 +1,4 @@
-import { translate as translateUi } from "../i18n";
+import { translate as translateUiranslateUi } from "../i18n";
 import { App, Notice, Setting, TFile, normalizePath, setIcon } from "obsidian";
 import { formatRelativeTime, todayIso } from "../utils/date";
 import { findCommandId, readJsonFile, readPluginData, resourceUrl, runCommand } from "../utils/plugins";
@@ -198,7 +198,7 @@ export async function loadDuoweiInbox(app: App, config: WechatConfig): Promise<W
     const text = (optionText(fields.content ? record.values[fields.content.id] : undefined, fields.content)
       || optionText(fields.transcript ? record.values[fields.transcript.id] : undefined, fields.transcript)
       || optionText(fields.title ? record.values[fields.title.id] : undefined, fields.title)
-      || (attachments.length > 0 ? `[${KIND_META[kind]?.label ?? "附件"}]` : "（空消息）")).replace(/\s+/g, " ").slice(0, 200);
+      || (attachments.length > 0 ? `[${KIND_META[kind]?.label ?? translateUi("附件")}]` : "（空消息）")).replace(/\s+/g, " ").slice(0, 200);
     items.push({
       key: record.id,
       kind,
@@ -314,7 +314,7 @@ function summarize(journal: Journal): string {
   const message = journal.message ?? {};
   const text = (message.content ?? "").trim() || (message.transcript ?? "").trim() || (message.title ?? "").trim();
   if (text) return text.replace(/\s+/g, " ").slice(0, 200);
-  const kinds = (journal.attachments ?? []).map((attachment) => KIND_META[attachment.kind ?? ""]?.label ?? attachment.kind ?? "附件");
+  const kinds = (journal.attachments ?? []).map((attachment) => KIND_META[attachment.kind ?? ""]?.label ?? attachment.kind ?? translateUi("附件"));
   return kinds.length > 0 ? `[${kinds.join(" / ")}]` : translateUi("（空消息）");
 }
 
@@ -332,7 +332,7 @@ async function countWechat2obPending(app: App, settings: Wechat2obSettings): Pro
   for (const record of doc.records) {
     const value = record.values[statusId];
     const values = Array.isArray(value) ? value : [value];
-    if (values.some((item) => item === translateUi("待整理") || (pendingOption && item === pendingOption))) pending += 1;
+    if (values.some((item) => item === "待整理" || (pendingOption && item === pendingOption))) pending += 1;
   }
   return { pending, tablePath };
 }
@@ -484,11 +484,11 @@ export const wechatWidget: WidgetDefinition<WechatConfig> = {
       return;
     }
     const api = data.source === "duowei" ? duoweiApi(app, config.duoweiPluginId) : null;
-    ctx.setSubtitle(`今日 ${data.today} · 本周 ${data.week}${data.pending !== null ? ` · 待整理 ${data.pending}` : ""}`);
+    ctx.setSubtitle(translateUi("今日 {today} · 本周 {week}{pending}", { today: data.today, week: data.week, pending: data.pending !== null ? translateUi(" · 待整理 {count}", { count: data.pending }) : "" }));
     if (data.source === "wechat2ob") {
       const noteFile = app.vault.getAbstractFileByPath(normalizePath(data.todayNotePath));
       if (noteFile instanceof TFile) ctx.addHeaderAction("calendar-days", translateUi("打开今日收件笔记（{path}）", { path: data.todayNotePath }), (event) => void ctx.openPath(data.todayNotePath, { event }));
-      ctx.addHeaderAction("inbox", "打开收件箱", () => runWechat2obCommand(ctx, "open-inbox", ["打开收件箱", "inbox"]));
+      ctx.addHeaderAction("inbox", translateUi("打开收件箱"), () => runWechat2obCommand(ctx, "open-inbox", ["打开收件箱", "inbox"]));
     }
     if (data.tablePath && app.vault.getAbstractFileByPath(normalizePath(data.tablePath)) instanceof TFile) {
       ctx.addHeaderAction("table-2", translateUi("打开收件箱表格（{path}）", { path: data.tablePath }), (event) => {

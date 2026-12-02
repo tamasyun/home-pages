@@ -1,4 +1,4 @@
-import { translate as translateUi } from "../i18n";
+import { translate as translateUiranslateUi } from "../i18n";
 import { Component, MarkdownRenderer, Setting, TFile, setIcon } from "obsidian";
 import { formatRelativeTime } from "../utils/date";
 import { bindInternalLinks, isAnyPluginEnabled } from "../utils/plugins";
@@ -378,7 +378,7 @@ export const duoweiWidget: WidgetDefinition<DuoweiConfig> = {
     } else {
       filterSetting.addText((text) => text.setValue(config.filterValue).onChange((value) => ctx.update({ filterValue: value.trim() })));
     }
-    fieldDropdown("日期字段", "配合下方日期范围，可做“今日日程”“本周到期”。", "dateField", (field) => ["date", "dateTime", "createdTime", "updatedTime", "text"].includes(field.type));
+    fieldDropdown(translateUi("日期字段"), translateUi("配合下方日期范围，可做“今日日程”“本周到期”。"), "dateField", (field) => ["date", "dateTime", "createdTime", "updatedTime", "text"].includes(field.type));
     new Setting(container).setName(translateUi("日期范围"))
       .addDropdown((dropdown) => dropdown
         .addOptions({ all: translateUi("全部"), today: translateUi("今天"), week: translateUi("未来 7 天"), upcoming: translateUi("今天及以后"), overdue: translateUi("已过期") })

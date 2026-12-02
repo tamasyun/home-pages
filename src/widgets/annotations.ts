@@ -1,4 +1,4 @@
-import { translate as translateUi } from "../i18n";
+import { translate as translateUiranslateUi } from "../i18n";
 import { App, Notice, Setting, normalizePath, setIcon } from "obsidian";
 import { formatRelativeTime } from "../utils/date";
 import { basenameOf } from "../utils/vault";
@@ -214,7 +214,7 @@ export async function loadAnnotations(app: App, config: AnnotationsConfig): Prom
       }
     }
     if (!text && cardPath) text = basenameOf(cardPath);
-    if (!text) text = `${TYPE_META[type].label}批注`;
+    if (!text) text = translateUi("{label}批注", { label: TYPE_META[type].label });
     items.push({
       key,
       type,
@@ -338,8 +338,8 @@ function openQuestion(ctx: WidgetContext<AnnotationsConfig>, questionId: string)
 
 function openQuestionAction(ctx: WidgetContext<AnnotationsConfig>, action: "new" | "review"): void {
   const names = action === "new"
-    ? ["新建题目", translateUi("新增题目"), "create question", "add question"]
-    : [translateUi("开始今日复习"), "独立复习", "复习题库", "review questions"];
+    ? ["新建题目", "新增题目", "create question", "add question"]
+    : ["开始今日复习", "独立复习", "复习题库", "review questions"];
   const id = findCommandId(ctx.app, { pluginId: ctx.config.pluginId, nameIncludes: names })
     ?? findCommandId(ctx.app, { nameIncludes: names });
   if (id && runCommand(ctx.app, id)) return;

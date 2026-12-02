@@ -1,4 +1,4 @@
-import { translate as translateUi } from "../i18n";
+import { translate as translateUiranslateUi } from "../i18n";
 import { App, Notice, Setting, TFile, setIcon } from "obsidian";
 import { formatRelativeTime } from "../utils/date";
 import { findCommandId, runCommand } from "../utils/plugins";
@@ -189,7 +189,7 @@ async function loadWechatJournalInsights(ctx: WidgetContext<InsightsConfig>): Pr
     source: "wechat",
     title: item.text,
     summary: item.notePath ? item.notePath.replace(/\.md$/i, "") : "",
-    labels: [item.attachments.length > 0 ? item.attachments.length + " 个附件" : ""].filter(Boolean),
+    labels: [item.attachments.length > 0 ? translateUi("{count} 个附件", { count: item.attachments.length }) : ""].filter(Boolean),
     time: item.receivedAt,
     rank: 2,
     sortValue: -item.receivedAt,
@@ -222,7 +222,7 @@ function annotationConfig(config: InsightsConfig): AnnotationsConfig {
 function openAnnotationCenter(ctx: WidgetContext<InsightsConfig>): void {
   const options = { pluginId: ctx.config.annotationPluginId, nameIncludes: ["annotation center", "批注中心"] };
   const id = findCommandId(ctx.app, options) ?? findCommandId(ctx.app, { nameIncludes: options.nameIncludes });
-  if (!id || !runCommand(ctx.app, id)) new Notice("未找到批注中心命令，请确认手写批注插件已启用");
+  if (!id || !runCommand(ctx.app, id)) new Notice(translateUi("未找到批注中心命令，请确认手写批注插件已启用"));
 }
 
 async function loadAnnotationInsights(ctx: WidgetContext<InsightsConfig>): Promise<SourceResult> {
@@ -271,7 +271,7 @@ function loadWechatInsights(ctx: WidgetContext<InsightsConfig>, doc: DuoweiDoc |
     items.push({
       id: "wechat:" + record.id,
       source: "wechat",
-      title: (fields.title ? valueText(fields.title, record.values[fields.title.id]) : "") || content || "微信消息",
+      title: (fields.title ? valueText(fields.title, record.values[fields.title.id]) : "") || content || translateUi("微信消息"),
       summary: transcript || content,
       labels: [
         fields.type ? valueText(fields.type, record.values[fields.type.id]) : "",
@@ -295,7 +295,7 @@ function runWechatCommand(ctx: WidgetContext<InsightsConfig>, command: "sync" | 
   if (runCommand(ctx.app, "wechat2ob:" + command)) return;
   const names = command === "sync" ? ["立即同步微信消息", "同步微信"] : ["打开收件箱", "open inbox"];
   const id = findCommandId(ctx.app, { pluginId: "wechat2ob", nameIncludes: names });
-  if (!id || !runCommand(ctx.app, id)) new Notice("未找到 WeChat2Ob 命令，请确认插件已启用");
+  if (!id || !runCommand(ctx.app, id)) new Notice(translateUi("未找到 WeChat2Ob 命令，请确认插件已启用"));
 }
 
 function renderStat(container: HTMLElement, source: ItemSource, value: number, suffix = ""): HTMLElement {
@@ -342,20 +342,20 @@ export const insightsWidget: WidgetDefinition<InsightsConfig> = {
     };
     const enabled = (["duowei", "annotations", "wechat"] as ItemSource[]).filter((source) => sourceEnabled(config, source));
     const ready = enabled.filter((source) => results[source].ready).length;
-    ctx.setSubtitle(ready + "/" + enabled.length + " 个来源就绪");
+    ctx.setSubtitle(translateUi("{ready}/{total} 个来源就绪", { ready, total: enabled.length }));
     ctx.registerInterval(() => ctx.rerender(), 5 * 60 * 1000);
 
     const wrap = body.createDiv({ cls: "hp-insights" });
     const stats = wrap.createDiv({ cls: "hp-insight-stats" });
     for (const source of enabled) {
-      const suffix = source === "annotations" && results.annotations.due ? " · " + results.annotations.due + " 待复习" : "";
+      const suffix = source === "annotations" && results.annotations.due ? translateUi(" · {count} 待复习", { count: results.annotations.due }) : "";
       const tile = renderStat(stats, source, results[source].total, suffix);
       tile.toggleClass("is-active", config.source === source);
       tile.addEventListener("click", () => void ctx.saveConfig({ source: config.source === source ? "all" : source }).then(() => ctx.rerender()));
     }
 
     const toolbar = wrap.createDiv({ cls: "hp-insight-toolbar" });
-    const all = toolbar.createEl("button", { cls: "hp-pill" + (config.source === "all" ? " is-active" : ""), text: "全部重点", attr: { type: "button" } });
+    const all = toolbar.createEl("button", { cls: "hp-pill" + (config.source === "all" ? " is-active" : ""), text: translateUi("全部重点"), attr: { type: "button" } });
     all.addEventListener("click", () => void ctx.saveConfig({ source: "all" }).then(() => ctx.rerender()));
     if (config.showWechat) {
       const sync = toolbar.createEl("button", { cls: "hp-pill", text: translateUi("同步微信"), attr: { type: "button" } });
@@ -373,7 +373,7 @@ export const insightsWidget: WidgetDefinition<InsightsConfig> = {
     const list = wrap.createDiv({ cls: "hp-insight-list" });
     if (items.length === 0) {
       const missing = enabled.filter((source) => !results[source].ready).map((source) => SOURCE_META[source].label);
-      list.createDiv({ cls: "hp-empty", text: missing.length ? "暂无信息；未就绪：" + missing.join("、") : translateUi("当前没有需要关注的信息") });
+      list.createDiv({ cls: "hp-empty", text: missing.length ? translateUi("暂无信息；未就绪：") + missing.join("、") : translateUi("当前没有需要关注的信息") });
       return;
     }
     for (const item of items) {

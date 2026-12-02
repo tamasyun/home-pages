@@ -1,4 +1,4 @@
-import { translate as t } from "../i18n";
+import { translate as translateUi } from "../i18n";
 import { App, Setting, TFile, setIcon } from "obsidian";
 import { dayOfYear } from "../utils/date";
 import { addPathSetting, addTextareaSetting } from "../ui/settingHelpers";
@@ -11,13 +11,13 @@ export interface QuoteConfig extends Record<string, unknown> {
 }
 
 const BUILTIN_QUOTES = [
-  "慢慢来，比较快。",
-  "种一棵树最好的时间是十年前，其次是现在。",
-  "日拱一卒，功不唐捐。",
-  "把简单的事做到极致，就是不简单。",
-  "不积跬步，无以至千里。",
-  "记录是为了更好地遗忘，也为了更好地记起。",
-  "今天也要好好生活呀。"
+  translateUi("慢慢来，比较快。"),
+  translateUi("种一棵树最好的时间是十年前，其次是现在。"),
+  translateUi("日拱一卒，功不唐捐。"),
+  translateUi("把简单的事做到极致，就是不简单。"),
+  translateUi("不积跬步，无以至千里。"),
+  translateUi("记录是为了更好地遗忘，也为了更好地记起。"),
+  translateUi("今天也要好好生活呀。")
 ];
 
 const DEFAULTS: QuoteConfig = { source: "", mode: "daily", quotes: [] };
@@ -39,14 +39,14 @@ async function loadQuotes(ctx: { app: App; config: QuoteConfig }): Promise<{ lin
       }
     }
   }
-  if (config.quotes.length > 0) return { lines: config.quotes, label: t("自定义语录") };
-  return { lines: BUILTIN_QUOTES, label: "内置语录" };
+  if (config.quotes.length > 0) return { lines: config.quotes, label: translateUi("自定义语录") };
+  return { lines: BUILTIN_QUOTES, label: translateUi("内置语录") };
 }
 
 export const quoteWidget: WidgetDefinition<QuoteConfig> = {
   kind: "quote",
-  name: t("每日一言"),
-  description: t("从指定笔记（一行一条）或自定义列表中每天挑一句。"),
+  name: translateUi("每日一言"),
+  description: translateUi("从指定笔记（一行一条）或自定义列表中每天挑一句。"),
   icon: "quote",
   accent: "#16a34a",
   defaultSize: { w: 4, h: 3 },
@@ -67,7 +67,7 @@ export const quoteWidget: WidgetDefinition<QuoteConfig> = {
     let index = ctx.config.mode === "random" ? Math.floor(Math.random() * lines.length) : dayOfYear() % lines.length;
     text.setText(lines[index]);
     const footer = wrap.createDiv({ cls: "hp-quote-footer" });
-    const shuffle = footer.createEl("button", { cls: "clickable-icon hp-quote-shuffle", attr: { "aria-label": t("换一条"), type: "button" } });
+    const shuffle = footer.createEl("button", { cls: "clickable-icon hp-quote-shuffle", attr: { "aria-label": translateUi("换一条"), type: "button" } });
     setIcon(shuffle, "shuffle");
     shuffle.addEventListener("click", () => {
       if (lines.length <= 1) return;
@@ -83,20 +83,20 @@ export const quoteWidget: WidgetDefinition<QuoteConfig> = {
   renderSettings(container, ctx) {
     const { config } = ctx;
     addPathSetting(container, ctx.app, {
-      name: t("语录来源笔记"),
-      desc: t("一行一条语录（列表符号会自动去掉）。留空则使用下方自定义语录或内置语录。"),
+      name: translateUi("语录来源笔记"),
+      desc: translateUi("一行一条语录（列表符号会自动去掉）。留空则使用下方自定义语录或内置语录。"),
       value: config.source,
       suggest: { files: true, extensions: ["md"] },
       onChange: (value) => ctx.update({ source: value })
     });
-    new Setting(container).setName(t("选取方式"))
+    new Setting(container).setName(translateUi("选取方式"))
       .addDropdown((dropdown) => dropdown
-        .addOptions({ daily: t("每天固定一条"), random: t("每次打开随机") })
+        .addOptions({ daily: translateUi("每天固定一条"), random: translateUi("每次打开随机") })
         .setValue(config.mode)
         .onChange((value) => ctx.update({ mode: value === "random" ? "random" : "daily" })));
     addTextareaSetting(container, {
-      name: t("自定义语录"),
-      desc: t("一行一条；来源笔记为空时使用。"),
+      name: translateUi("自定义语录"),
+      desc: translateUi("一行一条；来源笔记为空时使用。"),
       value: config.quotes.join("\n"),
       rows: 6,
       onChange: (value) => ctx.update({ quotes: toStringList(value, 500) })

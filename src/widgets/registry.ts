@@ -1,3 +1,4 @@
+import { translate as translateUiranslateUi } from "../i18n";
 import type { WidgetInstance, WidgetKind } from "../types";
 import { createId } from "../utils/id";
 import { annotationsWidget } from "./annotations";
@@ -110,6 +111,12 @@ export function normalizeWidgetConfig<C = Record<string, unknown>>(widget: Widge
 
 export function widgetDisplayTitle(widget: WidgetInstance): string {
   const custom = widget.title?.trim();
-  if (custom) return custom;
+  if (custom) {
+    // Only localize known upstream default titles; never modify persisted values.
+    const defaults: Record<string, string> = { hero: "欢迎回来", countdown: "产品发布", duowei: "待办与日程", annotations: "批注与复习", wechat: "微信收件", kanban: "今日任务看板" };
+    const original = defaults[widget.kind];
+    if (original && custom === original) return translateUi(original as Parameters<typeof translateUi>[0]);
+    return custom;
+  }
   return BY_KIND.get(widget.kind)?.name ?? widget.kind;
 }

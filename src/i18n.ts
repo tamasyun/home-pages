@@ -2826,14 +2826,298 @@ const messages = {
   "确定要彻底删除现有的 {count} 个自定义订阅源吗？此操作无法撤销。": {
     "ja": "既存のカスタム購読 {count} 件を完全に削除しますか？取り消せません。",
     "en": "Permanently delete all {count} custom subscriptions? This cannot be undone."
+  },
+  "欢迎回来": {
+    "ja": "おかえりなさい",
+    "en": "Welcome back"
+  },
+  "产品发布": {
+    "ja": "目標日",
+    "en": "Target date"
+  },
+  "今日任务看板": {
+    "ja": "今日のタスクボード",
+    "en": "Today's task board"
+  },
+  "早起": {
+    "ja": "早起き",
+    "en": "Wake up early"
+  },
+  "运动": {
+    "ja": "運動",
+    "en": "Exercise"
+  },
+  "阅读": {
+    "ja": "読書",
+    "en": "Read"
+  },
+  "复盘": {
+    "ja": "振り返り",
+    "en": "Reflect"
+  },
+  "慢慢来，比较快。": {
+    "ja": "焦らず進むことが、近道になる。",
+    "en": "Slow and steady is often faster."
+  },
+  "种一棵树最好的时间是十年前，其次是现在。": {
+    "ja": "木を植える最良の時期は10年前。次に良いのは今。",
+    "en": "The best time to plant a tree was ten years ago; the next best time is now."
+  },
+  "日拱一卒，功不唐捐。": {
+    "ja": "毎日の小さな努力は無駄にならない。",
+    "en": "Small daily efforts are never wasted."
+  },
+  "把简单的事做到极致，就是不简单。": {
+    "ja": "簡単なことを極めるのは、決して簡単ではない。",
+    "en": "Doing simple things exceptionally well is not simple."
+  },
+  "不积跬步，无以至千里。": {
+    "ja": "小さな一歩を積み重ねなければ、遠くへは行けない。",
+    "en": "A long journey requires many small steps."
+  },
+  "记录是为了更好地遗忘，也为了更好地记起。": {
+    "ja": "記録するのは、忘れるためでもあり、思い出すためでもある。",
+    "en": "We record things both to let go and to remember."
+  },
+  "今天也要好好生活呀。": {
+    "ja": "今日も一日を大切に。",
+    "en": "Make the most of today."
+  },
+  "例如：安吉、平谷、朝阳；重名时写“辽宁 朝阳”。留空不显示天气。": {
+    "ja": "例：安吉、平谷、朝陽。同名の場合は省名を付けてください。空欄なら天気を表示しません。",
+    "en": "Examples: Anji, Pinggu, Chaoyang; add the province if ambiguous. Blank hides weather."
+  },
+  "例如：Tokyo、北京，或直接填坐标“30.63,119.71”。留空不显示天气。": {
+    "ja": "例：Tokyo、Naha、または座標「26.21,127.68」。空欄なら天気を表示しません。",
+    "en": "Examples: Tokyo, Naha, or coordinates “26.21,127.68”. Blank hides weather."
+  },
+  "例如：安吉、东城；重名时写“湖州 安吉”。留空不显示天气。": {
+    "ja": "例：安吉、東城。同名の場合は都市名を付けてください。空欄なら天気を表示しません。",
+    "en": "Examples: Anji, Dongcheng; add the city if ambiguous. Blank hides weather."
+  },
+  "休息": {
+    "ja": "休憩",
+    "en": "Break"
+  },
+  "下一个番茄已开始": {
+    "ja": "次の集中セッションを開始しました",
+    "en": "Next focus session started"
+  },
+  "，已开始计时": {
+    "ja": "（計時開始）",
+    "en": " (timer started)"
+  },
+  " · 已暂停": {
+    "ja": "・一時停止中",
+    "en": " · Paused"
+  },
+  "脚本未导出有效的组件对象（需 module.exports = { ... } 或 return { ... }）": {
+    "ja": "スクリプトが有効なウィジェットをエクスポートしていません（module.exports または return が必要）。",
+    "en": "Script did not export a valid widget (use module.exports or return)."
+  },
+  "组件缺少 name 显示名称": {
+    "ja": "ウィジェットの表示名nameがありません",
+    "en": "Widget is missing its name"
+  },
+  "组件缺少 render(body, ctx) 渲染函数": {
+    "ja": "render(body, ctx) 関数がありません",
+    "en": "Widget is missing its render(body, ctx) function"
+  },
+  "在此粘贴 module.exports = { kind: 'my-widget', ... } 代码...": {
+    "ja": "ここに module.exports = { kind: 'my-widget', ... } のコードを貼り付け...",
+    "en": "Paste module.exports = { kind: 'my-widget', ... } code here..."
+  },
+  "《求是》杂志": {
+    "ja": "『求是』誌",
+    "en": "Qiushi magazine"
+  },
+  "浙江宣传": {
+    "ja": "浙江宣伝",
+    "en": "Zhejiang Propaganda"
+  },
+  "未分类": {
+    "ja": "未分類",
+    "en": "Uncategorized"
+  },
+  "暂无信息；未就绪：": {
+    "ja": "情報なし・未接続：",
+    "en": "No information; not ready: "
+  },
+  "新建题目": {
+    "ja": "問題を作成",
+    "en": "Create question"
+  },
+  "1月": {
+    "ja": "1月",
+    "en": "Jan"
+  },
+  "2月": {
+    "ja": "2月",
+    "en": "Feb"
+  },
+  "3月": {
+    "ja": "3月",
+    "en": "Mar"
+  },
+  "4月": {
+    "ja": "4月",
+    "en": "Apr"
+  },
+  "5月": {
+    "ja": "5月",
+    "en": "May"
+  },
+  "6月": {
+    "ja": "6月",
+    "en": "Jun"
+  },
+  "7月": {
+    "ja": "7月",
+    "en": "Jul"
+  },
+  "8月": {
+    "ja": "8月",
+    "en": "Aug"
+  },
+  "9月": {
+    "ja": "9月",
+    "en": "Sep"
+  },
+  "10月": {
+    "ja": "10月",
+    "en": "Oct"
+  },
+  "11月": {
+    "ja": "11月",
+    "en": "Nov"
+  },
+  "12月": {
+    "ja": "12月",
+    "en": "Dec"
+  },
+  "体感 {feels}°{range} · {city}": {
+    "ja": "体感 {feels}°{range}・{city}",
+    "en": "Feels like {feels}°{range} · {city}"
+  },
+  "已耕耘知识花园 {count} 天": {
+    "ja": "知識の庭を育てて {count} 日",
+    "en": "Growing your knowledge garden for {count} days"
+  },
+  "起算日 {date}": {
+    "ja": "起算日 {date}",
+    "en": "Since {date}"
+  },
+  "{label}已过去 {count} 天": {
+    "ja": "{label} から {count} 日経過",
+    "en": "{count} days since {label}"
+  },
+  "{label}已逾期 {count} 天": {
+    "ja": "{label} の期限を {count} 日超過",
+    "en": "{label} overdue by {count} days"
+  },
+  "{label}就是今天": {
+    "ja": "{label} は今日です",
+    "en": "{label} is today"
+  },
+  "距{label}还有 {count} 天": {
+    "ja": "{label} まであと {count} 日",
+    "en": "{count} days until {label}"
+  },
+  "{month}月{day}日": {
+    "ja": "{month}月{day}日",
+    "en": "{month}/{day}"
+  },
+  "{label} · 已暂停": {
+    "ja": "{label}・一時停止中",
+    "en": "{label} · Paused"
+  },
+  "{label}中": {
+    "ja": "{label}中",
+    "en": "{label} in progress"
+  },
+  "第 {current}/{total} 个": {
+    "ja": "{current}/{total} 回目",
+    "en": "Session {current}/{total}"
+  },
+  "{label} {count} 分钟": {
+    "ja": "{label} {count} 分",
+    "en": "{label} {count} min"
+  },
+  "今日 {count} 🍅": {
+    "ja": "今日 {count} 🍅",
+    "en": "Today {count} 🍅"
+  },
+  "{time}更新{issue}": {
+    "ja": "{time}更新{issue}",
+    "en": "Updated {time}{issue}"
+  },
+  "当前共有 {count} 处页面正在使用此组件。如果不勾选，卡片将保留并显示为「等待插件」占位卡片。": {
+    "ja": "現在 {count} 箇所で使用されています。選択しない場合はカードがプラグイン待機中の状態で残ります。",
+    "en": "Used in {count} locations. If unchecked, cards remain as waiting-for-plugin placeholders."
+  },
+  "加载自定义组件失败: {name}\\n{error}": {
+    "ja": "カスタムウィジェットの読み込みに失敗しました：{name}\\n{error}",
+    "en": "Failed to load custom widget: {name}\\n{error}"
+  },
+  "页面 {index}": {
+    "ja": "ページ {index}",
+    "en": "Page {index}"
+  },
+  "{label}批注": {
+    "ja": "{label}の注釈",
+    "en": "{label} annotation"
+  },
+  "包含分类：{summary}。\\n\\n选择“追加导入”将新增至现有列表；选择“覆盖导入”将替换现有列表。": {
+    "ja": "カテゴリ：{summary}。\\n\\n追加インポートは既存リストに追加し、上書きインポートは既存リストを置き換えます。",
+    "en": "Categories: {summary}.\\n\\nAppend adds to the existing list; overwrite replaces it."
+  },
+  "番茄完成！{break} {minutes} 分钟{started}": {
+    "ja": "集中時間終了！{break} {minutes} 分{started}",
+    "en": "Focus complete! {break} {minutes} min{started}"
+  },
+  "休息结束，{next}": {
+    "ja": "休憩終了。{next}",
+    "en": "Break finished. {next}"
+  },
+  "开始下一个 {minutes} 分钟的番茄吧": {
+    "ja": "次の {minutes} 分の集中を開始してください。",
+    "en": "Start the next {minutes}-minute focus session."
+  },
+  "番茄时钟：上次的{phase}已到点。{text}": {
+    "ja": "ポモドーロ：前回の{phase}が終了しました。{text}",
+    "en": "Pomodoro: previous {phase} session ended. {text}"
+  },
+  "{ready}/{total} 个来源就绪": {
+    "ja": "{ready}/{total} の情報源が利用可能",
+    "en": "{ready}/{total} sources ready"
+  },
+  " · {count} 待复习": {
+    "ja": "・復習 {count} 件",
+    "en": " · {count} due for review"
+  },
+  "{today} 今日 · {week} 本周": {
+    "ja": "今日 {today}・今週 {week}",
+    "en": "Today {today} · This week {week}"
+  },
+  " · 待整理 {count}": {
+    "ja": "・未整理 {count}",
+    "en": " · Pending {count}"
+  },
+  "今日 {today} · 本周 {week}{pending}": {
+    "ja": "今日 {today}・今週 {week}{pending}",
+    "en": "Today {today} · This week {week}{pending}"
   }
 } as const;
 
 type MessageKey = keyof typeof messages;
 type Params = Record<string, string | number>;
 
-export function translate(key: MessageKey, params: Params = {}): string {
-  const language = typeof getLanguage === "function" ? getLanguage().toLowerCase() : "zh";
+export function translateForLanguage(languageCode: string, key: MessageKey, params: Params = {}): string {
+  const language = languageCode.toLowerCase();
   const message = language.startsWith("zh") ? key : language.startsWith("ja") ? messages[key].ja : messages[key].en;
   return message.replace(/\{(\w+)\}/g, (match, name: string) => Object.prototype.hasOwnProperty.call(params, name) ? String(params[name]) : match);
+}
+
+export function translate(key: MessageKey, params: Params = {}): string {
+  return translateForLanguage(typeof getLanguage === "function" ? getLanguage() : "zh", key, params);
 }

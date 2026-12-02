@@ -1,4 +1,4 @@
-import { translate as translateUi } from "../i18n";
+import { translate as translateUiranslateUi } from "../i18n";
 import { App, Notice, Setting, TFile, normalizePath, requestUrl, setIcon } from "obsidian";
 import { formatRelativeTime, todayIso } from "../utils/date";
 import { ensureFolder } from "../utils/vault";
@@ -1103,7 +1103,7 @@ export const mediaWidget: WidgetDefinition<MediaConfig> = {
     const updateSubtitle = (time: number, issue?: string): void => {
       const issueStr = issue ? ` · ${issue}` : "";
       const timeStr = time ? formatRelativeTime(time) : translateUi("刚刚");
-      ctx.setSubtitle(`${timeStr}更新${issueStr}`);
+      ctx.setSubtitle(translateUi("{time}更新{issue}", { time: timeStr, issue: issueStr }));
     };
 
     if (currentItems.length > 0) {
@@ -1552,7 +1552,7 @@ export const mediaWidget: WidgetDefinition<MediaConfig> = {
 
     new Setting(container).setName(translateUi("默认显示频道"))
       .addDropdown((dropdown) => dropdown
-        .addOptions({ all: "全部聚合", qiushi: "《求是》杂志", zjxc: "浙江宣传", custom: "其他订阅" })
+        .addOptions({ all: "全部聚合", qiushi: translateUi("《求是》杂志"), zjxc: translateUi("浙江宣传"), custom: "其他订阅" })
         .setValue(config.channel.startsWith("custom:") || config.channel.startsWith("cat:") ? "custom" : config.channel)
         .onChange((value) => ctx.update({ channel: value })));
 
@@ -1565,17 +1565,17 @@ export const mediaWidget: WidgetDefinition<MediaConfig> = {
       onChange: (value) => ctx.update({ limit: value })
     });
 
-    new Setting(container).setName("启用《求是》杂志")
+    new Setting(container).setName(translateUi("启用《求是》杂志"))
       .addToggle((toggle) => toggle.setValue(config.showQiushi).onChange((val) => ctx.update({ showQiushi: val })));
 
-    new Setting(container).setName("《求是》杂志目录 URL")
+    new Setting(container).setName(translateUi("《求是》杂志目录 URL"))
       .setDesc(translateUi("默认 2026 年目录；也可填写指定期号链接。"))
       .addText((text) => text.setValue(config.qiushiUrl).onChange((val) => ctx.update({ qiushiUrl: val.trim() })));
 
-    new Setting(container).setName("启用浙江宣传")
+    new Setting(container).setName(translateUi("启用浙江宣传"))
       .addToggle((toggle) => toggle.setValue(config.showZjxc).onChange((val) => ctx.update({ showZjxc: val })));
 
-    new Setting(container).setName("浙江宣传专栏 URL")
+    new Setting(container).setName(translateUi("浙江宣传专栏 URL"))
       .addText((text) => text.setValue(config.zjxcUrl).onChange((val) => ctx.update({ zjxcUrl: val.trim() })));
 
     addSectionHeading(container, translateUi("一键剪藏到本地笔记"));
@@ -1587,7 +1587,7 @@ export const mediaWidget: WidgetDefinition<MediaConfig> = {
       name: translateUi("剪藏目标文件夹"),
       desc: translateUi("剪藏的文章将自动保存到该文件夹内，自动生成 Frontmatter 元数据。"),
       value: config.clipFolder,
-      placeholder: translateUi("主流媒体"),
+      placeholder: "主流媒体",
       suggest: { files: false, folders: true },
       onChange: (val) => ctx.update({ clipFolder: val })
     });
@@ -1611,7 +1611,7 @@ export const mediaWidget: WidgetDefinition<MediaConfig> = {
 
       new ConfirmModal(ctx.app, {
         title: translateUi("解析成功：发现 {count} 个订阅源", { count: incoming.length }),
-        message: `包含分类：${summary}。\n\n选择“追加导入”将新增至现有列表；选择“覆盖导入”将替换现有列表。`,
+        message: translateUi("包含分类：{summary}。\\n\\n选择“追加导入”将新增至现有列表；选择“覆盖导入”将替换现有列表。", { summary }),
         confirmText: translateUi("追加导入全部")
       }, () => {
         // 去重合并（按 URL）

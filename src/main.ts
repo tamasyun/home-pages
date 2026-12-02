@@ -1,4 +1,4 @@
-import { translate as t } from "./i18n";
+import { translate as translateUi } from "./i18n";
 import { Notice, Plugin, WorkspaceLeaf } from "obsidian";
 import { DEFAULT_SETTINGS, HomePagesSettingTab, createDefaultPage, sanitizeSettings } from "./settings";
 import { createWidgetInstance } from "./widgets/registry";
@@ -26,11 +26,11 @@ export default class HomePagesPlugin extends Plugin {
     resumePomodoroTimers(this);
 
     this.registerView(VIEW_TYPE_HOME, (leaf) => new HomeView(leaf, this));
-    this.addRibbonIcon("home", t("打开首页"), () => void this.openHome());
-    this.addCommand({ id: "open-home", name: t("打开首页"), callback: () => void this.openHome() });
+    this.addRibbonIcon("home", translateUi("打开首页"), () => void this.openHome());
+    this.addCommand({ id: "open-home", name: translateUi("打开首页"), callback: () => void this.openHome() });
     this.addCommand({
       id: "toggle-edit-layout",
-      name: t("编辑首页布局"),
+      name: translateUi("编辑首页布局"),
       checkCallback: (checking) => {
         const view = this.getActiveHomeView();
         if (!view) return false;
@@ -40,7 +40,7 @@ export default class HomePagesPlugin extends Plugin {
     });
     this.addCommand({
       id: "next-page",
-      name: t("切换到下一个首页页面"),
+      name: translateUi("切换到下一个首页页面"),
       checkCallback: (checking) => {
         const view = this.getActiveHomeView();
         if (!view || this.settings.pages.length < 2) return false;
@@ -54,21 +54,21 @@ export default class HomePagesPlugin extends Plugin {
     });
     this.addCommand({
       id: "add-source-widgets",
-      name: t("把「待办与日程 / 批注与复习 / 微信收件」加入当前首页"),
+      name: translateUi("把「待办与日程 / 批注与复习 / 微信收件」加入当前首页"),
       callback: () => void this.addSourceWidgets()
     });
     this.addCommand({
       id: "paste-custom-widget",
-      name: t("粘贴代码新建自定义组件"),
+      name: translateUi("粘贴代码新建自定义组件"),
       callback: () => new PasteWidgetModal(this.app, this).open()
     });
     this.addCommand({
       id: "delete-custom-widget",
-      name: t("删除自定义组件"),
+      name: translateUi("删除自定义组件"),
       callback: () => {
         const widgets = this.customWidgetManager.getLoadedWidgets();
         if (widgets.length === 0) {
-          new Notice(t("当前没有已载入的自定义组件"));
+          new Notice(translateUi("当前没有已载入的自定义组件"));
           return;
         }
         if (widgets.length === 1) {
@@ -143,7 +143,7 @@ export default class HomePagesPlugin extends Plugin {
   /** 老布局升级：把三个数据源组件补到当前页（已存在的跳过）。 */
   async addSourceWidgets(): Promise<void> {
     const page = this.getActivePage();
-    const wanted: Array<[WidgetKind, string]> = [["duowei", "待办与日程"], ["annotations", "批注与复习"], ["wechat", "微信收件"]];
+    const wanted: Array<[WidgetKind, string]> = [["duowei", translateUi("待办与日程")], ["annotations", translateUi("批注与复习")], ["wechat", translateUi("微信收件")]];
     let added = 0;
     for (const [kind, title] of wanted) {
       if (page.widgets.some((widget) => widget.kind === kind)) continue;
@@ -152,7 +152,7 @@ export default class HomePagesPlugin extends Plugin {
     }
     await this.saveSettings();
     this.refreshViews();
-    new Notice(added > 0 ? t("已加入 {count} 个组件，可在“编辑布局”里调整位置", { count: added }) : t("这三个组件已经在当前页上了"));
+    new Notice(added > 0 ? translateUi("已加入 {count} 个组件，可在“编辑布局”里调整位置", { count: added }) : translateUi("这三个组件已经在当前页上了"));
   }
 
   openSettings(): void {
