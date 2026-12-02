@@ -1,4 +1,4 @@
-import { translate as translateUiranslateUi } from "../i18n";
+import { translate as translateUi } from "../i18n";
 import type { WidgetInstance, WidgetKind } from "../types";
 import { createId } from "../utils/id";
 import { annotationsWidget } from "./annotations";

@@ -1,4 +1,4 @@
-import { translate as translateUiranslateUi } from "../i18n";
+import { translate as translateUi } from "../i18n";
 import { App, Notice, Setting, TFile, normalizePath, requestUrl, setIcon } from "obsidian";
 import { formatRelativeTime, todayIso } from "../utils/date";
 import { ensureFolder } from "../utils/vault";

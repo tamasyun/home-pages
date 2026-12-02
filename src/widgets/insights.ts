@@ -1,4 +1,4 @@
-import { translate as translateUiranslateUi } from "../i18n";
+import { translate as translateUi } from "../i18n";
 import { App, Notice, Setting, TFile, setIcon } from "obsidian";
 import { formatRelativeTime } from "../utils/date";
 import { findCommandId, runCommand } from "../utils/plugins";
