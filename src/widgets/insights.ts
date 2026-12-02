@@ -1,3 +1,4 @@
+import { translate as translateUi } from "../i18n";
 import { App, Notice, Setting, TFile, setIcon } from "obsidian";
 import { formatRelativeTime } from "../utils/date";
 import { findCommandId, runCommand } from "../utils/plugins";
@@ -96,9 +97,9 @@ interface SourceResult {
 }
 
 const SOURCE_META: Record<ItemSource, { label: string; icon: string; tone: string }> = {
-  duowei: { label: "多维", icon: "list-checks", tone: "blue" },
-  annotations: { label: "批注", icon: "highlighter", tone: "amber" },
-  wechat: { label: "微信", icon: "message-circle", tone: "green" }
+  duowei: { label: translateUi("多维"), icon: "list-checks", tone: "blue" },
+  annotations: { label: translateUi("批注"), icon: "highlighter", tone: "amber" },
+  wechat: { label: translateUi("微信"), icon: "message-circle", tone: "green" }
 };
 
 async function loadDuowei(app: App, path: string): Promise<DuoweiDoc | null> {
@@ -230,7 +231,7 @@ async function loadAnnotationInsights(ctx: WidgetContext<InsightsConfig>): Promi
   const items = data.items.filter((item) => ctx.config.showCompleted || item.status !== "archived").map<InsightItem>((item) => ({
     id: "annotations:" + item.key,
     source: "annotations",
-    title: item.text || "批注",
+    title: item.text || translateUi("批注"),
     summary: [item.sourceLabel, ...item.collections.slice(0, 2)].filter(Boolean).join(" · "),
     labels: [...item.tags.slice(0, 2).map((tag) => "#" + tag), ...(item.hasAi ? ["AI"] : [])],
     time: item.time,
@@ -309,8 +310,8 @@ function renderStat(container: HTMLElement, source: ItemSource, value: number, s
 
 export const insightsWidget: WidgetDefinition<InsightsConfig> = {
   kind: "insights",
-  name: "聚合信息流（可选）",
-  description: "把待办与日程、批注与复习、微信收件三个来源合成一条信息流；只想要一张卡片时用它，否则用上面三个独立组件。",
+  name: translateUi("聚合信息流（可选）"),
+  description: translateUi("把待办与日程、批注与复习、微信收件三个来源合成一条信息流；只想要一张卡片时用它，否则用上面三个独立组件。"),
   icon: "inbox",
   accent: "#7c3aed",
   defaultSize: { w: 12, h: 7 },
@@ -357,11 +358,11 @@ export const insightsWidget: WidgetDefinition<InsightsConfig> = {
     const all = toolbar.createEl("button", { cls: "hp-pill" + (config.source === "all" ? " is-active" : ""), text: "全部重点", attr: { type: "button" } });
     all.addEventListener("click", () => void ctx.saveConfig({ source: "all" }).then(() => ctx.rerender()));
     if (config.showWechat) {
-      const sync = toolbar.createEl("button", { cls: "hp-pill", text: "同步微信", attr: { type: "button" } });
+      const sync = toolbar.createEl("button", { cls: "hp-pill", text: translateUi("同步微信"), attr: { type: "button" } });
       sync.addEventListener("click", () => runWechatCommand(ctx, "sync"));
     }
     if (config.showAnnotations) {
-      const center = toolbar.createEl("button", { cls: "hp-pill", text: "批注中心", attr: { type: "button" } });
+      const center = toolbar.createEl("button", { cls: "hp-pill", text: translateUi("批注中心"), attr: { type: "button" } });
       center.addEventListener("click", () => openAnnotationCenter(ctx));
     }
 
@@ -372,7 +373,7 @@ export const insightsWidget: WidgetDefinition<InsightsConfig> = {
     const list = wrap.createDiv({ cls: "hp-insight-list" });
     if (items.length === 0) {
       const missing = enabled.filter((source) => !results[source].ready).map((source) => SOURCE_META[source].label);
-      list.createDiv({ cls: "hp-empty", text: missing.length ? "暂无信息；未就绪：" + missing.join("、") : "当前没有需要关注的信息" });
+      list.createDiv({ cls: "hp-empty", text: missing.length ? "暂无信息；未就绪：" + missing.join("、") : translateUi("当前没有需要关注的信息") });
       return;
     }
     for (const item of items) {
@@ -394,45 +395,45 @@ export const insightsWidget: WidgetDefinition<InsightsConfig> = {
 
   renderSettings(container, ctx) {
     const { config } = ctx;
-    addSectionHeading(container, "显示来源");
-    new Setting(container).setName("多维表格信息").setDesc("只提取有效记录，不嵌入表格界面。")
+    addSectionHeading(container, translateUi("显示来源"));
+    new Setting(container).setName(translateUi("多维表格信息")).setDesc(translateUi("只提取有效记录，不嵌入表格界面。"))
       .addToggle((toggle) => toggle.setValue(config.showDuowei).onChange((value) => ctx.update({ showDuowei: value })));
-    new Setting(container).setName("批注中心信息")
+    new Setting(container).setName(translateUi("批注中心信息"))
       .addToggle((toggle) => toggle.setValue(config.showAnnotations).onChange((value) => ctx.update({ showAnnotations: value })));
-    new Setting(container).setName("WeChat2Ob 信息")
+    new Setting(container).setName(translateUi("WeChat2Ob 信息"))
       .addToggle((toggle) => toggle.setValue(config.showWechat).onChange((value) => ctx.update({ showWechat: value })));
-    new Setting(container).setName("显示已完成 / 已归档")
+    new Setting(container).setName(translateUi("显示已完成 / 已归档"))
       .addToggle((toggle) => toggle.setValue(config.showCompleted).onChange((value) => ctx.update({ showCompleted: value })));
-    addNumberSetting(container, { name: "信息条数", value: config.limit, min: 3, max: 50, onChange: (value) => ctx.update({ limit: value }) });
+    addNumberSetting(container, { name: translateUi("信息条数"), value: config.limit, min: 3, max: 50, onChange: (value) => ctx.update({ limit: value }) });
 
-    addSectionHeading(container, "多维表格 · 有效信息");
+    addSectionHeading(container, translateUi("多维表格 · 有效信息"));
     addPathSetting(container, ctx.app, {
-      name: "表格范围",
-      desc: "留空扫描库内全部 .duowei（自动跳过备份表和微信收件箱表）；也可指定一张表或一个文件夹。提取逾期 / 今天 / 即将到期 / 进行中 / 最近更新的记录。",
+      name: translateUi("表格范围"),
+      desc: translateUi("留空扫描库内全部 .duowei（自动跳过备份表和微信收件箱表）；也可指定一张表或一个文件夹。提取逾期 / 今天 / 即将到期 / 进行中 / 最近更新的记录。"),
       value: config.duoweiPath,
-      placeholder: "留空 = 全库",
+      placeholder: translateUi("留空 = 全库"),
       suggest: { files: true, folders: true, extensions: ["duowei"] },
       onChange: (value) => ctx.update({ duoweiPath: value })
     });
     addTextareaSetting(container, {
-      name: "完成状态",
-      desc: "命中这些状态的记录默认不在首页出现。",
+      name: translateUi("完成状态"),
+      desc: translateUi("命中这些状态的记录默认不在首页出现。"),
       value: config.duoweiDoneValues.join("\n"),
       rows: 4,
       onChange: (value) => ctx.update({ duoweiDoneValues: toStringList(value, 30) })
     });
 
-    addSectionHeading(container, "批注中心");
-    new Setting(container).setName("批注插件 id")
+    addSectionHeading(container, translateUi("批注中心"));
+    new Setting(container).setName(translateUi("批注插件 id"))
       .addText((text) => text.setValue(config.annotationPluginId).onChange((value) => ctx.update({ annotationPluginId: value.trim() })));
-    addPathSetting(container, ctx.app, { name: "批注中心数据目录", value: config.annotationCenterFolder, suggest: { folders: true }, onChange: (value) => ctx.update({ annotationCenterFolder: value }) });
-    addPathSetting(container, ctx.app, { name: "原文批注目录", value: config.annotationMdSourceFolder, suggest: { folders: true }, onChange: (value) => ctx.update({ annotationMdSourceFolder: value }) });
-    addPathSetting(container, ctx.app, { name: "收藏卡片目录", value: config.annotationCardsFolder, suggest: { folders: true }, onChange: (value) => ctx.update({ annotationCardsFolder: value }) });
+    addPathSetting(container, ctx.app, { name: translateUi("批注中心数据目录"), value: config.annotationCenterFolder, suggest: { folders: true }, onChange: (value) => ctx.update({ annotationCenterFolder: value }) });
+    addPathSetting(container, ctx.app, { name: translateUi("原文批注目录"), value: config.annotationMdSourceFolder, suggest: { folders: true }, onChange: (value) => ctx.update({ annotationMdSourceFolder: value }) });
+    addPathSetting(container, ctx.app, { name: translateUi("收藏卡片目录"), value: config.annotationCardsFolder, suggest: { folders: true }, onChange: (value) => ctx.update({ annotationCardsFolder: value }) });
 
     addSectionHeading(container, "WeChat2Ob");
     addPathSetting(container, ctx.app, {
-      name: "微信信息源",
-      desc: "优先读取 WeChat2Ob 的同步日志（含语音转写、附件、所在日记）；读不到时才从这张收件箱表格提取。",
+      name: translateUi("微信信息源"),
+      desc: translateUi("优先读取 WeChat2Ob 的同步日志（含语音转写、附件、所在日记）；读不到时才从这张收件箱表格提取。"),
       value: config.wechatPath,
       placeholder: "WeChat2Ob/微信收件箱.duowei",
       suggest: { files: true, extensions: ["duowei"] },

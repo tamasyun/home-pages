@@ -1,3 +1,4 @@
+import { translate as translateUi } from "../i18n";
 import { App, Notice, Setting, TFile, normalizePath, setIcon } from "obsidian";
 import { formatRelativeTime, todayIso } from "../utils/date";
 import { findCommandId, readJsonFile, readPluginData, resourceUrl, runCommand } from "../utils/plugins";
@@ -49,13 +50,13 @@ const DEFAULTS: WechatConfig = {
 };
 
 const KIND_META: Record<string, { label: string; icon: string }> = {
-  text: { label: "文字", icon: "message-square" },
-  image: { label: "图片", icon: "image" },
-  voice: { label: "语音", icon: "mic" },
-  video: { label: "视频", icon: "video" },
-  file: { label: "文件", icon: "paperclip" },
-  mixed: { label: "混合", icon: "layers" },
-  unknown: { label: "其他", icon: "message-circle" }
+  text: { label: translateUi("文字"), icon: "message-square" },
+  image: { label: translateUi("图片"), icon: "image" },
+  voice: { label: translateUi("语音"), icon: "mic" },
+  video: { label: translateUi("视频"), icon: "video" },
+  file: { label: translateUi("文件"), icon: "paperclip" },
+  mixed: { label: translateUi("混合"), icon: "layers" },
+  unknown: { label: translateUi("其他"), icon: "message-circle" }
 };
 
 const KIND_BY_LABEL: Record<string, string> = { 文字: "text", 图片: "image", 语音: "voice", 文件: "file", 视频: "video", 混合: "mixed", 其他: "unknown" };
@@ -314,7 +315,7 @@ function summarize(journal: Journal): string {
   const text = (message.content ?? "").trim() || (message.transcript ?? "").trim() || (message.title ?? "").trim();
   if (text) return text.replace(/\s+/g, " ").slice(0, 200);
   const kinds = (journal.attachments ?? []).map((attachment) => KIND_META[attachment.kind ?? ""]?.label ?? attachment.kind ?? "附件");
-  return kinds.length > 0 ? `[${kinds.join(" / ")}]` : "（空消息）";
+  return kinds.length > 0 ? `[${kinds.join(" / ")}]` : translateUi("（空消息）");
 }
 
 async function countWechat2obPending(app: App, settings: Wechat2obSettings): Promise<{ pending: number | null; tablePath: string }> {
@@ -331,7 +332,7 @@ async function countWechat2obPending(app: App, settings: Wechat2obSettings): Pro
   for (const record of doc.records) {
     const value = record.values[statusId];
     const values = Array.isArray(value) ? value : [value];
-    if (values.some((item) => item === "待整理" || (pendingOption && item === pendingOption))) pending += 1;
+    if (values.some((item) => item === translateUi("待整理") || (pendingOption && item === pendingOption))) pending += 1;
   }
   return { pending, tablePath };
 }
@@ -438,7 +439,7 @@ async function markDone(ctx: WidgetContext<WechatConfig>, data: WechatData, item
     await api.commit(data.duowei.file, [{ type: "set_value", recordId: item.recordId, fieldId: data.duowei.statusFieldId, value: data.duowei.doneOptionId }], { type: "user", surface: "command" });
     ctx.rerender();
   } catch (error) {
-    new Notice(error instanceof Error ? error.message : "标记失败", 4000);
+    new Notice(error instanceof Error ? error.message : translateUi("标记失败"), 4000);
   }
 }
 
@@ -446,8 +447,8 @@ async function markDone(ctx: WidgetContext<WechatConfig>, data: WechatData, item
 
 export const wechatWidget: WidgetDefinition<WechatConfig> = {
   kind: "wechat",
-  name: "微信收件",
-  description: "微信消息收件箱：今日 / 本周条数、待整理数、最近消息（文字 / 语音转写 / 图片缩略图）。自动识别多维表格内置的个人微信收件箱或 WeChat2Ob，可一键同步、标记已整理。",
+  name: translateUi("微信收件"),
+  description: translateUi("微信消息收件箱：今日 / 本周条数、待整理数、最近消息（文字 / 语音转写 / 图片缩略图）。自动识别多维表格内置的个人微信收件箱或 WeChat2Ob，可一键同步、标记已整理。"),
   icon: "message-circle",
   accent: "#16a34a",
   defaultSize: { w: 6, h: 7 },
@@ -470,12 +471,12 @@ export const wechatWidget: WidgetDefinition<WechatConfig> = {
     // WeChat2Ob 的日志在 .obsidian 下没有库事件；定时刷新兜底（表格来源靠 .duowei 变更事件即时刷新）。
     ctx.registerInterval(() => ctx.rerender(), 3 * 60 * 1000);
     if (!data.ready) {
-      ctx.setSubtitle("未找到数据");
+      ctx.setSubtitle(translateUi("未找到数据"));
       renderEmpty(body, {
         icon: "message-circle",
         text: config.source === "wechat2ob"
-          ? "未读取到 WeChat2Ob 数据：请确认已安装并同步过消息，或在设置中指定 state 目录。"
-          : "未找到微信收件箱：请在多维表格里运行「创建个人微信收件箱表格」并同步，或安装 WeChat2Ob。",
+          ? translateUi("未读取到 WeChat2Ob 数据：请确认已安装并同步过消息，或在设置中指定 state 目录。")
+          : translateUi("未找到微信收件箱：请在多维表格里运行「创建个人微信收件箱表格」并同步，或安装 WeChat2Ob。"),
         action: config.source === "wechat2ob"
           ? { label: "立即同步", onClick: () => runWechat2obCommand(ctx, "sync", ["同步微信", "sync"]) }
           : { label: "创建微信收件箱表格", onClick: () => runDuoweiCommand(ctx, "create-weixin-inbox-table", ["创建个人微信收件箱"]) }
@@ -486,40 +487,40 @@ export const wechatWidget: WidgetDefinition<WechatConfig> = {
     ctx.setSubtitle(`今日 ${data.today} · 本周 ${data.week}${data.pending !== null ? ` · 待整理 ${data.pending}` : ""}`);
     if (data.source === "wechat2ob") {
       const noteFile = app.vault.getAbstractFileByPath(normalizePath(data.todayNotePath));
-      if (noteFile instanceof TFile) ctx.addHeaderAction("calendar-days", `打开今日收件笔记（${data.todayNotePath}）`, (event) => void ctx.openPath(data.todayNotePath, { event }));
+      if (noteFile instanceof TFile) ctx.addHeaderAction("calendar-days", translateUi("打开今日收件笔记（{path}）", { path: data.todayNotePath }), (event) => void ctx.openPath(data.todayNotePath, { event }));
       ctx.addHeaderAction("inbox", "打开收件箱", () => runWechat2obCommand(ctx, "open-inbox", ["打开收件箱", "inbox"]));
     }
     if (data.tablePath && app.vault.getAbstractFileByPath(normalizePath(data.tablePath)) instanceof TFile) {
-      ctx.addHeaderAction("table-2", `打开收件箱表格（${data.tablePath}）`, (event) => {
+      ctx.addHeaderAction("table-2", translateUi("打开收件箱表格（{path}）", { path: data.tablePath }), (event) => {
         if (api && data.duowei) void api.openView(data.duowei.file, data.duowei.kanbanViewId);
         else void ctx.openPath(data.tablePath, { event });
       });
     }
-    ctx.addHeaderAction("refresh-cw", "立即同步微信消息", () => sync(ctx, data));
+    ctx.addHeaderAction("refresh-cw", translateUi("立即同步微信消息"), () => sync(ctx, data));
     const wrap = body.createDiv({ cls: "hp-wechat" });
 
     if (config.showStats) {
       const stats = wrap.createDiv({ cls: "hp-kpis" });
-      renderKpi(stats, { value: data.today, label: "今日消息", tone: 1, icon: "message-square" });
-      renderKpi(stats, { value: data.week, label: "本周消息", tone: 0, icon: "calendar-range" });
+      renderKpi(stats, { value: data.today, label: translateUi("今日消息"), tone: 1, icon: "message-square" });
+      renderKpi(stats, { value: data.week, label: translateUi("本周消息"), tone: 0, icon: "calendar-range" });
       if (data.pending !== null) {
         renderKpi(stats, {
           value: data.pending,
-          label: "待整理",
+          label: translateUi("待整理"),
           tone: 2,
           icon: "list-todo",
           onClick: data.source === "duowei" ? () => void ctx.saveConfig({ pendingOnly: !config.pendingOnly }).then(() => ctx.rerender()) : undefined,
-          title: data.source === "duowei" ? (config.pendingOnly ? "当前只显示待整理，点击显示全部" : "点击只看待整理") : undefined
+          title: data.source === "duowei" ? (config.pendingOnly ? translateUi("当前只显示待整理，点击显示全部") : translateUi("点击只看待整理")) : undefined
         });
       }
-      renderKpi(stats, { value: data.attachments, label: "附件", tone: 3, icon: "paperclip" });
+      renderKpi(stats, { value: data.attachments, label: translateUi("附件"), tone: 3, icon: "paperclip" });
     }
 
     const list = wrap.createDiv({ cls: "hp-wechat-list" });
     if (data.items.length === 0) {
       renderEmpty(list, {
         icon: "message-circle-off",
-        text: config.pendingOnly && data.source === "duowei" ? "没有待整理的消息，收件箱已清空" : config.days > 0 ? `最近 ${config.days} 天没有微信消息` : "还没有微信消息"
+        text: config.pendingOnly && data.source === "duowei" ? translateUi("没有待整理的消息，收件箱已清空") : config.days > 0 ? translateUi("最近 {days} 天没有微信消息", { days: config.days }) : translateUi("还没有微信消息")
       });
       return;
     }
@@ -538,7 +539,7 @@ export const wechatWidget: WidgetDefinition<WechatConfig> = {
       content.createDiv({ cls: "hp-wechat-text", text: item.text });
       const line = content.createDiv({ cls: "hp-wechat-meta" });
       line.createSpan({ cls: "hp-wechat-kind", text: meta.label });
-      if (item.attachments.length > 0) line.createSpan({ text: `${item.attachments.length} 个附件` });
+      if (item.attachments.length > 0) line.createSpan({ text: translateUi("{count} 个附件", { count: item.attachments.length }) });
       if (item.status) line.createSpan({ cls: `hp-wechat-status${item.pending ? " is-pending" : ""}`, text: item.status });
       if (item.notePath) line.createSpan({ cls: "hp-wechat-note", text: item.notePath.replace(/\.md$/i, "").split("/").pop() ?? "" });
       line.createSpan({ cls: "hp-wechat-time", text: formatRelativeTime(item.receivedAt) });
@@ -556,26 +557,26 @@ export const wechatWidget: WidgetDefinition<WechatConfig> = {
 
   renderSettings(container, ctx) {
     const { config } = ctx;
-    new Setting(container).setName("消息来源")
-      .setDesc("自动：多维表格内置的个人微信收件箱（表存在时）优先，否则 WeChat2Ob。")
+    new Setting(container).setName(translateUi("消息来源"))
+      .setDesc(translateUi("自动：多维表格内置的个人微信收件箱（表存在时）优先，否则 WeChat2Ob。"))
       .addDropdown((dropdown) => dropdown
-        .addOptions({ auto: "自动识别", duowei: "多维表格 · 个人微信收件箱", wechat2ob: "WeChat2Ob" })
+        .addOptions({ auto: translateUi("自动识别"), duowei: translateUi("多维表格 · 个人微信收件箱"), wechat2ob: "WeChat2Ob" })
         .setValue(config.source)
         .onChange((value) => {
           ctx.update({ source: value === "duowei" || value === "wechat2ob" ? value : "auto" });
           ctx.refresh();
         }));
-    new Setting(container).setName("显示统计磁贴")
+    new Setting(container).setName(translateUi("显示统计磁贴"))
       .addToggle((toggle) => toggle.setValue(config.showStats).onChange((value) => ctx.update({ showStats: value })));
-    new Setting(container).setName("图片消息显示缩略图")
+    new Setting(container).setName(translateUi("图片消息显示缩略图"))
       .addToggle((toggle) => toggle.setValue(config.showThumbs).onChange((value) => ctx.update({ showThumbs: value })));
     if (config.source !== "wechat2ob") {
-      new Setting(container).setName("只显示待整理").setDesc("多维表格来源：状态为“待整理”的消息；点击「待整理」磁贴也可切换。")
+      new Setting(container).setName(translateUi("只显示待整理")).setDesc(translateUi("多维表格来源：状态为“待整理”的消息；点击「待整理」磁贴也可切换。"))
         .addToggle((toggle) => toggle.setValue(config.pendingOnly).onChange((value) => ctx.update({ pendingOnly: value })));
     }
-    addNumberSetting(container, { name: "只显示最近几天", desc: "0 表示不限。", value: config.days, min: 0, max: 365, onChange: (value) => ctx.update({ days: value }) });
-    addNumberSetting(container, { name: "最多条数", value: config.limit, min: 1, max: 50, onChange: (value) => ctx.update({ limit: value }) });
-    addSectionHeading(container, "消息类型（全不选 = 全部）");
+    addNumberSetting(container, { name: translateUi("只显示最近几天"), desc: translateUi("0 表示不限。"), value: config.days, min: 0, max: 365, onChange: (value) => ctx.update({ days: value }) });
+    addNumberSetting(container, { name: translateUi("最多条数"), value: config.limit, min: 1, max: 50, onChange: (value) => ctx.update({ limit: value }) });
+    addSectionHeading(container, translateUi("消息类型（全不选 = 全部）"));
     for (const [kind, meta] of Object.entries(KIND_META)) {
       if (kind === "unknown") continue;
       new Setting(container).setName(meta.label)
@@ -586,12 +587,12 @@ export const wechatWidget: WidgetDefinition<WechatConfig> = {
         }));
     }
     if (config.source !== "wechat2ob") {
-      addSectionHeading(container, "多维表格 · 个人微信收件箱");
-      new Setting(container).setName("多维表格插件 id").setDesc("默认 duowei-table-pro；表路径与字段映射从它的设置读取。")
+      addSectionHeading(container, translateUi("多维表格 · 个人微信收件箱"));
+      new Setting(container).setName(translateUi("多维表格插件 id")).setDesc(translateUi("默认 duowei-table-pro；表路径与字段映射从它的设置读取。"))
         .addText((text) => text.setValue(config.duoweiPluginId).onChange((value) => ctx.update({ duoweiPluginId: value.trim() })));
       addPathSetting(container, ctx.app, {
-        name: "收件箱表格",
-        desc: "留空自动读多维表格设置（默认 多维表格/微信收件箱.duowei）。",
+        name: translateUi("收件箱表格"),
+        desc: translateUi("留空自动读多维表格设置（默认 多维表格/微信收件箱.duowei）。"),
         value: config.duoweiTablePath,
         suggest: { files: true, extensions: ["duowei"] },
         onChange: (value) => ctx.update({ duoweiTablePath: value })
@@ -599,11 +600,11 @@ export const wechatWidget: WidgetDefinition<WechatConfig> = {
     }
     if (config.source !== "duowei") {
       addSectionHeading(container, "WeChat2Ob");
-      new Setting(container).setName("插件 id").setDesc("默认 wechat2ob；会读取该插件 data.json 里的收件目录、日记目录与表格设置。")
+      new Setting(container).setName(translateUi("插件 id")).setDesc(translateUi("默认 wechat2ob；会读取该插件 data.json 里的收件目录、日记目录与表格设置。"))
         .addText((text) => text.setValue(config.pluginId).onChange((value) => ctx.update({ pluginId: value.trim() })));
       addPathSetting(container, ctx.app, {
-        name: "同步日志目录",
-        desc: "留空自动使用插件目录下的 state。",
+        name: translateUi("同步日志目录"),
+        desc: translateUi("留空自动使用插件目录下的 state。"),
         value: config.stateFolder,
         suggest: { files: false, folders: true },
         onChange: (value) => ctx.update({ stateFolder: value })

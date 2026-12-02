@@ -1630,6 +1630,1202 @@ const messages = {
   "脚本文件：{path}": {
     "ja": "スクリプト：{path}",
     "en": "Script file: {path}"
+  },
+  "手写": {
+    "ja": "手書き",
+    "en": "Handwriting"
+  },
+  "文本": {
+    "ja": "テキスト",
+    "en": "Text"
+  },
+  "原文": {
+    "ja": "原文",
+    "en": "Source text"
+  },
+  "手写笔记": {
+    "ja": "手書きノート",
+    "en": "Handwritten note"
+  },
+  "收藏": {
+    "ja": "お気に入り",
+    "en": "Favorite"
+  },
+  "批注": {
+    "ja": "注釈",
+    "en": "Annotation"
+  },
+  "待补充题干": {
+    "ja": "問題文が未入力です",
+    "en": "Question stem missing"
+  },
+  "未找到 Mobile Ink Annotation Pro 的命令，请确认插件已启用": {
+    "ja": "Mobile Ink Annotation Proのコマンドが見つかりません。有効化されているか確認してください。",
+    "en": "Mobile Ink Annotation Pro command not found. Check that the plugin is enabled."
+  },
+  "已打开题库，请点击“新建题目”开始录入": {
+    "ja": "問題集を開きました。「新規問題」を押して入力してください。",
+    "en": "Question bank opened. Select New question to enter a question."
+  },
+  "单选": {
+    "ja": "単一選択",
+    "en": "Single choice"
+  },
+  "多选": {
+    "ja": "複数選択",
+    "en": "Multiple choice"
+  },
+  "判断": {
+    "ja": "正誤判定",
+    "en": "True/false"
+  },
+  "填空": {
+    "ja": "穴埋め",
+    "en": "Fill in the blank"
+  },
+  "简答": {
+    "ja": "短答",
+    "en": "Short answer"
+  },
+  "计算": {
+    "ja": "計算",
+    "en": "Calculation"
+  },
+  "案例": {
+    "ja": "事例",
+    "en": "Case study"
+  },
+  "题目": {
+    "ja": "問題",
+    "en": "Question"
+  },
+  "收件箱待处理": {
+    "ja": "受信箱の未処理",
+    "en": "Inbox pending"
+  },
+  "今日新增批注": {
+    "ja": "今日の新規注釈",
+    "en": "New annotations today"
+  },
+  "收藏卡片": {
+    "ja": "お気に入りカード",
+    "en": "Favorite cards"
+  },
+  "已归档": {
+    "ja": "アーカイブ済み",
+    "en": "Archived"
+  },
+  "全部": {
+    "ja": "すべて",
+    "en": "All"
+  },
+  "收件箱": {
+    "ja": "受信箱",
+    "en": "Inbox"
+  },
+  "收件箱已清空，今天没有待处理的批注": {
+    "ja": "受信箱は空です。今日の未処理注釈はありません。",
+    "en": "Inbox is clear; no pending annotations today."
+  },
+  "没有符合条件的批注": {
+    "ja": "条件に一致する注釈がありません",
+    "en": "No matching annotations"
+  },
+  "卡片": {
+    "ja": "カード",
+    "en": "Card"
+  },
+  "今日待复习": {
+    "ja": "今日の復習",
+    "en": "Due for review today"
+  },
+  "开始今日复习": {
+    "ja": "今日の復習を開始",
+    "en": "Start today's review"
+  },
+  "新题": {
+    "ja": "新規問題",
+    "en": "New questions"
+  },
+  "难题": {
+    "ja": "難問",
+    "en": "Difficult questions"
+  },
+  "打开题库": {
+    "ja": "問題集を開く",
+    "en": "Open question bank"
+  },
+  "新增题目": {
+    "ja": "問題を追加",
+    "en": "Add question"
+  },
+  "今日无到期": {
+    "ja": "今日の復習期限なし",
+    "en": "None due today"
+  },
+  "题库还没有题目。": {
+    "ja": "問題集に問題がありません。",
+    "en": "The question bank is empty."
+  },
+  "创建第一道题": {
+    "ja": "最初の問題を作成",
+    "en": "Create first question"
+  },
+  "打开题目": {
+    "ja": "問題を開く",
+    "en": "Open question"
+  },
+  "每日一题": {
+    "ja": "今日の一問",
+    "en": "Daily question"
+  },
+  "查看题目 →": {
+    "ja": "問題を見る →",
+    "en": "View question →"
+  },
+  "批注与复习": {
+    "ja": "注釈と復習",
+    "en": "Annotations and review"
+  },
+  "Mobile Ink Annotation：今日待复习题数、收件箱待处理、今日新增，以及最近批注（缩略图 / OCR 文字 / 标签 / 卡片）。": {
+    "ja": "Mobile Ink Annotationの復習予定、未処理項目、今日の新規項目、最近の注釈（サムネイル・OCR・タグ・カード）。",
+    "en": "Mobile Ink Annotation: due reviews, pending inbox, new items today and recent annotations (thumbnails, OCR, tags and cards)."
+  },
+  "未找到数据": {
+    "ja": "データが見つかりません",
+    "en": "No data found"
+  },
+  "未读取到批注中心数据：请确认已安装 Mobile Ink Annotation Pro 并打开过批注中心，或在设置里指定数据目录。": {
+    "ja": "注釈データを読み込めません。Mobile Ink Annotation Proをインストールして注釈センターを開くか、データフォルダを設定してください。",
+    "en": "No annotation center data. Install Mobile Ink Annotation Pro and open its center, or specify the data directory."
+  },
+  "打开批注中心": {
+    "ja": "注釈センターを開く",
+    "en": "Open annotation center"
+  },
+  "卡片收藏夹": {
+    "ja": "お気に入りカード",
+    "en": "Favorite cards"
+  },
+  "复习": {
+    "ja": "復習",
+    "en": "Review"
+  },
+  "默认面板": {
+    "ja": "既定のパネル",
+    "en": "Default panel"
+  },
+  "复习（题库）": {
+    "ja": "復習（問題集）",
+    "en": "Review (question bank)"
+  },
+  "显示统计磁贴": {
+    "ja": "統計タイルを表示",
+    "en": "Show statistics tiles"
+  },
+  "显示批注列表": {
+    "ja": "注釈一覧を表示",
+    "en": "Show annotation list"
+  },
+  "显示缩略图": {
+    "ja": "サムネイルを表示",
+    "en": "Show thumbnails"
+  },
+  "默认状态筛选": {
+    "ja": "既定の状態フィルター",
+    "en": "Default status filter"
+  },
+  "只看集合": {
+    "ja": "コレクションを限定",
+    "en": "Filter collection"
+  },
+  "填集合 id 或名称（如 错题 / 收藏），留空显示全部。": {
+    "ja": "コレクションIDまたは名前を入力。空欄で全件表示。",
+    "en": "Enter collection ID or name; blank shows all."
+  },
+  "最近更新": {
+    "ja": "最近の更新",
+    "en": "Recently updated"
+  },
+  "最多条数": {
+    "ja": "最大表示件数",
+    "en": "Maximum items"
+  },
+  "数据来源": {
+    "ja": "データソース",
+    "en": "Data source"
+  },
+  "插件 id": {
+    "ja": "プラグインID",
+    "en": "Plugin ID"
+  },
+  "默认 mobile-ink-annotation-pro；目录留空时会从该插件的 data.json 读取自定义数据目录。": {
+    "ja": "既定はmobile-ink-annotation-pro。フォルダが空欄の場合はプラグインのdata.jsonから取得します。",
+    "en": "Default: mobile-ink-annotation-pro. If blank, read its data.json for the directory."
+  },
+  "批注中心目录": {
+    "ja": "注釈センターのフォルダ",
+    "en": "Annotation center directory"
+  },
+  "包含 index.json / question-bank.json 的目录，留空自动检测。": {
+    "ja": "index.json / question-bank.jsonがあるフォルダ。空欄で自動検出。",
+    "en": "Directory containing index.json and question-bank.json; blank auto-detects."
+  },
+  "原文批注目录": {
+    "ja": "原文注釈フォルダ",
+    "en": "Source annotation directory"
+  },
+  "卡片收藏目录": {
+    "ja": "お気に入りカードのフォルダ",
+    "en": "Favorite cards directory"
+  },
+  "库数据源表格的记录在运行时生成，请改用“嵌入”模式显示。": {
+    "ja": "保管庫データソースのレコードは実行時に生成されます。「埋め込み」モードを使用してください。",
+    "en": "Vault data-source records are generated at runtime. Use Embed mode."
+  },
+  "没有符合条件的记录": {
+    "ja": "条件に一致するレコードがありません",
+    "en": "No matching records"
+  },
+  "（无标题）": {
+    "ja": "（無題）",
+    "en": "(Untitled)"
+  },
+  "库里还没有 .duowei 表格；在多维表格里建一张带日期或状态字段的表，待办会自动出现在这里。": {
+    "ja": "保管庫に.duoweiテーブルがありません。日付または状態フィールドのあるテーブルを作成すると、タスクが自動表示されます。",
+    "en": "No .duowei tables. Create one with a date or status field to display tasks automatically."
+  },
+  "没有逾期、到期或进行中的记录，一切安好。": {
+    "ja": "期限超過・期限間近・進行中のレコードはありません。",
+    "en": "No overdue, due or in-progress records."
+  },
+  "待办与日程（多维表格）": {
+    "ja": "タスクと予定（多次元テーブル）",
+    "en": "Tasks and schedule (Duowei)"
+  },
+  "待办与日程": {
+    "ja": "タスクと予定",
+    "en": "Tasks and schedule"
+  },
+  "从库内所有 .duowei 表格提炼待办：已逾期、今天、即将到期、进行中、最近更新；也可切换为单表记录列表或嵌入视图。": {
+    "ja": "保管庫の.duoweiテーブルから期限超過・今日・期限間近・進行中・最近更新のタスクを抽出します。単一テーブル一覧や埋め込みビューにも対応。",
+    "en": "Extract overdue, today, upcoming, active and recently updated tasks from .duowei tables, or show a single table or embedded view."
+  },
+  "点击右上角齿轮选择一个 .duowei 表格": {
+    "ja": "右上の歯車から.duoweiテーブルを選択",
+    "en": "Use the gear to select a .duowei table"
+  },
+  "无法解析该 .duowei 文件": {
+    "ja": ".duoweiファイルを解析できません",
+    "en": "Could not parse .duowei file"
+  },
+  "未检测到多维表格插件，已回退为记录列表。": {
+    "ja": "多次元テーブルプラグインが見つからないため、レコード一覧を表示します。",
+    "en": "Duowei plugin not detected; showing record list."
+  },
+  "打开表格 ↗": {
+    "ja": "テーブルを開く ↗",
+    "en": "Open table ↗"
+  },
+  "显示方式": {
+    "ja": "表示方法",
+    "en": "Display mode"
+  },
+  "情报摘要：扫描库内全部表格，汇总今天 / 逾期 / 即将到期 / 进行中 / 最近更新的记录。记录列表：只看一张表，可按字段筛选。嵌入：由多维表格插件渲染指定视图或图表（需已启用该插件）。": {
+    "ja": "概要：全テーブルのタスクを集約。レコード一覧：1つのテーブルをフィルター表示。埋め込み：指定のビューやグラフを表示（プラグインが必要）。",
+    "en": "Digest: aggregate tasks across tables. Records: filter a single table. Embed: render a selected view or chart using the Duowei plugin."
+  },
+  "情报摘要（跨表格）": {
+    "ja": "概要（複数テーブル）",
+    "en": "Digest (across tables)"
+  },
+  "单表记录列表": {
+    "ja": "単一テーブルのレコード一覧",
+    "en": "Single-table records"
+  },
+  "嵌入表格视图 / 图表": {
+    "ja": "テーブルビュー・グラフの埋め込み",
+    "en": "Embed table view / chart"
+  },
+  "情报摘要设置": {
+    "ja": "概要設定",
+    "en": "Digest settings"
+  },
+  "只扫描该文件夹下的 .duowei 表格；留空为全库（自动跳过备份表与微信收件箱表）。": {
+    "ja": "指定フォルダ内の.duoweiテーブルのみ検索。空欄で保管庫全体（バックアップとWeChat受信箱は除外）。",
+    "en": "Scan .duowei tables in this folder; blank scans vault (skips backups and WeChat inbox)."
+  },
+  "排除的表格": {
+    "ja": "除外テーブル",
+    "en": "Excluded tables"
+  },
+  "一行一个 .duowei 路径或文件夹。": {
+    "ja": "1行につき1つの.duoweiパスまたはフォルダ。",
+    "en": "One .duowei path or folder per line."
+  },
+  "计划日期字段名": {
+    "ja": "予定日フィールド名",
+    "en": "Scheduled date fields"
+  },
+  "一行一个；留空时自动识别（截止 / 到期 / 开始 / 日期 …，跳过接收 / 创建 / 更新时间）。": {
+    "ja": "1行につき1つ。空欄なら締切・開始・日付等を自動認識し、受信・作成・更新日時を除外します。",
+    "en": "One per line; blank auto-detects due/start/date fields, excluding received/created/updated timestamps."
+  },
+  "今天": {
+    "ja": "今日",
+    "en": "Today"
+  },
+  "即将到期": {
+    "ja": "期限間近",
+    "en": "Upcoming"
+  },
+  "进行中（状态字段）": {
+    "ja": "進行中（状態フィールド）",
+    "en": "In progress (status field)"
+  },
+  "即将到期：未来几天": {
+    "ja": "期限間近：今後の日数",
+    "en": "Upcoming: days ahead"
+  },
+  "已逾期：回看几天": {
+    "ja": "期限超過：遡る日数",
+    "en": "Overdue: days back"
+  },
+  "最近更新：几天内": {
+    "ja": "最近更新：対象日数",
+    "en": "Recently updated: days"
+  },
+  "每个分区最多条数": {
+    "ja": "セクションごとの最大件数",
+    "en": "Maximum items per section"
+  },
+  "表格文件": {
+    "ja": "テーブルファイル",
+    "en": "Table file"
+  },
+  "（不使用）": {
+    "ja": "（使用しない）",
+    "en": "(Unused)"
+  },
+  "字段名": {
+    "ja": "フィールド名",
+    "en": "Field name"
+  },
+  "嵌入设置": {
+    "ja": "埋め込み設定",
+    "en": "Embed settings"
+  },
+  "视图": {
+    "ja": "ビュー",
+    "en": "View"
+  },
+  "留空使用第一个视图。": {
+    "ja": "空欄の場合は最初のビューを使用。",
+    "en": "Blank uses the first view."
+  },
+  "（默认视图）": {
+    "ja": "（既定ビュー）",
+    "en": "(Default view)"
+  },
+  "仪表盘图表": {
+    "ja": "ダッシュボードのグラフ",
+    "en": "Dashboard chart"
+  },
+  "填写仪表盘视图里的图表标题即可只显示该图表；留空显示表格。": {
+    "ja": "グラフのタイトルを入力するとそのグラフのみ表示します。空欄ならテーブル。",
+    "en": "Enter a chart title to show only that chart; blank shows the table."
+  },
+  "图表类型覆盖": {
+    "ja": "グラフの種類を上書き",
+    "en": "Chart type override"
+  },
+  "跟随图表设置": {
+    "ja": "グラフ設定に従う",
+    "en": "Use chart settings"
+  },
+  "数字": {
+    "ja": "数値",
+    "en": "Number"
+  },
+  "柱状图": {
+    "ja": "棒グラフ",
+    "en": "Bar chart"
+  },
+  "饼图": {
+    "ja": "円グラフ",
+    "en": "Pie chart"
+  },
+  "折线图": {
+    "ja": "折れ線グラフ",
+    "en": "Line chart"
+  },
+  "最多行数": {
+    "ja": "最大行数",
+    "en": "Maximum rows"
+  },
+  "限定显示列": {
+    "ja": "表示する列",
+    "en": "Visible columns"
+  },
+  "一行一个字段名；留空显示视图前 6 列。": {
+    "ja": "1行につき1つのフィールド名。空欄で最初の6列。",
+    "en": "One field per line; blank shows first six columns."
+  },
+  "记录列表设置": {
+    "ja": "レコード一覧設定",
+    "en": "Record list settings"
+  },
+  "正在读取表格字段…": {
+    "ja": "テーブルのフィールドを読み込み中…",
+    "en": "Loading table fields…"
+  },
+  "标题字段": {
+    "ja": "タイトルフィールド",
+    "en": "Title field"
+  },
+  "每条记录显示的主文字；留空用表格的标题字段。": {
+    "ja": "各レコードの主テキスト。空欄でテーブルのタイトルフィールド。",
+    "en": "Primary record text; blank uses table title field."
+  },
+  "附加显示字段": {
+    "ja": "追加表示フィールド",
+    "en": "Additional fields"
+  },
+  "一行一个字段名。": {
+    "ja": "1行につき1つのフィールド名。",
+    "en": "One field name per line."
+  },
+  "筛选字段": {
+    "ja": "フィルターフィールド",
+    "en": "Filter field"
+  },
+  "按单选 / 多选 / 勾选 / 文本字段筛选。": {
+    "ja": "単一選択・複数選択・チェック・テキストで絞り込みます。",
+    "en": "Filter by select, multi-select, checkbox or text."
+  },
+  "筛选值": {
+    "ja": "フィルター値",
+    "en": "Filter value"
+  },
+  "单选 / 多选填选项名；勾选填 true / false；文本按包含匹配。": {
+    "ja": "選択項目名、チェックはtrue/false、テキストは部分一致。",
+    "en": "Enter option names, true/false for checkboxes, or text substring."
+  },
+  "（任意）": {
+    "ja": "（任意）",
+    "en": "(Any)"
+  },
+  "日期字段": {
+    "ja": "日付フィールド",
+    "en": "Date field"
+  },
+  "配合下方日期范围，可做“今日日程”“本周到期”。": {
+    "ja": "下の日付範囲と組み合わせて今日の予定や今週の期限を表示します。",
+    "en": "Combine with date range to show today's schedule or due this week."
+  },
+  "日期范围": {
+    "ja": "日付範囲",
+    "en": "Date range"
+  },
+  "未来 7 天": {
+    "ja": "今後7日間",
+    "en": "Next 7 days"
+  },
+  "今天及以后": {
+    "ja": "今日以降",
+    "en": "Today and later"
+  },
+  "已过期": {
+    "ja": "期限切れ",
+    "en": "Expired"
+  },
+  "排序字段": {
+    "ja": "並べ替えフィールド",
+    "en": "Sort field"
+  },
+  "留空时按日期字段排序，再无则按更新时间倒序。": {
+    "ja": "空欄なら日付フィールド、なければ更新日時の降順。",
+    "en": "Blank sorts by date field, otherwise newest update first."
+  },
+  "排序方向": {
+    "ja": "並べ替え順",
+    "en": "Sort direction"
+  },
+  "升序": {
+    "ja": "昇順",
+    "en": "Ascending"
+  },
+  "降序": {
+    "ja": "降順",
+    "en": "Descending"
+  },
+  "多维": {
+    "ja": "多次元テーブル",
+    "en": "Duowei"
+  },
+  "微信": {
+    "ja": "WeChat",
+    "en": "WeChat"
+  },
+  "未找到批注中心命令，请确认手写批注插件已启用": {
+    "ja": "注釈センターのコマンドが見つかりません。手書き注釈プラグインを確認してください。",
+    "en": "Annotation center command not found. Check that the plugin is enabled."
+  },
+  "微信消息": {
+    "ja": "WeChatメッセージ",
+    "en": "WeChat message"
+  },
+  "未找到 WeChat2Ob 命令，请确认插件已启用": {
+    "ja": "WeChat2Obのコマンドが見つかりません。有効化されているか確認してください。",
+    "en": "WeChat2Ob command not found. Check that the plugin is enabled."
+  },
+  "聚合信息流（可选）": {
+    "ja": "統合フィード（オプション）",
+    "en": "Combined feed (optional)"
+  },
+  "把待办与日程、批注与复习、微信收件三个来源合成一条信息流；只想要一张卡片时用它，否则用上面三个独立组件。": {
+    "ja": "タスクと予定、注釈と復習、WeChat受信箱を1つのフィードに集約します。",
+    "en": "Combine tasks, annotations and WeChat inbox in a single feed."
+  },
+  "全部重点": {
+    "ja": "すべての重要項目",
+    "en": "All highlights"
+  },
+  "同步微信": {
+    "ja": "WeChatを同期",
+    "en": "Sync WeChat"
+  },
+  "批注中心": {
+    "ja": "注釈センター",
+    "en": "Annotation center"
+  },
+  "当前没有需要关注的信息": {
+    "ja": "確認が必要な情報はありません",
+    "en": "Nothing needs attention"
+  },
+  "显示来源": {
+    "ja": "表示する情報源",
+    "en": "Sources to display"
+  },
+  "多维表格信息": {
+    "ja": "多次元テーブル情報",
+    "en": "Duowei information"
+  },
+  "只提取有效记录，不嵌入表格界面。": {
+    "ja": "有効なレコードのみ抽出し、テーブル画面は埋め込みません。",
+    "en": "Extract relevant records without embedding the table."
+  },
+  "批注中心信息": {
+    "ja": "注釈センター情報",
+    "en": "Annotation center information"
+  },
+  "WeChat2Ob 信息": {
+    "ja": "WeChat2Ob情報",
+    "en": "WeChat2Ob information"
+  },
+  "显示已完成 / 已归档": {
+    "ja": "完了・アーカイブ済みを表示",
+    "en": "Show completed / archived"
+  },
+  "信息条数": {
+    "ja": "表示件数",
+    "en": "Number of items"
+  },
+  "多维表格 · 有效信息": {
+    "ja": "多次元テーブル・有効な情報",
+    "en": "Duowei · Relevant information"
+  },
+  "表格范围": {
+    "ja": "テーブルの範囲",
+    "en": "Table scope"
+  },
+  "留空扫描库内全部 .duowei（自动跳过备份表和微信收件箱表）；也可指定一张表或一个文件夹。提取逾期 / 今天 / 即将到期 / 进行中 / 最近更新的记录。": {
+    "ja": "空欄ならすべての.duoweiを検索（バックアップとWeChat受信箱は除外）。テーブルやフォルダを指定してタスクを抽出できます。",
+    "en": "Blank scans all .duowei tables excluding backups and WeChat inbox. Specify a table or folder to extract relevant tasks."
+  },
+  "留空 = 全库": {
+    "ja": "空欄 = 保管庫全体",
+    "en": "Blank = entire vault"
+  },
+  "完成状态": {
+    "ja": "完了状態",
+    "en": "Completed statuses"
+  },
+  "命中这些状态的记录默认不在首页出现。": {
+    "ja": "指定状態のレコードは既定でホームに表示しません。",
+    "en": "Records matching these statuses are hidden by default."
+  },
+  "批注插件 id": {
+    "ja": "注釈プラグインID",
+    "en": "Annotation plugin ID"
+  },
+  "批注中心数据目录": {
+    "ja": "注釈センターデータフォルダ",
+    "en": "Annotation center data directory"
+  },
+  "收藏卡片目录": {
+    "ja": "お気に入りカードフォルダ",
+    "en": "Favorite card directory"
+  },
+  "微信信息源": {
+    "ja": "WeChatの情報源",
+    "en": "WeChat source"
+  },
+  "优先读取 WeChat2Ob 的同步日志（含语音转写、附件、所在日记）；读不到时才从这张收件箱表格提取。": {
+    "ja": "WeChat2Obの同期ログ（音声文字起こし・添付・日記）を優先し、読み込めない場合は受信箱テーブルを使用します。",
+    "en": "Prefer WeChat2Ob sync logs (transcripts, attachments and daily notes), falling back to inbox table."
+  },
+  "文字": {
+    "ja": "テキスト",
+    "en": "Text"
+  },
+  "图片": {
+    "ja": "画像",
+    "en": "Image"
+  },
+  "语音": {
+    "ja": "音声",
+    "en": "Voice"
+  },
+  "视频": {
+    "ja": "動画",
+    "en": "Video"
+  },
+  "文件": {
+    "ja": "ファイル",
+    "en": "File"
+  },
+  "混合": {
+    "ja": "混合",
+    "en": "Mixed"
+  },
+  "其他": {
+    "ja": "その他",
+    "en": "Other"
+  },
+  "（空消息）": {
+    "ja": "（空のメッセージ）",
+    "en": "(Empty message)"
+  },
+  "未找到 WeChat2Ob 的命令，请确认插件已启用": {
+    "ja": "WeChat2Obのコマンドが見つかりません。有効化を確認してください。",
+    "en": "WeChat2Ob command not found. Check that the plugin is enabled."
+  },
+  "未找到多维表格的微信收件箱命令，请确认插件已启用": {
+    "ja": "多次元テーブルのWeChat受信箱コマンドが見つかりません。プラグインを確認してください。",
+    "en": "Duowei WeChat inbox command not found. Check that the plugin is enabled."
+  },
+  "标记失败": {
+    "ja": "マークできませんでした",
+    "en": "Marking failed"
+  },
+  "微信收件": {
+    "ja": "WeChat受信箱",
+    "en": "WeChat inbox"
+  },
+  "微信消息收件箱：今日 / 本周条数、待整理数、最近消息（文字 / 语音转写 / 图片缩略图）。自动识别多维表格内置的个人微信收件箱或 WeChat2Ob，可一键同步、标记已整理。": {
+    "ja": "WeChat受信箱の今日・今週・未整理件数と最近のメッセージを表示します。多次元テーブルまたはWeChat2Obを自動認識し、同期・整理済み操作に対応。",
+    "en": "WeChat inbox: today/week counts, pending items and recent messages. Detects Duowei inbox or WeChat2Ob, with sync and mark-as-organized actions."
+  },
+  "未读取到 WeChat2Ob 数据：请确认已安装并同步过消息，或在设置中指定 state 目录。": {
+    "ja": "WeChat2Obデータがありません。インストール・同期するかstateフォルダを指定してください。",
+    "en": "No WeChat2Ob data. Install and sync, or specify the state directory."
+  },
+  "未找到微信收件箱：请在多维表格里运行「创建个人微信收件箱表格」并同步，或安装 WeChat2Ob。": {
+    "ja": "WeChat受信箱が見つかりません。多次元テーブルで受信箱を作成・同期するかWeChat2Obをインストールしてください。",
+    "en": "WeChat inbox not found. Create and sync a Duowei inbox table, or install WeChat2Ob."
+  },
+  "立即同步": {
+    "ja": "今すぐ同期",
+    "en": "Sync now"
+  },
+  "创建微信收件箱表格": {
+    "ja": "WeChat受信箱テーブルを作成",
+    "en": "Create WeChat inbox table"
+  },
+  "打开收件箱": {
+    "ja": "受信箱を開く",
+    "en": "Open inbox"
+  },
+  "立即同步微信消息": {
+    "ja": "WeChatメッセージを今すぐ同期",
+    "en": "Sync WeChat messages now"
+  },
+  "今日消息": {
+    "ja": "今日のメッセージ",
+    "en": "Messages today"
+  },
+  "本周消息": {
+    "ja": "今週のメッセージ",
+    "en": "Messages this week"
+  },
+  "待整理": {
+    "ja": "未整理",
+    "en": "Pending"
+  },
+  "当前只显示待整理，点击显示全部": {
+    "ja": "未整理のみ表示中。クリックして全件表示。",
+    "en": "Showing pending only. Click to show all."
+  },
+  "点击只看待整理": {
+    "ja": "クリックして未整理のみ表示",
+    "en": "Click to show pending only"
+  },
+  "没有待整理的消息，收件箱已清空": {
+    "ja": "未整理のメッセージはありません。",
+    "en": "No pending messages; inbox is clear."
+  },
+  "还没有微信消息": {
+    "ja": "WeChatメッセージがありません",
+    "en": "No WeChat messages yet"
+  },
+  "标记为已整理": {
+    "ja": "整理済みにする",
+    "en": "Mark as organized"
+  },
+  "消息来源": {
+    "ja": "メッセージの参照元",
+    "en": "Message source"
+  },
+  "自动：多维表格内置的个人微信收件箱（表存在时）优先，否则 WeChat2Ob。": {
+    "ja": "自動：多次元テーブルの個人WeChat受信箱を優先し、なければWeChat2Obを使用します。",
+    "en": "Auto: prefer Duowei personal WeChat inbox, otherwise use WeChat2Ob."
+  },
+  "自动识别": {
+    "ja": "自動認識",
+    "en": "Auto-detect"
+  },
+  "多维表格 · 个人微信收件箱": {
+    "ja": "多次元テーブル・個人WeChat受信箱",
+    "en": "Duowei · Personal WeChat inbox"
+  },
+  "图片消息显示缩略图": {
+    "ja": "画像メッセージのサムネイルを表示",
+    "en": "Show image thumbnails"
+  },
+  "只显示待整理": {
+    "ja": "未整理のみ表示",
+    "en": "Show pending only"
+  },
+  "多维表格来源：状态为“待整理”的消息；点击「待整理」磁贴也可切换。": {
+    "ja": "多次元テーブルの未整理メッセージのみ表示。未整理タイルでも切り替え可能。",
+    "en": "For Duowei: show only pending messages; toggle using the Pending tile."
+  },
+  "只显示最近几天": {
+    "ja": "直近何日分を表示するか",
+    "en": "Show recent days"
+  },
+  "0 表示不限。": {
+    "ja": "0は無制限。",
+    "en": "0 means unlimited."
+  },
+  "消息类型（全不选 = 全部）": {
+    "ja": "メッセージ種類（未選択ならすべて）",
+    "en": "Message types (none selected = all)"
+  },
+  "多维表格插件 id": {
+    "ja": "多次元テーブルプラグインID",
+    "en": "Duowei plugin ID"
+  },
+  "默认 duowei-table-pro；表路径与字段映射从它的设置读取。": {
+    "ja": "既定はduowei-table-pro。テーブルパスとフィールド対応をその設定から取得します。",
+    "en": "Default: duowei-table-pro; read table path and field mapping from its settings."
+  },
+  "收件箱表格": {
+    "ja": "受信箱テーブル",
+    "en": "Inbox table"
+  },
+  "留空自动读多维表格设置（默认 多维表格/微信收件箱.duowei）。": {
+    "ja": "空欄で多次元テーブルの設定を自動取得します。",
+    "en": "Blank reads Duowei settings automatically."
+  },
+  "默认 wechat2ob；会读取该插件 data.json 里的收件目录、日记目录与表格设置。": {
+    "ja": "既定はwechat2ob。data.jsonから受信箱・日記フォルダ・テーブル設定を取得します。",
+    "en": "Default: wechat2ob; read inbox, daily note and table settings from data.json."
+  },
+  "同步日志目录": {
+    "ja": "同期ログフォルダ",
+    "en": "Sync log directory"
+  },
+  "留空自动使用插件目录下的 state。": {
+    "ja": "空欄でプラグインフォルダのstateを使用。",
+    "en": "Blank uses the plugin's state directory."
+  },
+  "主流媒体": {
+    "ja": "ニュース・RSS",
+    "en": "News and RSS"
+  },
+  "汇聚《求是》杂志、浙江宣传等主流权威媒体最新文章与重磅理论评论，支持在线阅读与一键剪藏到本地笔记。": {
+    "ja": "『求是』、浙江宣伝などのメディアやRSSを集約し、オンライン閲覧とノートへの保存に対応します。",
+    "en": "Aggregate articles from Qiushi, Zhejiang Propaganda and RSS feeds; read online and clip to local notes."
+  },
+  "正在获取最新文章…": {
+    "ja": "最新記事を取得中…",
+    "en": "Fetching latest articles…"
+  },
+  "刷新文章": {
+    "ja": "記事を更新",
+    "en": "Refresh articles"
+  },
+  "正在刷新最新订阅与主流媒体…": {
+    "ja": "購読フィードとニュースを更新中…",
+    "en": "Refreshing subscriptions and news…"
+  },
+  "搜索文章 / 作者 / 分类...": {
+    "ja": "記事・著者・カテゴリを検索...",
+    "en": "Search articles, authors or categories..."
+  },
+  "全部聚合": {
+    "ja": "すべてのフィード",
+    "en": "All feeds"
+  },
+  "全部其他订阅": {
+    "ja": "その他の購読すべて",
+    "en": "All other subscriptions"
+  },
+  "未加载到文章，请检查网络或点击刷新。": {
+    "ja": "記事を読み込めません。ネット接続を確認するか更新してください。",
+    "en": "No articles loaded. Check connection or refresh."
+  },
+  "立即刷新": {
+    "ja": "今すぐ更新",
+    "en": "Refresh now"
+  },
+  "订阅": {
+    "ja": "購読",
+    "en": "Subscription"
+  },
+  "🎙️ 播客": {
+    "ja": "ポッドキャスト",
+    "en": "Podcast"
+  },
+  "🎬 视频": {
+    "ja": "動画",
+    "en": "Video"
+  },
+  "封面": {
+    "ja": "表紙画像",
+    "en": "Cover"
+  },
+  "在新窗口打开原文": {
+    "ja": "新しいウィンドウで原文を開く",
+    "en": "Open original in new window"
+  },
+  "打开原文": {
+    "ja": "原文を開く",
+    "en": "Open original"
+  },
+  "已剪藏到笔记（点击打开）": {
+    "ja": "ノートに保存済み（クリックして開く）",
+    "en": "Clipped to note (click to open)"
+  },
+  "一键剪藏到笔记": {
+    "ja": "ノートへ保存",
+    "en": "Clip to note"
+  },
+  "内容频道与布局": {
+    "ja": "チャンネルとレイアウト",
+    "en": "Channels and layout"
+  },
+  "频道选择方式": {
+    "ja": "チャンネル選択方法",
+    "en": "Channel selector"
+  },
+  "下拉菜单最省空间且永不换行折叠；滚动胶囊以单行滑动展示。": {
+    "ja": "ドロップダウンは省スペース、横スクロールタブは1行で表示します。",
+    "en": "Dropdown saves space; scrolling tabs display in one row."
+  },
+  "下拉菜单（推荐，紧凑不换行）": {
+    "ja": "ドロップダウン（推奨）",
+    "en": "Dropdown (recommended)"
+  },
+  "横向滚动胶囊（单行）": {
+    "ja": "横スクロールタブ（1行）",
+    "en": "Horizontal scrolling tabs"
+  },
+  "默认显示频道": {
+    "ja": "既定のチャンネル",
+    "en": "Default channel"
+  },
+  "其他订阅": {
+    "ja": "その他の購読",
+    "en": "Other subscriptions"
+  },
+  "每批加载条数": {
+    "ja": "一度に読み込む件数",
+    "en": "Items per batch"
+  },
+  "下滑到底部会自动平滑加载下一批，直至浏览完全部文章。": {
+    "ja": "最下部までスクロールすると次の記事を自動読み込みします。",
+    "en": "Scrolling to the bottom loads the next batch automatically."
+  },
+  "启用《求是》杂志": {
+    "ja": "『求是』を有効化",
+    "en": "Enable Qiushi magazine"
+  },
+  "《求是》杂志目录 URL": {
+    "ja": "『求是』の目次URL",
+    "en": "Qiushi catalog URL"
+  },
+  "默认 2026 年目录；也可填写指定期号链接。": {
+    "ja": "既定は2026年の目次。特定号のURLも指定できます。",
+    "en": "Default: 2026 catalog; a specific issue URL is also accepted."
+  },
+  "启用浙江宣传": {
+    "ja": "浙江宣伝を有効化",
+    "en": "Enable Zhejiang Propaganda"
+  },
+  "浙江宣传专栏 URL": {
+    "ja": "浙江宣伝のコラムURL",
+    "en": "Zhejiang Propaganda column URL"
+  },
+  "一键剪藏到本地笔记": {
+    "ja": "ローカルノートへの保存",
+    "en": "Clip to local notes"
+  },
+  "启用一键剪藏": {
+    "ja": "ワンクリック保存を有効化",
+    "en": "Enable one-click clipping"
+  },
+  "在文章右侧显示剪藏按钮，一键抓取正文并在库内生成 Markdown 笔记。": {
+    "ja": "記事の右側に保存ボタンを表示し、本文を取得してMarkdownノートを作成します。",
+    "en": "Show a clip button beside articles to fetch content and create a Markdown note."
+  },
+  "剪藏目标文件夹": {
+    "ja": "保存先フォルダ",
+    "en": "Clipping destination"
+  },
+  "剪藏的文章将自动保存到该文件夹内，自动生成 Frontmatter 元数据。": {
+    "ja": "保存した記事を指定フォルダに格納し、frontmatterを生成します。",
+    "en": "Save clipped articles in this folder with generated frontmatter."
+  },
+  "自定义 RSS / OPML 订阅管理": {
+    "ja": "カスタムRSS・OPML購読管理",
+    "en": "Custom RSS / OPML subscriptions"
+  },
+  "追加导入全部": {
+    "ja": "すべて追加インポート",
+    "en": "Append all"
+  },
+  "未能从该文件中解析出有效的 OPML 订阅源。": {
+    "ja": "有効なOPML購読情報を解析できませんでした。",
+    "en": "No valid OPML subscriptions found in the file."
+  },
+  "📥 导入 OPML 文件": {
+    "ja": "OPMLファイルをインポート",
+    "en": "Import OPML file"
+  },
+  "⚡ 载入桌面 follow.opml": {
+    "ja": "デスクトップのfollow.opmlを読み込む",
+    "en": "Load desktop follow.opml"
+  },
+  "读取桌面上的 follow.opml 并快速导入": {
+    "ja": "デスクトップのfollow.opmlを読み込んでインポート",
+    "en": "Read and import follow.opml from desktop"
+  },
+  "桌面暂未检测到 follow.opml，请使用「导入 OPML 文件」手动选择。": {
+    "ja": "follow.opmlが見つかりません。OPMLファイルのインポートから選択してください。",
+    "en": "follow.opml not found. Use Import OPML file to select it manually."
+  },
+  "📋 粘贴代码导入": {
+    "ja": "コードを貼り付けてインポート",
+    "en": "Paste code to import"
+  },
+  "粘贴 OPML XML 代码": {
+    "ja": "OPML XMLを貼り付け",
+    "en": "Paste OPML XML"
+  },
+  "解析并导入": {
+    "ja": "解析してインポート",
+    "en": "Parse and import"
+  },
+  "未能解析出有效的 OPML 订阅源。": {
+    "ja": "有効なOPML購読情報がありません。",
+    "en": "No valid OPML subscriptions found."
+  },
+  "📤 导出 OPML 文件": {
+    "ja": "OPMLファイルをエクスポート",
+    "en": "Export OPML file"
+  },
+  "当前没有任何自定义订阅源可导出。": {
+    "ja": "エクスポートできるカスタム購読がありません。",
+    "en": "No custom subscriptions to export."
+  },
+  "当前暂无自定义订阅源。可点击上方按钮导入 OPML 文件，或点击下方「＋ 添加自定义源」手动添加。": {
+    "ja": "カスタム購読がありません。上のボタンでOPMLをインポートするか、下から購読を追加してください。",
+    "en": "No custom subscriptions. Import an OPML file above or add a custom feed below."
+  },
+  "全部暂停": {
+    "ja": "すべて停止",
+    "en": "Pause all"
+  },
+  "全部启用": {
+    "ja": "すべて有効化",
+    "en": "Enable all"
+  },
+  "删除分类": {
+    "ja": "カテゴリを削除",
+    "en": "Delete category"
+  },
+  "确认删除": {
+    "ja": "削除を確認",
+    "en": "Confirm deletion"
+  },
+  "启用/停用此源": {
+    "ja": "このフィードを有効・無効化",
+    "en": "Enable / disable this feed"
+  },
+  "媒体名称": {
+    "ja": "メディア名",
+    "en": "Feed name"
+  },
+  "RSS 地址": {
+    "ja": "RSS URL",
+    "en": "RSS URL"
+  },
+  "删除此订阅源": {
+    "ja": "この購読を削除",
+    "en": "Delete this subscription"
+  },
+  "＋ 添加自定义订阅源": {
+    "ja": "＋ カスタム購読を追加",
+    "en": "+ Add custom subscription"
+  },
+  "清空全部源": {
+    "ja": "すべての購読を消去",
+    "en": "Clear all feeds"
+  },
+  "清空全部自定义订阅源？": {
+    "ja": "カスタム購読をすべて消去しますか？",
+    "en": "Clear all custom subscriptions?"
+  },
+  "清空全部": {
+    "ja": "すべて消去",
+    "en": "Clear all"
+  },
+  "只看集合「{name}」": {
+    "ja": "コレクション「{name}」のみ",
+    "en": "Only collection “{name}”"
+  },
+  "已掌握 · 共 {count} 题": {
+    "ja": "習得済み・全 {count} 問",
+    "en": "Mastered · {count} questions total"
+  },
+  "开始今日复习 · {count}": {
+    "ja": "今日の復習を開始・{count}",
+    "en": "Start today's review · {count}"
+  },
+  "今日已复习 {done} 次，还有 {due} 题到期": {
+    "ja": "今日の復習 {done} 回、残り {due} 問",
+    "en": "Reviewed {done} today; {due} questions due"
+  },
+  "遗忘 {count} 次": {
+    "ja": "忘却 {count} 回",
+    "en": "Forgotten {count} times"
+  },
+  "收件箱 {inbox} · 待复习 {due}": {
+    "ja": "受信箱 {inbox}・復習 {due}",
+    "en": "Inbox {inbox} · Review {due}"
+  },
+  "{tables} 张表格 · {count} 条": {
+    "ja": "{tables} テーブル・{count} 件",
+    "en": "{tables} tables · {count} items"
+  },
+  "文件夹「{folder}」里没有 .duowei 表格": {
+    "ja": "フォルダ「{folder}」に.duoweiテーブルがありません",
+    "en": "No .duowei tables in “{folder}”"
+  },
+  "表格不存在：{path}": {
+    "ja": "テーブルが見つかりません：{path}",
+    "en": "Table not found: {path}"
+  },
+  "{name} · {count} 条": {
+    "ja": "{name}・{count} 件",
+    "en": "{name} · {count} records"
+  },
+  "显示「{label}」": {
+    "ja": "「{label}」を表示",
+    "en": "Show “{label}”"
+  },
+  "一行一个字段名，可选：{fields}": {
+    "ja": "1行につき1つのフィールド名。選択肢：{fields}",
+    "en": "One field per line. Available: {fields}"
+  },
+  "{count} 个附件": {
+    "ja": "添付 {count} 件",
+    "en": "{count} attachments"
+  },
+  "打开今日收件笔记（{path}）": {
+    "ja": "今日の受信ノートを開く（{path}）",
+    "en": "Open today's inbox note ({path})"
+  },
+  "打开收件箱表格（{path}）": {
+    "ja": "受信箱テーブルを開く（{path}）",
+    "en": "Open inbox table ({path})"
+  },
+  "最近 {days} 天没有微信消息": {
+    "ja": "直近 {days} 日間にWeChatメッセージはありません",
+    "en": "No WeChat messages in the last {days} days"
+  },
+  "打开剪藏文件夹（{path}）": {
+    "ja": "保存先フォルダを開く（{path}）",
+    "en": "Open clipping folder ({path})"
+  },
+  "未找到与“{query}”相关的订阅文章": {
+    "ja": "「{query}」に一致する記事がありません",
+    "en": "No articles matching “{query}”"
+  },
+  "作者：{author}": {
+    "ja": "著者：{author}",
+    "en": "Author: {author}"
+  },
+  "已剪藏：{path}（点击打开）": {
+    "ja": "保存済み：{path}（クリックして開く）",
+    "en": "Clipped: {path} (click to open)"
+  },
+  "已剪藏文章：《{title}》": {
+    "ja": "記事を保存しました：「{title}」",
+    "en": "Clipped article: “{title}”"
+  },
+  "剪藏失败：{error}": {
+    "ja": "保存に失敗しました：{error}",
+    "en": "Clipping failed: {error}"
+  },
+  "下滑自动加载 · 或点击加载更多（已显 {shown} / 共 {total} 篇）": {
+    "ja": "スクロールまたはクリックで続けて読み込む（{shown}/{total} 件）",
+    "en": "Scroll or click to load more ({shown}/{total} articles)"
+  },
+  "— 已显示全部 {count} 篇文章 —": {
+    "ja": "— 全 {count} 件の記事を表示済み —",
+    "en": "— All {count} articles shown —"
+  },
+  "解析成功：发现 {count} 个订阅源": {
+    "ja": "解析成功：{count} 件の購読を検出",
+    "en": "Parsed {count} subscriptions"
+  },
+  "已成功导入 {count} 个新订阅源！": {
+    "ja": "新規購読を {count} 件インポートしました",
+    "en": "Imported {count} new subscriptions"
+  },
+  "已成功导出 {count} 个订阅源至 OPML 文件": {
+    "ja": "{count} 件の購読をOPMLにエクスポートしました",
+    "en": "Exported {count} subscriptions to OPML"
+  },
+  "{count} 个源": {
+    "ja": "{count} フィード",
+    "en": "{count} feeds"
+  },
+  "删除分类「{name}」？": {
+    "ja": "カテゴリ「{name}」を削除しますか？",
+    "en": "Delete category “{name}”?"
+  },
+  "此操作将移除该分类下的全部 {count} 个订阅源。": {
+    "ja": "このカテゴリの購読 {count} 件をすべて削除します。",
+    "en": "Remove all {count} subscriptions in this category."
+  },
+  "确定要彻底删除现有的 {count} 个自定义订阅源吗？此操作无法撤销。": {
+    "ja": "既存のカスタム購読 {count} 件を完全に削除しますか？取り消せません。",
+    "en": "Permanently delete all {count} custom subscriptions? This cannot be undone."
   }
 } as const;
 

@@ -1,3 +1,4 @@
+import { translate as translateUi } from "../i18n";
 import { App, Notice, Setting, TFile, normalizePath, requestUrl, setIcon } from "obsidian";
 import { formatRelativeTime, todayIso } from "../utils/date";
 import { ensureFolder } from "../utils/vault";
@@ -1036,7 +1037,7 @@ export async function clipArticleToVault(app: App, item: MediaItem, folderName: 
     `# ${item.title}`,
     "",
     `> **来源**：${item.sourceName}${item.issue ? ` · ${item.issue}` : ""}${item.column ? ` · 【${item.column}】` : ""}${item.author ? ` · **作者**：${item.author}` : ""}`,
-    `> **发布时间**：${item.date || "未知"}`,
+    `> **发布时间**：${item.date || translateUi("未知")}`,
     `> **原文链接**：[${item.url}](${item.url})`,
     "",
     "---",
@@ -1058,7 +1059,7 @@ export async function clipArticleToVault(app: App, item: MediaItem, folderName: 
 
 export const mediaWidget: WidgetDefinition<MediaConfig> = {
   kind: "media",
-  name: "主流媒体",
+  name: translateUi("主流媒体"),
   description: "汇聚《求是》杂志、浙江宣传等主流权威媒体最新文章与重磅理论评论，支持在线阅读与一键剪藏到本地笔记。",
   icon: "newspaper",
   accent: "#dc2626",
@@ -1101,25 +1102,25 @@ export const mediaWidget: WidgetDefinition<MediaConfig> = {
 
     const updateSubtitle = (time: number, issue?: string): void => {
       const issueStr = issue ? ` · ${issue}` : "";
-      const timeStr = time ? formatRelativeTime(time) : "刚刚";
+      const timeStr = time ? formatRelativeTime(time) : translateUi("刚刚");
       ctx.setSubtitle(`${timeStr}更新${issueStr}`);
     };
 
     if (currentItems.length > 0) {
       updateSubtitle(initialCached?.fetchedAt || Date.now(), currentIssue);
     } else {
-      ctx.setSubtitle("正在获取最新文章…");
+      ctx.setSubtitle(translateUi("正在获取最新文章…"));
     }
 
     // 3. 头部动作：刷新按钮（支持旋转动效）与剪藏文件夹快捷跳转
     let refreshBtnEl: HTMLElement | null = null;
-    refreshBtnEl = ctx.addHeaderAction("refresh-cw", "刷新文章", () => {
-      new Notice("正在刷新最新订阅与主流媒体…", 2000);
+    refreshBtnEl = ctx.addHeaderAction("refresh-cw", translateUi("刷新文章"), () => {
+      new Notice(translateUi("正在刷新最新订阅与主流媒体…"), 2000);
       startSync(true);
     });
 
     if (config.showClipper && config.clipFolder.trim()) {
-      ctx.addHeaderAction("folder", `打开剪藏文件夹（${config.clipFolder}）`, (event) => {
+      ctx.addHeaderAction("folder", translateUi("打开剪藏文件夹（{path}）", { path: config.clipFolder }), (event) => {
         void ctx.openPath(config.clipFolder, { event });
       });
     }
@@ -1161,7 +1162,7 @@ export const mediaWidget: WidgetDefinition<MediaConfig> = {
     const searchWrap = toolbar.createDiv({ cls: "hp-media-search-wrap" });
     const searchInput = searchWrap.createEl("input", {
       cls: "hp-media-search",
-      attr: { type: "search", placeholder: "搜索文章 / 作者 / 分类...", value: searchKeyword }
+      attr: { type: "search", placeholder: translateUi("搜索文章 / 作者 / 分类..."), value: searchKeyword }
     });
 
     // 列表容器
@@ -1170,7 +1171,7 @@ export const mediaWidget: WidgetDefinition<MediaConfig> = {
     // 计算频道和分类选项
     const computeChannelOptions = (items: MediaItem[]): Array<{ key: string; label: string; count: number }> => {
       const options: Array<{ key: string; label: string; count: number }> = [
-        { key: "all", label: "全部聚合", count: items.length }
+        { key: "all", label: translateUi("全部聚合"), count: items.length }
       ];
       if (config.showQiushi) {
         const qCount = items.filter((item) => item.sourceKey === "qiushi").length;
@@ -1193,12 +1194,12 @@ export const mediaWidget: WidgetDefinition<MediaConfig> = {
       }
 
       if (catCounts.size >= 2) {
-        options.push({ key: "custom", label: "全部其他订阅", count: customItems.length });
+        options.push({ key: "custom", label: translateUi("全部其他订阅"), count: customItems.length });
         for (const [catName, count] of catCounts.entries()) {
           options.push({ key: `cat:${catName}`, label: `📁 ${catName}`, count });
         }
       } else if (customItems.length > 0) {
-        options.push({ key: "custom", label: "全部其他订阅", count: customItems.length });
+        options.push({ key: "custom", label: translateUi("全部其他订阅"), count: customItems.length });
       }
 
       const customFeedNames = Array.from(new Set(customItems.map((i) => i.sourceName)));
@@ -1289,9 +1290,9 @@ export const mediaWidget: WidgetDefinition<MediaConfig> = {
         }
         renderEmpty(list, {
           icon: "newspaper",
-          text: q ? `未找到与“${q}”相关的订阅文章` : "未加载到文章，请检查网络或点击刷新。",
+          text: q ? translateUi("未找到与“{query}”相关的订阅文章", { query: q }) : translateUi("未加载到文章，请检查网络或点击刷新。"),
           action: q ? undefined : {
-            label: "立即刷新",
+            label: translateUi("立即刷新"),
             onClick: () => {
               startSync(true);
             }
@@ -1322,21 +1323,21 @@ export const mediaWidget: WidgetDefinition<MediaConfig> = {
           titleRow.createSpan({ cls: "hp-media-badge hp-media-badge-cat", text: item.category });
         }
         if (item.mediaType === "audio") {
-          titleRow.createSpan({ cls: "hp-media-badge hp-media-badge-audio", text: "🎙️ 播客" });
+          titleRow.createSpan({ cls: "hp-media-badge hp-media-badge-audio", text: translateUi("🎙️ 播客") });
         } else if (item.mediaType === "video") {
-          titleRow.createSpan({ cls: "hp-media-badge hp-media-badge-video", text: "🎬 视频" });
+          titleRow.createSpan({ cls: "hp-media-badge hp-media-badge-video", text: translateUi("🎬 视频") });
         }
 
         if (item.column) {
           titleRow.createSpan({ cls: "hp-media-column", text: item.column });
         }
 
-        const cleanDisplayTitle = item.title.trim() || "（无标题）";
+        const cleanDisplayTitle = item.title.trim() || translateUi("（无标题）");
         titleRow.createSpan({ cls: "hp-media-title", text: cleanDisplayTitle, attr: { title: cleanDisplayTitle } });
 
         const metaRow = content.createDiv({ cls: "hp-media-meta" });
         if (item.author) {
-          metaRow.createSpan({ cls: "hp-media-author", text: `作者：${item.author}` });
+          metaRow.createSpan({ cls: "hp-media-author", text: translateUi("作者：{author}", { author: item.author }) });
         }
         if (item.issue && item.sourceKey === "qiushi") {
           metaRow.createSpan({ cls: "hp-media-issue", text: item.issue.replace(/《?求是》?/, "") });
@@ -1349,7 +1350,7 @@ export const mediaWidget: WidgetDefinition<MediaConfig> = {
         if (item.thumbnail) {
           const thumb = row.createEl("img", {
             cls: "hp-media-thumb",
-            attr: { src: item.thumbnail, alt: "封面", loading: "lazy" }
+            attr: { src: item.thumbnail, alt: translateUi("封面"), loading: "lazy" }
           });
           thumb.addEventListener("error", () => {
             thumb.remove();
@@ -1360,7 +1361,7 @@ export const mediaWidget: WidgetDefinition<MediaConfig> = {
 
         const openBtn = actions.createEl("button", {
           cls: "hp-media-btn clickable-icon",
-          attr: { "aria-label": "在新窗口打开原文", title: "打开原文" }
+          attr: { "aria-label": translateUi("在新窗口打开原文"), title: translateUi("打开原文") }
         });
         setIcon(openBtn, "external-link");
         openBtn.addEventListener("click", (e) => {
@@ -1376,8 +1377,8 @@ export const mediaWidget: WidgetDefinition<MediaConfig> = {
           const clipBtn = actions.createEl("button", {
             cls: `hp-media-btn clickable-icon hp-media-clip-btn${alreadyClipped ? " is-clipped" : ""}`,
             attr: {
-              "aria-label": alreadyClipped ? "已剪藏到笔记（点击打开）" : "一键剪藏到笔记",
-              title: alreadyClipped ? `已剪藏：${expectedPath}（点击打开）` : "一键剪藏到笔记"
+              "aria-label": alreadyClipped ? translateUi("已剪藏到笔记（点击打开）") : translateUi("一键剪藏到笔记"),
+              title: alreadyClipped ? translateUi("已剪藏：{path}（点击打开）", { path: expectedPath }) : translateUi("一键剪藏到笔记")
             }
           });
           setIcon(clipBtn, alreadyClipped ? "check" : "bookmark-plus");
@@ -1396,11 +1397,11 @@ export const mediaWidget: WidgetDefinition<MediaConfig> = {
                 clipBtn.removeClass("is-loading");
                 clipBtn.addClass("is-clipped");
                 setIcon(clipBtn, "check");
-                clipBtn.setAttribute("title", `已剪藏：${savedPath}（点击打开）`);
-                new Notice(`已剪藏文章：《${item.title}》`, 4000);
+                clipBtn.setAttribute("title", translateUi("已剪藏：{path}（点击打开）", { path: savedPath }));
+                new Notice(translateUi("已剪藏文章：《{title}》", { title: item.title }), 4000);
               } catch (err) {
                 clipBtn.removeClass("is-loading");
-                new Notice(`剪藏失败：${err instanceof Error ? err.message : String(err)}`);
+                new Notice(translateUi("剪藏失败：{error}", { error: err instanceof Error ? err.message : String(err) }));
               }
             })();
           });
@@ -1412,7 +1413,7 @@ export const mediaWidget: WidgetDefinition<MediaConfig> = {
       if (displayedItems.length < totalItemsCount) {
         const loadMoreBtn = footer.createEl("button", {
           cls: "hp-media-load-more",
-          text: `下滑自动加载 · 或点击加载更多（已显 ${displayedItems.length} / 共 ${totalItemsCount} 篇）`,
+          text: translateUi("下滑自动加载 · 或点击加载更多（已显 {shown} / 共 {total} 篇）", { shown: displayedItems.length, total: totalItemsCount }),
           attr: { type: "button" }
         });
         loadMoreBtn.addEventListener("click", () => {
@@ -1422,7 +1423,7 @@ export const mediaWidget: WidgetDefinition<MediaConfig> = {
       } else {
         footer.createSpan({
           cls: "hp-media-footer-end",
-          text: `— 已显示全部 ${totalItemsCount} 篇文章 —`
+          text: translateUi("— 已显示全部 {count} 篇文章 —", { count: totalItemsCount })
         });
       }
     };
@@ -1540,24 +1541,24 @@ export const mediaWidget: WidgetDefinition<MediaConfig> = {
   renderSettings(container, ctx) {
     const { config } = ctx;
 
-    addSectionHeading(container, "内容频道与布局");
+    addSectionHeading(container, translateUi("内容频道与布局"));
 
-    new Setting(container).setName("频道选择方式")
-      .setDesc("下拉菜单最省空间且永不换行折叠；滚动胶囊以单行滑动展示。")
+    new Setting(container).setName(translateUi("频道选择方式"))
+      .setDesc(translateUi("下拉菜单最省空间且永不换行折叠；滚动胶囊以单行滑动展示。"))
       .addDropdown((dropdown) => dropdown
-        .addOptions({ dropdown: "下拉菜单（推荐，紧凑不换行）", tabs: "横向滚动胶囊（单行）" })
+        .addOptions({ dropdown: translateUi("下拉菜单（推荐，紧凑不换行）"), tabs: translateUi("横向滚动胶囊（单行）") })
         .setValue(config.navStyle)
         .onChange((value) => ctx.update({ navStyle: value as NavStyle })));
 
-    new Setting(container).setName("默认显示频道")
+    new Setting(container).setName(translateUi("默认显示频道"))
       .addDropdown((dropdown) => dropdown
         .addOptions({ all: "全部聚合", qiushi: "《求是》杂志", zjxc: "浙江宣传", custom: "其他订阅" })
         .setValue(config.channel.startsWith("custom:") || config.channel.startsWith("cat:") ? "custom" : config.channel)
         .onChange((value) => ctx.update({ channel: value })));
 
     addNumberSetting(container, {
-      name: "每批加载条数",
-      desc: "下滑到底部会自动平滑加载下一批，直至浏览完全部文章。",
+      name: translateUi("每批加载条数"),
+      desc: translateUi("下滑到底部会自动平滑加载下一批，直至浏览完全部文章。"),
       value: config.limit,
       min: 5,
       max: 100,
@@ -1568,7 +1569,7 @@ export const mediaWidget: WidgetDefinition<MediaConfig> = {
       .addToggle((toggle) => toggle.setValue(config.showQiushi).onChange((val) => ctx.update({ showQiushi: val })));
 
     new Setting(container).setName("《求是》杂志目录 URL")
-      .setDesc("默认 2026 年目录；也可填写指定期号链接。")
+      .setDesc(translateUi("默认 2026 年目录；也可填写指定期号链接。"))
       .addText((text) => text.setValue(config.qiushiUrl).onChange((val) => ctx.update({ qiushiUrl: val.trim() })));
 
     new Setting(container).setName("启用浙江宣传")
@@ -1577,21 +1578,21 @@ export const mediaWidget: WidgetDefinition<MediaConfig> = {
     new Setting(container).setName("浙江宣传专栏 URL")
       .addText((text) => text.setValue(config.zjxcUrl).onChange((val) => ctx.update({ zjxcUrl: val.trim() })));
 
-    addSectionHeading(container, "一键剪藏到本地笔记");
-    new Setting(container).setName("启用一键剪藏")
-      .setDesc("在文章右侧显示剪藏按钮，一键抓取正文并在库内生成 Markdown 笔记。")
+    addSectionHeading(container, translateUi("一键剪藏到本地笔记"));
+    new Setting(container).setName(translateUi("启用一键剪藏"))
+      .setDesc(translateUi("在文章右侧显示剪藏按钮，一键抓取正文并在库内生成 Markdown 笔记。"))
       .addToggle((toggle) => toggle.setValue(config.showClipper).onChange((val) => ctx.update({ showClipper: val })));
 
     addPathSetting(container, ctx.app, {
-      name: "剪藏目标文件夹",
-      desc: "剪藏的文章将自动保存到该文件夹内，自动生成 Frontmatter 元数据。",
+      name: translateUi("剪藏目标文件夹"),
+      desc: translateUi("剪藏的文章将自动保存到该文件夹内，自动生成 Frontmatter 元数据。"),
       value: config.clipFolder,
-      placeholder: "主流媒体",
+      placeholder: translateUi("主流媒体"),
       suggest: { files: false, folders: true },
       onChange: (val) => ctx.update({ clipFolder: val })
     });
 
-    addSectionHeading(container, "自定义 RSS / OPML 订阅管理");
+    addSectionHeading(container, translateUi("自定义 RSS / OPML 订阅管理"));
 
     const feeds = (config.customFeeds || []).map((f) => ({ ...f }));
     const commitFeeds = (): void => ctx.update({ customFeeds: feeds.map((f) => ({ ...f })) });
@@ -1609,9 +1610,9 @@ export const mediaWidget: WidgetDefinition<MediaConfig> = {
       const summary = Array.from(catCounts.entries()).map(([c, n]) => `${c} (${n})`).join("、");
 
       new ConfirmModal(ctx.app, {
-        title: `解析成功：发现 ${incoming.length} 个订阅源`,
+        title: translateUi("解析成功：发现 {count} 个订阅源", { count: incoming.length }),
         message: `包含分类：${summary}。\n\n选择“追加导入”将新增至现有列表；选择“覆盖导入”将替换现有列表。`,
-        confirmText: "追加导入全部"
+        confirmText: translateUi("追加导入全部")
       }, () => {
         // 去重合并（按 URL）
         const existingUrls = new Set(feeds.map((f) => f.url));
@@ -1625,7 +1626,7 @@ export const mediaWidget: WidgetDefinition<MediaConfig> = {
         }
         commitFeeds();
         ctx.refresh();
-        new Notice(`已成功导入 ${addedCount} 个新订阅源！`);
+        new Notice(translateUi("已成功导入 {count} 个新订阅源！", { count: addedCount }));
       }).open();
     };
 
@@ -1641,7 +1642,7 @@ export const mediaWidget: WidgetDefinition<MediaConfig> = {
         const text = typeof reader.result === "string" ? reader.result : "";
         const parsed = parseOpml(text);
         if (parsed.length === 0) {
-          new Notice("未能从该文件中解析出有效的 OPML 订阅源。");
+          new Notice(translateUi("未能从该文件中解析出有效的 OPML 订阅源。"));
           return;
         }
         handleImportedFeeds(parsed);
@@ -1651,7 +1652,7 @@ export const mediaWidget: WidgetDefinition<MediaConfig> = {
 
     const importFileBtn = opmlBar.createEl("button", {
       cls: "mod-cta hp-opml-btn",
-      text: "📥 导入 OPML 文件",
+      text: translateUi("📥 导入 OPML 文件"),
       attr: { type: "button" }
     });
     importFileBtn.addEventListener("click", () => fileInput.click());
@@ -1659,8 +1660,8 @@ export const mediaWidget: WidgetDefinition<MediaConfig> = {
     // 2. ⚡ 从桌面快速载入 follow.opml
     const loadDesktopBtn = opmlBar.createEl("button", {
       cls: "hp-opml-btn",
-      text: "⚡ 载入桌面 follow.opml",
-      attr: { type: "button", title: "读取桌面上的 follow.opml 并快速导入" }
+      text: translateUi("⚡ 载入桌面 follow.opml"),
+      attr: { type: "button", title: translateUi("读取桌面上的 follow.opml 并快速导入") }
     });
     loadDesktopBtn.addEventListener("click", () => {
       let content = "";
@@ -1682,7 +1683,7 @@ export const mediaWidget: WidgetDefinition<MediaConfig> = {
       }
 
       if (!content) {
-        new Notice("桌面暂未检测到 follow.opml，请使用「导入 OPML 文件」手动选择。");
+        new Notice(translateUi("桌面暂未检测到 follow.opml，请使用「导入 OPML 文件」手动选择。"));
         return;
       }
 
@@ -1693,18 +1694,18 @@ export const mediaWidget: WidgetDefinition<MediaConfig> = {
     // 3. 📋 粘贴 OPML 代码
     const pasteBtn = opmlBar.createEl("button", {
       cls: "hp-opml-btn",
-      text: "📋 粘贴代码导入",
+      text: translateUi("📋 粘贴代码导入"),
       attr: { type: "button" }
     });
     pasteBtn.addEventListener("click", () => {
       new PromptModal(ctx.app, {
-        title: "粘贴 OPML XML 代码",
+        title: translateUi("粘贴 OPML XML 代码"),
         placeholder: "<?xml version=\"1.0\"?>\n<opml version=\"2.0\">...",
-        confirmText: "解析并导入"
+        confirmText: translateUi("解析并导入")
       }, (val) => {
         const parsed = parseOpml(val);
         if (parsed.length === 0) {
-          new Notice("未能解析出有效的 OPML 订阅源。");
+          new Notice(translateUi("未能解析出有效的 OPML 订阅源。"));
           return;
         }
         handleImportedFeeds(parsed);
@@ -1714,12 +1715,12 @@ export const mediaWidget: WidgetDefinition<MediaConfig> = {
     // 4. 📤 导出 OPML
     const exportBtn = opmlBar.createEl("button", {
       cls: "hp-opml-btn",
-      text: "📤 导出 OPML 文件",
+      text: translateUi("📤 导出 OPML 文件"),
       attr: { type: "button" }
     });
     exportBtn.addEventListener("click", () => {
       if (feeds.length === 0) {
-        new Notice("当前没有任何自定义订阅源可导出。");
+        new Notice(translateUi("当前没有任何自定义订阅源可导出。"));
         return;
       }
       const opmlXml = exportOpml(feeds, "Home Pages 订阅源备份");
@@ -1728,7 +1729,7 @@ export const mediaWidget: WidgetDefinition<MediaConfig> = {
       const a = createEl("a", { attr: { href: url, download: `home-pages-subscriptions-${todayIso()}.opml` } });
       a.click();
       URL.revokeObjectURL(url);
-      new Notice(`已成功导出 ${feeds.length} 个订阅源至 OPML 文件`);
+      new Notice(translateUi("已成功导出 {count} 个订阅源至 OPML 文件", { count: feeds.length }));
     });
 
     // 按分类组织折叠管理面板
@@ -1743,7 +1744,7 @@ export const mediaWidget: WidgetDefinition<MediaConfig> = {
     if (feeds.length === 0) {
       container.createEl("p", {
         cls: "hp-setting-tip",
-        text: "当前暂无自定义订阅源。可点击上方按钮导入 OPML 文件，或点击下方「＋ 添加自定义源」手动添加。"
+        text: translateUi("当前暂无自定义订阅源。可点击上方按钮导入 OPML 文件，或点击下方「＋ 添加自定义源」手动添加。")
       });
     }
 
@@ -1752,7 +1753,7 @@ export const mediaWidget: WidgetDefinition<MediaConfig> = {
       const headerEl = groupEl.createDiv({ cls: "hp-media-cat-header" });
       const titleWrap = headerEl.createDiv({ cls: "hp-media-cat-title" });
       titleWrap.createSpan({ text: `📁 ${catName}` });
-      titleWrap.createSpan({ cls: "hp-media-cat-badge", text: `${groupItems.length} 个源` });
+      titleWrap.createSpan({ cls: "hp-media-cat-badge", text: translateUi("{count} 个源", { count: groupItems.length }) });
 
       const actionsEl = headerEl.createDiv({ cls: "hp-media-cat-actions" });
 
@@ -1760,7 +1761,7 @@ export const mediaWidget: WidgetDefinition<MediaConfig> = {
       const allEnabled = groupItems.every((item) => item.feed.enabled !== false);
       const toggleCatBtn = actionsEl.createEl("button", {
         cls: "hp-opml-btn",
-        text: allEnabled ? "全部暂停" : "全部启用",
+        text: allEnabled ? translateUi("全部暂停") : translateUi("全部启用"),
         attr: { type: "button" }
       });
       toggleCatBtn.addEventListener("click", (e) => {
@@ -1776,15 +1777,15 @@ export const mediaWidget: WidgetDefinition<MediaConfig> = {
       // 删除整组分类
       const delCatBtn = actionsEl.createEl("button", {
         cls: "hp-opml-btn mod-warning",
-        text: "删除分类",
+        text: translateUi("删除分类"),
         attr: { type: "button" }
       });
       delCatBtn.addEventListener("click", (e) => {
         e.stopPropagation();
         new ConfirmModal(ctx.app, {
-          title: `删除分类「${catName}」？`,
-          message: `此操作将移除该分类下的全部 ${groupItems.length} 个订阅源。`,
-          confirmText: "确认删除",
+          title: translateUi("删除分类「{name}」？", { name: catName }),
+          message: translateUi("此操作将移除该分类下的全部 {count} 个订阅源。", { count: groupItems.length }),
+          confirmText: translateUi("确认删除"),
           danger: true
         }, () => {
           const toRemove = new Set(groupItems.map((item) => item.originalIndex));
@@ -1807,7 +1808,7 @@ export const mediaWidget: WidgetDefinition<MediaConfig> = {
         const setting = new Setting(row);
 
         setting.addToggle((toggle) => {
-          toggle.setTooltip("启用/停用此源")
+          toggle.setTooltip(translateUi("启用/停用此源"))
             .setValue(item.feed.enabled !== false)
             .onChange((val) => {
               item.feed.enabled = val;
@@ -1815,17 +1816,17 @@ export const mediaWidget: WidgetDefinition<MediaConfig> = {
             });
         });
 
-        setting.addText((t) => t.setPlaceholder("媒体名称").setValue(item.feed.name).onChange((v) => {
+        setting.addText((t) => t.setPlaceholder(translateUi("媒体名称")).setValue(item.feed.name).onChange((v) => {
           item.feed.name = v.trim();
           commitFeeds();
         }));
 
-        setting.addText((t) => t.setPlaceholder("RSS 地址").setValue(item.feed.url).onChange((v) => {
+        setting.addText((t) => t.setPlaceholder(translateUi("RSS 地址")).setValue(item.feed.url).onChange((v) => {
           item.feed.url = v.trim();
           commitFeeds();
         }));
 
-        setting.addExtraButton((btn) => btn.setIcon("trash-2").setTooltip("删除此订阅源").onClick(() => {
+        setting.addExtraButton((btn) => btn.setIcon("trash-2").setTooltip(translateUi("删除此订阅源")).onClick(() => {
           feeds.splice(item.originalIndex, 1);
           commitFeeds();
           ctx.refresh();
@@ -1834,18 +1835,18 @@ export const mediaWidget: WidgetDefinition<MediaConfig> = {
     }
 
     const footerBar = container.createDiv({ cls: "hp-media-footer-actions", attr: { style: "display: flex; gap: 8px; margin-top: 12px;" } });
-    new Setting(footerBar).addButton((btn) => btn.setButtonText("＋ 添加自定义订阅源").onClick(() => {
+    new Setting(footerBar).addButton((btn) => btn.setButtonText(translateUi("＋ 添加自定义订阅源")).onClick(() => {
       feeds.push({ name: "", url: "", category: "未分类", enabled: true });
       commitFeeds();
       ctx.refresh();
     }));
 
     if (feeds.length > 0) {
-      new Setting(footerBar).addButton((btn) => btn.setButtonText("清空全部源").setWarning().onClick(() => {
+      new Setting(footerBar).addButton((btn) => btn.setButtonText(translateUi("清空全部源")).setWarning().onClick(() => {
         new ConfirmModal(ctx.app, {
-          title: "清空全部自定义订阅源？",
-          message: `确定要彻底删除现有的 ${feeds.length} 个自定义订阅源吗？此操作无法撤销。`,
-          confirmText: "清空全部",
+          title: translateUi("清空全部自定义订阅源？"),
+          message: translateUi("确定要彻底删除现有的 {count} 个自定义订阅源吗？此操作无法撤销。", { count: feeds.length }),
+          confirmText: translateUi("清空全部"),
           danger: true
         }, () => {
           feeds.length = 0;
