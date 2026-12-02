@@ -1,3 +1,4 @@
+import { translate as t } from "./i18n";
 import { Notice, Plugin, WorkspaceLeaf } from "obsidian";
 import { DEFAULT_SETTINGS, HomePagesSettingTab, createDefaultPage, sanitizeSettings } from "./settings";
 import { createWidgetInstance } from "./widgets/registry";
@@ -25,11 +26,11 @@ export default class HomePagesPlugin extends Plugin {
     resumePomodoroTimers(this);
 
     this.registerView(VIEW_TYPE_HOME, (leaf) => new HomeView(leaf, this));
-    this.addRibbonIcon("home", "打开首页", () => void this.openHome());
-    this.addCommand({ id: "open-home", name: "打开首页", callback: () => void this.openHome() });
+    this.addRibbonIcon("home", t("打开首页"), () => void this.openHome());
+    this.addCommand({ id: "open-home", name: t("打开首页"), callback: () => void this.openHome() });
     this.addCommand({
       id: "toggle-edit-layout",
-      name: "编辑首页布局",
+      name: t("编辑首页布局"),
       checkCallback: (checking) => {
         const view = this.getActiveHomeView();
         if (!view) return false;
@@ -39,7 +40,7 @@ export default class HomePagesPlugin extends Plugin {
     });
     this.addCommand({
       id: "next-page",
-      name: "切换到下一个首页页面",
+      name: t("切换到下一个首页页面"),
       checkCallback: (checking) => {
         const view = this.getActiveHomeView();
         if (!view || this.settings.pages.length < 2) return false;
@@ -53,21 +54,21 @@ export default class HomePagesPlugin extends Plugin {
     });
     this.addCommand({
       id: "add-source-widgets",
-      name: "把「待办与日程 / 批注与复习 / 微信收件」加入当前首页",
+      name: t("把「待办与日程 / 批注与复习 / 微信收件」加入当前首页"),
       callback: () => void this.addSourceWidgets()
     });
     this.addCommand({
       id: "paste-custom-widget",
-      name: "粘贴代码新建自定义组件",
+      name: t("粘贴代码新建自定义组件"),
       callback: () => new PasteWidgetModal(this.app, this).open()
     });
     this.addCommand({
       id: "delete-custom-widget",
-      name: "删除自定义组件",
+      name: t("删除自定义组件"),
       callback: () => {
         const widgets = this.customWidgetManager.getLoadedWidgets();
         if (widgets.length === 0) {
-          new Notice("当前没有已载入的自定义组件");
+          new Notice(t("当前没有已载入的自定义组件"));
           return;
         }
         if (widgets.length === 1) {
@@ -151,7 +152,7 @@ export default class HomePagesPlugin extends Plugin {
     }
     await this.saveSettings();
     this.refreshViews();
-    new Notice(added > 0 ? `已加入 ${added} 个组件，可在“编辑布局”里调整位置` : "这三个组件已经在当前页上了");
+    new Notice(added > 0 ? t("已加入 {count} 个组件，可在“编辑布局”里调整位置", { count: added }) : t("这三个组件已经在当前页上了"));
   }
 
   openSettings(): void {
