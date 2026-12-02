@@ -2,7 +2,7 @@
 	"id": "home-pages",
 	"name": "Home Pages",
 	"version": "0.3.2",
-	"minAppVersion": "1.7.2",
+	"minAppVersion": "1.8.7",
 	"description": "Customizable homepage dashboard with greeting banners, recent notes, quick access, countdowns, pomodoro timer, daily quotes, habits, task kanban, and vault statistics.",
 	"author": "and",
 	"authorUrl": "https://peyote.info/",

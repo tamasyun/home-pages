@@ -6,6 +6,8 @@ Obsidian本体の表示言語に合わせて、自動的に日本語・英語・
 
 ## 導入
 
+Obsidian 1.8.7以降が必要です。
+
 1. 既存のVaultと .obsidian/plugins/home-pages/data.json をバックアップしてください。
 2. 公式のHome Pagesを無効化します（既存の設定ファイルは削除しないでください）。
 3. [Releases](https://github.com/tamasyun/home-pages/releases) から main.js、manifest.json、styles.css を取得し、Vault内の .obsidian/plugins/home-pages/ に配置します。data.json は上書きしません。
