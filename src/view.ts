@@ -1,3 +1,4 @@
+import { translate as t } from "./i18n";
 import { ItemView, Menu, TFile, WorkspaceLeaf, setIcon } from "obsidian";
 import type HomePagesPlugin from "./main";
 import type { HomePage, WidgetInstance } from "./types";
@@ -44,12 +45,12 @@ class WidgetHost {
     const definition = getWidgetDefinition(this.widget.kind);
     if (!definition) {
       const provider = this.widget.provider ?? getWidgetProvider(this.widget.kind);
-      this.subtitleEl.setText("等待插件");
+      this.subtitleEl.setText(t("等待插件"));
       renderEmpty(body, {
         icon: "plug",
         text: provider
-          ? `此组件由插件「${provider}」提供，启用该插件后会自动显示。`
-          : `组件类型「${this.widget.kind}」由第三方插件提供，插件尚未加载；配置已保留。`
+          ? t("此组件由插件「{provider}」提供，启用该插件后会自动显示。", { provider })
+          : t("组件类型「{kind}」由第三方插件提供，插件尚未加载；配置已保留。", { kind: this.widget.kind })
       });
       return;
     }
@@ -94,7 +95,7 @@ class WidgetHost {
       console.error(`Home Pages: widget "${this.widget.kind}" failed to render`, error);
       if (token === this.token) {
         body.empty();
-        body.createDiv({ cls: "hp-empty", text: "组件渲染失败，请检查配置" });
+        body.createDiv({ cls: "hp-empty", text: t("组件渲染失败，请检查配置") });
       }
     }
   }
@@ -135,7 +136,7 @@ export class HomeView extends ItemView {
   }
 
   getDisplayText(): string {
-    return this.plugin.getActivePage().name || "首页";
+    return this.plugin.getActivePage().name || t("首页");
   }
 
   getIcon(): string {
@@ -158,9 +159,9 @@ export class HomeView extends ItemView {
     this.toolbarEl = this.rootEl.createDiv({ cls: "hp-toolbar" });
     this.gridEl = this.rootEl.createDiv({ cls: "hp-grid" });
 
-    this.addAction("refresh-cw", "刷新", () => this.refreshWidgets());
-    this.addAction("pencil", "编辑布局", () => this.toggleEditing());
-    this.addAction("settings", "插件设置", () => this.plugin.openSettings());
+    this.addAction("refresh-cw", t("刷新"), () => this.refreshWidgets());
+    this.addAction("pencil", t("编辑布局"), () => this.toggleEditing());
+    this.addAction("settings", t("插件设置"), () => this.plugin.openSettings());
 
     const schedule = (file?: unknown): void => {
       if (file instanceof TFile && !["md", "base", "canvas", "duowei", "json"].includes(file.extension.toLowerCase())) return;
@@ -223,7 +224,7 @@ export class HomeView extends ItemView {
       const tab = this.tabsEl.createEl("button", {
         cls: `hp-tab${page.id === this.page.id ? " is-active" : ""}`,
         text: page.name,
-        attr: { type: "button", "data-id": page.id, title: this.editing ? "拖动标签调整页面顺序" : page.name }
+        attr: { type: "button", "data-id": page.id, title: this.editing ? t("拖动标签调整页面顺序") : page.name }
       });
       tab.addEventListener("click", () => void this.switchPage(page.id));
       tab.addEventListener("contextmenu", (event) => {
@@ -231,10 +232,10 @@ export class HomeView extends ItemView {
         this.showPageMenu(page, event);
       });
     }
-    const add = this.tabsEl.createEl("button", { cls: "hp-tab hp-tab-add", attr: { type: "button", "aria-label": "新建页面", title: "新建页面" } });
+    const add = this.tabsEl.createEl("button", { cls: "hp-tab hp-tab-add", attr: { type: "button", "aria-label": t("新建页面"), title: t("新建页面") } });
     setIcon(add, "plus");
     add.addEventListener("click", () => {
-      new PromptModal(this.app, { title: "新建页面", placeholder: "页面名称" }, async (name) => {
+      new PromptModal(this.app, { title: t("新建页面"), placeholder: t("页面名称") }, async (name) => {
         const page: HomePage = { id: createId("page"), name, widgets: [] };
         this.plugin.settings.pages.push(page);
         await this.switchPage(page.id);
@@ -248,21 +249,21 @@ export class HomeView extends ItemView {
     if (!this.editing) return;
     const hint = this.toolbarEl.createDiv({ cls: "hp-toolbar-hint" });
     setIcon(hint.createSpan({ cls: "hp-toolbar-hint-icon" }), "move");
-    hint.createSpan({ text: "拖动卡片标题或页面标签调整顺序，拖右下角手柄调整尺寸（均支持触屏）；齿轮配置内容。" });
+    hint.createSpan({ text: t("拖动卡片标题或页面标签调整顺序，拖右下角手柄调整尺寸（均支持触屏）；齿轮配置内容。") });
     const actions = this.toolbarEl.createDiv({ cls: "hp-toolbar-actions" });
     const add = actions.createEl("button", { cls: "hp-button", attr: { type: "button" } });
     setIcon(add.createSpan({ cls: "hp-button-icon" }), "plus");
-    add.createSpan({ text: "添加组件" });
+    add.createSpan({ text: t("添加组件") });
     add.addEventListener("click", () => this.promptAddWidget());
 
-    const paste = actions.createEl("button", { cls: "hp-button", attr: { type: "button", title: "直接粘贴代码注册并添加新组件" } });
+    const paste = actions.createEl("button", { cls: "hp-button", attr: { type: "button", title: t("直接粘贴代码注册并添加新组件") } });
     setIcon(paste.createSpan({ cls: "hp-button-icon" }), "code");
-    paste.createSpan({ text: "粘贴组件" });
+    paste.createSpan({ text: t("粘贴组件") });
     paste.addEventListener("click", () => this.promptPasteWidget());
 
     const done = actions.createEl("button", { cls: "hp-button mod-cta", attr: { type: "button" } });
     setIcon(done.createSpan({ cls: "hp-button-icon" }), "check");
-    done.createSpan({ text: "完成" });
+    done.createSpan({ text: t("完成") });
     done.addEventListener("click", () => this.toggleEditing(false));
   }
 
@@ -276,8 +277,8 @@ export class HomeView extends ItemView {
     if (widgets.length === 0) {
       const empty = this.gridEl.createDiv({ cls: "hp-grid-empty" });
       setIcon(empty.createDiv({ cls: "hp-grid-empty-icon" }), "layout-dashboard");
-      empty.createDiv({ text: "这个页面还没有组件" });
-      const button = empty.createEl("button", { cls: "hp-button mod-cta", text: "添加组件", attr: { type: "button" } });
+      empty.createDiv({ text: t("这个页面还没有组件") });
+      const button = empty.createEl("button", { cls: "hp-button mod-cta", text: t("添加组件"), attr: { type: "button" } });
       button.addEventListener("click", () => {
         if (!this.editing) this.toggleEditing(true);
         this.promptAddWidget();
@@ -297,14 +298,14 @@ export class HomeView extends ItemView {
 
     const header = card.createDiv({ cls: "hp-card-header" });
     const titleWrap = header.createDiv({ cls: "hp-card-title" });
-    const grip = titleWrap.createSpan({ cls: "hp-card-grip", attr: { "aria-label": "拖动排序", title: "拖动调整组件顺序" } });
+    const grip = titleWrap.createSpan({ cls: "hp-card-grip", attr: { "aria-label": t("拖动排序"), title: t("拖动调整组件顺序") } });
     setIcon(grip, "grip-vertical");
     setIcon(titleWrap.createSpan({ cls: "hp-card-icon" }), definition?.icon ?? "plug");
     titleWrap.createSpan({ cls: "hp-card-title-text", text: widgetDisplayTitle(widget) });
     const right = header.createDiv({ cls: "hp-card-header-right" });
     const subtitle = right.createSpan({ cls: "hp-card-subtitle" });
     const actions = right.createSpan({ cls: "hp-card-actions" });
-    const gear = right.createEl("button", { cls: "hp-card-gear clickable-icon", attr: { type: "button", "aria-label": "配置组件" } });
+    const gear = right.createEl("button", { cls: "hp-card-gear clickable-icon", attr: { type: "button", "aria-label": t("配置组件") } });
     setIcon(gear, "settings");
     gear.addEventListener("click", (event) => {
       event.stopPropagation();
@@ -316,7 +317,7 @@ export class HomeView extends ItemView {
     this.renderEditBar(card, widget);
     const handle = card.createDiv({
       cls: "hp-card-resize",
-      attr: { role: "button", tabindex: "0", "aria-label": "拖动调整尺寸（方向键逐格调整）", title: "拖动调整宽高" }
+      attr: { role: "button", tabindex: "0", "aria-label": t("拖动调整尺寸（方向键逐格调整）"), title: t("拖动调整宽高") }
     });
     setIcon(handle, "move-diagonal-2");
     this.bindResize(handle, card, widget.id);
@@ -347,22 +348,22 @@ export class HomeView extends ItemView {
     };
     const group = (): HTMLElement => bar.createDiv({ cls: "hp-editbtn-group" });
     const order = group();
-    order.appendChild(button("arrow-left", "前移", () => void this.moveWidget(widget.id, -1)));
-    order.appendChild(button("arrow-right", "后移", () => void this.moveWidget(widget.id, 1)));
+    order.appendChild(button("arrow-left", t("前移"), () => void this.moveWidget(widget.id, -1)));
+    order.appendChild(button("arrow-right", t("后移"), () => void this.moveWidget(widget.id, 1)));
     const width = group();
-    width.createSpan({ cls: "hp-editbtn-label", text: "宽" });
-    width.appendChild(button("minus", "减小宽度", () => void this.resizeWidget(widget.id, -1, 0)));
+    width.createSpan({ cls: "hp-editbtn-label", text: t("宽") });
+    width.appendChild(button("minus", t("减小宽度"), () => void this.resizeWidget(widget.id, -1, 0)));
     width.createSpan({ cls: "hp-editbtn-value", text: String(widget.w) });
-    width.appendChild(button("plus", "增加宽度", () => void this.resizeWidget(widget.id, 1, 0)));
+    width.appendChild(button("plus", t("增加宽度"), () => void this.resizeWidget(widget.id, 1, 0)));
     const height = group();
-    height.createSpan({ cls: "hp-editbtn-label", text: "高" });
-    height.appendChild(button("minus", "减小高度", () => void this.resizeWidget(widget.id, 0, -1)));
+    height.createSpan({ cls: "hp-editbtn-label", text: t("高") });
+    height.appendChild(button("minus", t("减小高度"), () => void this.resizeWidget(widget.id, 0, -1)));
     height.createSpan({ cls: "hp-editbtn-value", text: String(widget.h) });
-    height.appendChild(button("plus", "增加高度", () => void this.resizeWidget(widget.id, 0, 1)));
+    height.appendChild(button("plus", t("增加高度"), () => void this.resizeWidget(widget.id, 0, 1)));
     const misc = group();
-    misc.appendChild(button("settings", "配置", () => this.openWidgetSettings(widget.id)));
-    misc.appendChild(button("copy", "复制组件", () => void this.duplicateWidget(widget.id)));
-    misc.appendChild(button("trash-2", "删除组件", () => this.removeWidget(widget.id), "hp-danger"));
+    misc.appendChild(button("settings", t("配置"), () => this.openWidgetSettings(widget.id)));
+    misc.appendChild(button("copy", t("复制组件"), () => void this.duplicateWidget(widget.id)));
+    misc.appendChild(button("trash-2", t("删除组件"), () => this.removeWidget(widget.id), "hp-danger"));
   }
 
   // ---- 编辑操作 -------------------------------------------------------------
@@ -501,7 +502,7 @@ export class HomeView extends ItemView {
   private removeWidget(id: string): void {
     const widget = this.page.widgets.find((item) => item.id === id);
     if (!widget) return;
-    new ConfirmModal(this.app, { title: "删除组件", message: `确定删除“${widgetDisplayTitle(widget)}”？`, confirmText: "删除", danger: true }, async () => {
+    new ConfirmModal(this.app, { title: t("删除组件"), message: t("确定删除“{title}”？", { title: widgetDisplayTitle(widget) }), confirmText: t("删除"), danger: true }, async () => {
       const page = this.page;
       page.widgets = page.widgets.filter((item) => item.id !== id);
       await this.plugin.saveSettings();
@@ -527,18 +528,18 @@ export class HomeView extends ItemView {
 
   private showPageMenu(page: HomePage, event: MouseEvent): void {
     const menu = new Menu();
-    menu.addItem((item) => item.setTitle("重命名").setIcon("pencil").onClick(() => {
-      new PromptModal(this.app, { title: "重命名页面", value: page.name }, async (name) => {
+    menu.addItem((item) => item.setTitle(t("重命名")).setIcon("pencil").onClick(() => {
+      new PromptModal(this.app, { title: t("重命名页面"), value: page.name }, async (name) => {
         page.name = name;
         await this.plugin.saveSettings();
         this.applyLayout();
       }).open();
     }));
-    menu.addItem((item) => item.setTitle("向左移动").setIcon("arrow-left").onClick(() => void this.movePage(page.id, -1)));
-    menu.addItem((item) => item.setTitle("向右移动").setIcon("arrow-right").onClick(() => void this.movePage(page.id, 1)));
+    menu.addItem((item) => item.setTitle(t("向左移动")).setIcon("arrow-left").onClick(() => void this.movePage(page.id, -1)));
+    menu.addItem((item) => item.setTitle(t("向右移动")).setIcon("arrow-right").onClick(() => void this.movePage(page.id, 1)));
     menu.addSeparator();
-    menu.addItem((item) => item.setTitle("删除页面").setIcon("trash-2").setDisabled(this.plugin.settings.pages.length <= 1).onClick(() => {
-      new ConfirmModal(this.app, { title: "删除页面", message: `确定删除页面“${page.name}”及其 ${page.widgets.length} 个组件？`, confirmText: "删除", danger: true }, async () => {
+    menu.addItem((item) => item.setTitle(t("删除页面")).setIcon("trash-2").setDisabled(this.plugin.settings.pages.length <= 1).onClick(() => {
+      new ConfirmModal(this.app, { title: t("删除页面"), message: t("确定删除页面“{name}”及其 {count} 个组件？", { name: page.name, count: page.widgets.length }), confirmText: t("删除"), danger: true }, async () => {
         const settings = this.plugin.settings;
         settings.pages = settings.pages.filter((item) => item.id !== page.id);
         if (settings.activePageId === page.id) settings.activePageId = settings.pages[0].id;
@@ -651,14 +652,14 @@ export class HomeView extends ItemView {
         frame.style.height = `${Math.max(minHeight, startRect.height + y - start.y)}px`;
       };
       const paint = (): void => {
-        badge.setText(lockWidth ? `高 ${size.h} 行` : `${size.w} 列 × ${size.h} 行`);
+        badge.setText(lockWidth ? t("高 {h} 行", { h: size.h }) : t("{w} 列 × {h} 行", { w: size.w, h: size.h }));
         this.animateCards(() => this.applyCardSize(card, { ...widget, ...size }));
       };
       card.addClass("is-resizing");
       this.rootEl.addClass("is-resizing");
       handle.setPointerCapture(event.pointerId);
       moveFrame(start.x, start.y);
-      badge.setText(lockWidth ? `高 ${size.h} 行` : `${size.w} 列 × ${size.h} 行`);
+      badge.setText(lockWidth ? t("高 {h} 行", { h: size.h }) : t("{w} 列 × {h} 行", { w: size.w, h: size.h }));
 
       const onMove = (move: PointerEvent): void => {
         if (move.pointerId !== event.pointerId) return;

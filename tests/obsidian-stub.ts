@@ -92,3 +92,5 @@ export class Menu {
   showAtMouseEvent(): void {}
   showAtPosition(): void {}
 }
+
+export function getLanguage(): string { return "zh"; }

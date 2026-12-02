@@ -1,3 +1,4 @@
+import { translate as t } from "../i18n";
 import { Setting, TFile, setIcon } from "obsidian";
 import { clockLabel, dateLabel, daysBetweenToday, greetingForHour, greetingIcon, isIsoDate } from "../utils/date";
 import { earliestVaultDay, getTagCount } from "../utils/vault";
@@ -54,8 +55,8 @@ const DEFAULTS: HeroConfig = {
 
 export const heroWidget: WidgetDefinition<HeroConfig> = {
   kind: "hero",
-  name: "欢迎横幅",
-  description: "问候语、实时时钟、天气、库龄与目标倒计时。",
+  name: t("欢迎横幅"),
+  description: t("问候语、实时时钟、天气、库龄与目标倒计时。"),
   icon: "sunrise",
   accent: "#7c3aed",
   defaultSize: { w: 12, h: 4 },
@@ -95,8 +96,8 @@ export const heroWidget: WidgetDefinition<HeroConfig> = {
     }
     if (config.showMeta) {
       const meta = left.createDiv({ cls: "hp-hero-meta" });
-      addMeta(meta, "file-text", `${app.vault.getMarkdownFiles().length.toLocaleString()} 篇笔记`);
-      addMeta(meta, "tag", `${getTagCount(app).toLocaleString()} 标签`);
+      addMeta(meta, "file-text", t("{count} 篇笔记", { count: app.vault.getMarkdownFiles().length.toLocaleString() }));
+      addMeta(meta, "tag", t("{count} 标签", { count: getTagCount(app).toLocaleString() }));
     }
 
     const wantWeather = config.showWeather && config.city.trim().length > 0;
@@ -141,7 +142,7 @@ export const heroWidget: WidgetDefinition<HeroConfig> = {
     }
     if (config.showCountdown && isIsoDate(config.target)) {
       const raw = daysBetweenToday(config.target);
-      const label = config.targetLabel.trim() || "目标";
+      const label = config.targetLabel.trim() || t("目标");
       const text = config.countdownMode === "since"
         ? `${label}已过去 ${Math.abs(raw)} 天`
         : raw < 0
@@ -156,49 +157,49 @@ export const heroWidget: WidgetDefinition<HeroConfig> = {
 
   renderSettings(container, ctx) {
     const { config } = ctx;
-    new Setting(container).setName("称呼").setDesc("问候语里显示的名字，留空只显示时段问候。")
+    new Setting(container).setName(t("称呼")).setDesc(t("问候语里显示的名字，留空只显示时段问候。"))
       .addText((text) => text.setValue(config.name).onChange((value) => ctx.update({ name: value })));
     addPathSetting(container, ctx.app, {
-      name: "横幅背景图",
-      desc: "库内图片路径，留空使用渐变背景。",
+      name: t("横幅背景图"),
+      desc: t("库内图片路径，留空使用渐变背景。"),
       value: config.image,
       suggest: { files: true, extensions: ["png", "jpg", "jpeg", "gif", "webp", "svg", "avif"] },
       onChange: (value) => ctx.update({ image: value })
     });
 
-    addSectionHeading(container, "显示内容");
+    addSectionHeading(container, t("显示内容"));
     const toggles: Array<[keyof HeroConfig, string]> = [
-      ["showGreeting", "问候语"],
-      ["showMeta", "笔记 / 标签数量"],
-      ["showClock", "实时时钟"],
-      ["showSeconds", "时钟显示秒"],
-      ["showVaultAge", "库龄徽章"],
-      ["showCountdown", "倒计时徽章"]
+      ["showGreeting", t("问候语")],
+      ["showMeta", t("笔记 / 标签数量")],
+      ["showClock", t("实时时钟")],
+      ["showSeconds", t("时钟显示秒")],
+      ["showVaultAge", t("库龄徽章")],
+      ["showCountdown", t("倒计时徽章")]
     ];
     for (const [key, label] of toggles) {
       new Setting(container).setName(label)
         .addToggle((toggle) => toggle.setValue(Boolean(config[key])).onChange((value) => ctx.update({ [key]: value })));
     }
 
-    addSectionHeading(container, "天气");
-    new Setting(container).setName("显示天气").setDesc("需要联网；数据 30 分钟缓存一次。")
+    addSectionHeading(container, t("天气"));
+    new Setting(container).setName(t("显示天气")).setDesc(t("需要联网；数据 30 分钟缓存一次。"))
       .addToggle((toggle) => toggle.setValue(config.showWeather).onChange((value) => ctx.update({ showWeather: value })));
-    new Setting(container).setName("数据源")
-      .setDesc("中国气象局：国家站覆盖到县区，免密钥。Open-Meteo：全球，免密钥，中文县名需手动选站或填坐标。和风天气：需自己的 API Host 与 Key。")
+    new Setting(container).setName(t("数据源"))
+      .setDesc(t("中国气象局：国家站覆盖到县区，免密钥。Open-Meteo：全球，免密钥，中文县名需手动选站或填坐标。和风天气：需自己的 API Host 与 Key。"))
       .addDropdown((dropdown) => dropdown
-        .addOptions({ cma: "中国气象局（默认）", openmeteo: "Open-Meteo", qweather: "和风天气" })
+        .addOptions({ cma: t("中国气象局（默认）"), openmeteo: "Open-Meteo", qweather: t("和风天气") })
         .setValue(config.weatherSource)
         .onChange((value) => {
           ctx.update({ weatherSource: isWeatherSource(value) ? value : "cma", weatherLocation: "", weatherLocationLabel: "" });
           ctx.refresh();
         }));
     if (config.weatherSource === "qweather") {
-      new Setting(container).setName("和风 API Host").setDesc("控制台 → 设置里的专属地址，形如 abc123.xy.qweatherapi.com。")
+      new Setting(container).setName(t("和风 API Host")).setDesc(t("控制台 → 设置里的专属地址，形如 abc123.xy.qweatherapi.com。"))
         .addText((text) => {
           text.setPlaceholder("xxx.qweatherapi.com").setValue(config.qweatherHost).onChange((value) => ctx.update({ qweatherHost: value.trim() }));
           text.inputEl.addClass("hp-setting-input-wide");
         });
-      new Setting(container).setName("和风 API Key")
+      new Setting(container).setName(t("和风 API Key"))
         .addText((text) => {
           text.setValue(config.qweatherKey).onChange((value) => ctx.update({ qweatherKey: value.trim() }));
           text.inputEl.type = "password";
@@ -207,19 +208,19 @@ export const heroWidget: WidgetDefinition<HeroConfig> = {
     }
     renderCitySetting(container, ctx);
 
-    addSectionHeading(container, "库龄与倒计时");
+    addSectionHeading(container, t("库龄与倒计时"));
     addDateSetting(container, {
-      name: "库龄起算日",
-      desc: "留空时自动取库内最早文件的创建日期。",
+      name: t("库龄起算日"),
+      desc: t("留空时自动取库内最早文件的创建日期。"),
       value: config.since,
       onChange: (value) => ctx.update({ since: value })
     });
-    addDateSetting(container, { name: "目标日期", value: config.target, onChange: (value) => ctx.update({ target: value }) });
-    new Setting(container).setName("目标名称")
+    addDateSetting(container, { name: t("目标日期"), value: config.target, onChange: (value) => ctx.update({ target: value }) });
+    new Setting(container).setName(t("目标名称"))
       .addText((text) => text.setValue(config.targetLabel).onChange((value) => ctx.update({ targetLabel: value })));
-    new Setting(container).setName("计时方向")
+    new Setting(container).setName(t("计时方向"))
       .addDropdown((dropdown) => dropdown
-        .addOptions({ until: "倒计时（还有 N 天）", since: "正计时（已过去 N 天）" })
+        .addOptions({ until: t("倒计时（还有 N 天）"), since: t("正计时（已过去 N 天）") })
         .setValue(config.countdownMode)
         .onChange((value) => ctx.update({ countdownMode: value === "since" ? "since" : "until" })));
   }
@@ -244,7 +245,7 @@ function renderCitySetting(container: HTMLElement, ctx: WidgetSettingsContext<He
     qweather: "例如：安吉、东城；重名时写“湖州 安吉”。留空不显示天气。"
   };
   let input: HTMLInputElement | null = null;
-  const setting = new Setting(container).setName("城市 / 区县").setDesc(hintBySource[config.weatherSource]);
+  const setting = new Setting(container).setName(t("城市 / 区县")).setDesc(hintBySource[config.weatherSource]);
   setting.addText((text) => {
     input = text.inputEl;
     text.setValue(config.city).onChange((value) => {
@@ -258,16 +259,16 @@ function renderCitySetting(container: HTMLElement, ctx: WidgetSettingsContext<He
       void search();
     });
   });
-  setting.addButton((button) => button.setButtonText("查找").onClick(() => void search()));
+  setting.addButton((button) => button.setButtonText(t("查找")).onClick(() => void search()));
 
   const status = container.createDiv({ cls: "hp-weather-status" });
   const list = container.createDiv({ cls: "hp-weather-candidates" });
   const paintStatus = (): void => {
     const draft = ctx.config;
     status.setText(draft.weatherLocation
-      ? `已选定：${draft.weatherLocationLabel || draft.weatherLocation}`
+      ? t("已选定：{location}", { location: draft.weatherLocationLabel || draft.weatherLocation })
       : draft.city
-        ? "未选定站点：会按名字自动匹配第一个结果，点“查找”可以手动挑选。"
+        ? t("未选定站点：会按名字自动匹配第一个结果，点“查找”可以手动挑选。")
         : "");
   };
   paintStatus();
@@ -276,17 +277,17 @@ function renderCitySetting(container: HTMLElement, ctx: WidgetSettingsContext<He
     const text = (input?.value ?? ctx.config.city).trim();
     list.empty();
     if (!text) {
-      status.setText("先输入城市 / 区县名。");
+      status.setText(t("先输入城市 / 区县名。"));
       return;
     }
-    status.setText("查找中…");
+    status.setText(t("查找中…"));
     try {
       const results = await searchWeatherLocations(weatherQuery(ctx.config), text);
       if (results.length === 0) {
-        status.setText("没找到。试试不带“县 / 区”，或换上一级城市名。");
+        status.setText(t("没找到。试试不带“县 / 区”，或换上一级城市名。"));
         return;
       }
-      status.setText("点一个选定：");
+      status.setText(t("点一个选定："));
       for (const item of results) {
         const pill = list.createEl("button", { cls: "hp-pill hp-weather-candidate", attr: { type: "button" } });
         pill.createSpan({ cls: "hp-weather-candidate-name", text: item.name });
@@ -300,7 +301,7 @@ function renderCitySetting(container: HTMLElement, ctx: WidgetSettingsContext<He
         });
       }
     } catch (error) {
-      status.setText(`查找失败：${error instanceof Error ? error.message : String(error)}`);
+      status.setText(t("查找失败：{error}", { error: error instanceof Error ? error.message : String(error) }));
     }
   }
 }

@@ -1,3 +1,4 @@
+import { translate as t } from "../i18n";
 import { Setting } from "obsidian";
 import { daysBetweenToday, isIsoDate } from "../utils/date";
 import { earliestVaultDay, getTagCount, isExcluded } from "../utils/vault";
@@ -14,22 +15,22 @@ export interface StatsConfig extends Record<string, unknown> {
 }
 
 const ALL_TILES: Array<{ id: StatTile; label: string }> = [
-  { id: "notes", label: "笔记" },
-  { id: "tags", label: "标签" },
-  { id: "words", label: "约字数" },
-  { id: "attachments", label: "附件" },
-  { id: "folders", label: "文件夹" },
-  { id: "vaultAge", label: "库龄（天）" },
-  { id: "todayNotes", label: "今日新建" },
-  { id: "weekNotes", label: "本周修改" }
+  { id: "notes", label: t("笔记") },
+  { id: "tags", label: t("标签") },
+  { id: "words", label: t("约字数") },
+  { id: "attachments", label: t("附件") },
+  { id: "folders", label: t("文件夹") },
+  { id: "vaultAge", label: t("库龄（天）") },
+  { id: "todayNotes", label: t("今日新建") },
+  { id: "weekNotes", label: t("本周修改") }
 ];
 
 const DEFAULTS: StatsConfig = { tiles: ["notes", "tags", "words", "attachments"], columns: 2, excludeFolders: [], since: "" };
 
 export const statsWidget: WidgetDefinition<StatsConfig> = {
   kind: "stats",
-  name: "库统计",
-  description: "笔记 / 标签 / 字数 / 附件等知识库概览数字。",
+  name: t("库统计"),
+  description: t("笔记 / 标签 / 字数 / 附件等知识库概览数字。"),
   icon: "pie-chart",
   accent: "#d97706",
   defaultSize: { w: 5, h: 4 },
@@ -46,7 +47,7 @@ export const statsWidget: WidgetDefinition<StatsConfig> = {
 
   render(body, ctx) {
     const { app, config } = ctx;
-    ctx.setSubtitle("知识库概览");
+    ctx.setSubtitle(t("知识库概览"));
     const markdown = app.vault.getMarkdownFiles().filter((file) => !isExcluded(file, config.excludeFolders));
     const all = app.vault.getFiles().filter((file) => !isExcluded(file, config.excludeFolders));
     const values: Record<StatTile, () => string> = {
@@ -84,12 +85,12 @@ export const statsWidget: WidgetDefinition<StatsConfig> = {
 
   renderSettings(container, ctx) {
     const { config } = ctx;
-    new Setting(container).setName("每行列数")
+    new Setting(container).setName(t("每行列数"))
       .addDropdown((dropdown) => dropdown
         .addOptions({ "2": "2", "3": "3", "4": "4" })
         .setValue(String(config.columns))
         .onChange((value) => ctx.update({ columns: Number(value) })));
-    container.createEl("h4", { cls: "hp-settings-heading", text: "显示的数字（按勾选顺序排列）" });
+    container.createEl("h4", { cls: "hp-settings-heading", text: t("显示的数字（按勾选顺序排列）") });
     for (const tile of ALL_TILES) {
       new Setting(container).setName(tile.label)
         .addToggle((toggle) => toggle.setValue(config.tiles.includes(tile.id)).onChange((value) => {
@@ -98,10 +99,10 @@ export const statsWidget: WidgetDefinition<StatsConfig> = {
           ctx.update({ tiles: next });
         }));
     }
-    addDateSetting(container, { name: "库龄起算日", desc: "留空自动取库内最早文件。", value: config.since, onChange: (value) => ctx.update({ since: value }) });
+    addDateSetting(container, { name: t("库龄起算日"), desc: t("留空自动取库内最早文件。"), value: config.since, onChange: (value) => ctx.update({ since: value }) });
     addTextareaSetting(container, {
-      name: "排除文件夹",
-      desc: "一行一个，统计时跳过这些文件夹（例如模板、附件目录）。",
+      name: t("排除文件夹"),
+      desc: t("一行一个，统计时跳过这些文件夹（例如模板、附件目录）。"),
       value: config.excludeFolders.join("\n"),
       rows: 3,
       onChange: (value) => ctx.update({ excludeFolders: toStringList(value) })

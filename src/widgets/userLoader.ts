@@ -1,3 +1,4 @@
+import { translate as t } from "../i18n";
 import * as obsidian from "obsidian";
 import { FuzzySuggestModal, Modal, normalizePath, Notice, Setting, TAbstractFile, TFile, TFolder, type App } from "obsidian";
 import type HomePagesPlugin from "../main";
@@ -267,7 +268,7 @@ export class CustomWidgetManager {
     await this.markSeen([...this.registeredByFile.values()].map((entry) => entry.kind));
 
     if (!silent && loadedCount > 0) {
-      new Notice(`Home Pages: 已成功加载 ${loadedCount} 个自定义组件`);
+      new Notice(t("Home Pages: 已成功加载 {count} 个自定义组件", { count: loadedCount }));
     }
 
     return loadedCount;
@@ -318,9 +319,9 @@ export class CustomWidgetManager {
       }
       if (added) {
         this.plugin.refreshViews();
-        new Notice(`已加入首页：${def.name}`);
+        new Notice(t("已加入首页：{name}", { name: def.name }));
       } else if (notify) {
-        new Notice(`已重新加载自定义组件：${def.name}`);
+        new Notice(t("已重新加载自定义组件：{name}", { name: def.name }));
       }
       return true;
     } catch (error) {
@@ -364,7 +365,7 @@ export class CustomWidgetManager {
     this.registeredByFile.delete(filePath);
     this.plugin.refreshViews({ kind: existing.kind });
     if (notify) {
-      new Notice(`已移除自定义组件：${existing.kind}`);
+      new Notice(t("已移除自定义组件：{kind}", { kind: existing.kind }));
     }
   }
 
@@ -475,7 +476,7 @@ export class CustomWidgetManager {
       }
     }
     if (!info) {
-      new Notice("未找到指定的自定义组件");
+      new Notice(t("未找到指定的自定义组件"));
       return;
     }
 
@@ -495,7 +496,7 @@ export class CustomWidgetManager {
       async ({ removeInstances }) => {
         if (info) {
           await this.deleteWidget(info.filePath, { removeInstances });
-          new Notice(`已删除自定义组件：${info.name}`);
+          new Notice(t("已删除自定义组件：{name}", { name: info.name }));
           onDeleted?.();
         }
       }
@@ -566,7 +567,7 @@ export class CustomWidgetManager {
         await vault.createFolder(folderPath);
       } catch (err) {
         console.error("Home Pages: 创建自定义组件目录失败", err);
-        new Notice(`创建目录失败：${folderPath}`);
+        new Notice(t("创建目录失败：{path}", { path: folderPath }));
         return null;
       }
     }
@@ -582,14 +583,14 @@ export class CustomWidgetManager {
 
     try {
       const createdFile = await vault.create(targetPath, DEMO_WIDGET_TEMPLATE);
-      new Notice(`已创建示例组件：${targetPath}`);
+      new Notice(t("已创建示例组件：{path}", { path: targetPath }));
       await this.loadFile(createdFile, true);
       const leaf = this.plugin.app.workspace.getLeaf(false);
       await leaf.openFile(createdFile);
       return createdFile;
     } catch (err) {
       console.error("Home Pages: 创建示例组件文件失败", err);
-      new Notice(`创建示例文件失败：${targetPath}`);
+      new Notice(t("创建示例文件失败：{path}", { path: targetPath }));
       return null;
     }
   }
@@ -609,10 +610,10 @@ export class PasteWidgetModal extends Modal {
 
   onOpen(): void {
     this.modalEl.addClass("hp-modal");
-    this.titleEl.setText("粘贴代码注册自定义组件");
+    this.titleEl.setText(t("粘贴代码注册自定义组件"));
     this.contentEl.createEl("p", {
       cls: "setting-item-description",
-      text: "将符合规范的组件 JavaScript 代码粘贴至下方输入框。点击确定后将自动校验语法、保存为脚本文件并即时生效。"
+      text: t("将符合规范的组件 JavaScript 代码粘贴至下方输入框。点击确定后将自动校验语法、保存为脚本文件并即时生效。")
     });
 
     const errorEl = this.contentEl.createDiv({ cls: "hp-paste-error is-hidden" });
@@ -627,9 +628,9 @@ export class PasteWidgetModal extends Modal {
     });
 
     new Setting(this.contentEl)
-      .addButton((button) => button.setButtonText("取消").onClick(() => this.close()))
+      .addButton((button) => button.setButtonText(t("取消")).onClick(() => this.close()))
       .addButton((button) =>
-        button.setButtonText("校验并注册").setCta().onClick(async () => {
+        button.setButtonText(t("校验并注册")).setCta().onClick(async () => {
           const source = this.code.trim();
           if (!source) return;
           try {
@@ -649,7 +650,7 @@ export class PasteWidgetModal extends Modal {
                 await vault.createFolder(folderPath);
               } catch (err) {
                 console.error("Home Pages: 创建自定义组件目录失败", err);
-                errorEl.setText(`创建目录失败：${folderPath}`);
+                errorEl.setText(t("创建目录失败：{path}", { path: folderPath }));
                 errorEl.removeClass("is-hidden");
                 return;
               }
@@ -670,7 +671,7 @@ export class PasteWidgetModal extends Modal {
             this.close();
             this.onCreated?.(def.kind);
           } catch (err) {
-            errorEl.setText(`校验失败：${err instanceof Error ? err.message : String(err)}`);
+            errorEl.setText(t("校验失败：{error}", { error: err instanceof Error ? err.message : String(err) }));
             errorEl.removeClass("is-hidden");
           }
         })
@@ -705,19 +706,19 @@ export class DeleteCustomWidgetModal extends Modal {
 
   onOpen(): void {
     this.modalEl.addClass("hp-modal");
-    this.titleEl.setText(`删除自定义组件：${this.info.name}`);
+    this.titleEl.setText(t("删除自定义组件：{name}", { name: this.info.name }));
 
     this.contentEl.createEl("p", {
-      text: `确定要删除自定义组件「${this.info.name}」(${this.info.kind}) 吗？`
+      text: t("确定要删除自定义组件「{name}」({kind}) 吗？", { name: this.info.name, kind: this.info.kind })
     });
 
     const meta = this.contentEl.createDiv({ cls: "hp-delete-meta" });
-    meta.createDiv({ text: `脚本文件：${this.info.filePath}` });
-    meta.createDiv({ text: "此操作会将对应的 .js 脚本文件移至回收站，并注销该组件。" });
+    meta.createDiv({ text: t("脚本文件：{path}", { path: this.info.filePath }) });
+    meta.createDiv({ text: t("此操作会将对应的 .js 脚本文件移至回收站，并注销该组件。") });
 
     if (this.info.instancesCount > 0) {
       new Setting(this.contentEl)
-        .setName("同时从所有首页布局中移除该组件卡片")
+        .setName(t("同时从所有首页布局中移除该组件卡片"))
         .setDesc(`当前共有 ${this.info.instancesCount} 处页面正在使用此组件。如果不勾选，卡片将保留并显示为「等待插件」占位卡片。`)
         .addToggle((toggle) =>
           toggle.setValue(this.removeInstances).onChange((val) => {
@@ -727,10 +728,10 @@ export class DeleteCustomWidgetModal extends Modal {
     }
 
     new Setting(this.contentEl)
-      .addButton((button) => button.setButtonText("取消").onClick(() => this.close()))
+      .addButton((button) => button.setButtonText(t("取消")).onClick(() => this.close()))
       .addButton((button) =>
         button
-          .setButtonText("移至回收站并删除")
+          .setButtonText(t("移至回收站并删除"))
           .setWarning()
           .onClick(async () => {
             this.close();
@@ -752,7 +753,7 @@ export class DeleteCustomWidgetSuggestModal extends FuzzySuggestModal<CustomWidg
     private readonly onChoose: (item: CustomWidgetInfo) => void
   ) {
     super(app);
-    this.setPlaceholder("选择要删除的自定义组件...");
+    this.setPlaceholder(t("选择要删除的自定义组件..."));
   }
 
   getItems(): CustomWidgetInfo[] {

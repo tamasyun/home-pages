@@ -1,4 +1,5 @@
-export const WEEKDAY_LABELS = ["周日", "周一", "周二", "周三", "周四", "周五", "周六"];
+import { translate as t } from "../i18n";
+export const WEEKDAY_LABELS = [t("周日"), t("周一"), t("周二"), t("周三"), t("周四"), t("周五"), t("周六")];
 export const MONTH_LABELS = ["1月", "2月", "3月", "4月", "5月", "6月", "7月", "8月", "9月", "10月", "11月", "12月"];
 
 export function toIsoDate(date: Date): string {
@@ -52,19 +53,19 @@ export function dayOfYear(date = new Date()): number {
 }
 
 export function greetingForHour(hour: number): string {
-  if (hour < 5) return "夜深了";
-  if (hour < 9) return "早上好";
-  if (hour < 12) return "上午好";
-  if (hour < 14) return "中午好";
-  if (hour < 18) return "下午好";
-  if (hour < 23) return "晚上好";
-  return "夜深了";
+  if (hour < 5) return t("夜深了");
+  if (hour < 9) return t("早上好");
+  if (hour < 12) return t("上午好");
+  if (hour < 14) return t("中午好");
+  if (hour < 18) return t("下午好");
+  if (hour < 23) return t("晚上好");
+  return t("夜深了");
 }
 
 export function greetingIcon(greeting: string): string {
-  if (greeting.includes("早")) return "sunrise";
-  if (greeting.includes("晚")) return "sunset";
-  if (greeting.includes("夜")) return "moon";
+  if (greeting === t("早上好")) return "sunrise";
+  if (greeting === t("晚上好") && greeting !== t("夜深了")) return "sunset";
+  if (greeting === t("夜深了")) return "moon";
   return "sun";
 }
 
@@ -79,11 +80,11 @@ export function clockLabel(date: Date): string {
 export function formatRelativeTime(time: number): string {
   const diff = Math.max(0, Date.now() - time);
   const minute = 60_000;
-  if (diff < minute) return "刚刚";
-  if (diff < 60 * minute) return `${Math.round(diff / minute)} 分钟前`;
-  if (diff < 24 * 60 * minute) return `${Math.round(diff / (60 * minute))} 小时前`;
+  if (diff < minute) return t("刚刚");
+  if (diff < 60 * minute) return t("{count} 分钟前", { count: Math.round(diff / minute) });
+  if (diff < 24 * 60 * minute) return t("{count} 小时前", { count: Math.round(diff / (60 * minute)) });
   const days = Math.round(diff / (24 * 60 * minute));
-  if (days < 30) return `${days} 天前`;
+  if (days < 30) return t("{count} 天前", { count: days });
   const date = new Date(time);
   return `${date.getMonth() + 1}月${date.getDate()}日`;
 }
