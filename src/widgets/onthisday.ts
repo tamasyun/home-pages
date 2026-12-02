@@ -1,3 +1,4 @@
+import { translate as translateUi } from "../i18n";
 import { Setting, setIcon } from "obsidian";
 import { firstIsoDateString } from "../utils/date";
 import { isExcluded, isInScope } from "../utils/vault";
@@ -27,8 +28,8 @@ const DEFAULTS: OnThisDayConfig = {
 
 export const onThisDayWidget: WidgetDefinition<OnThisDayConfig> = {
   kind: "onthisday",
-  name: "那年今日",
-  description: "往年同月同日创建的笔记，回顾当年的自己。",
+  name: translateUi("那年今日"),
+  description: translateUi("往年同月同日创建的笔记，回顾当年的自己。"),
   icon: "calendar-clock",
   accent: "#db2777",
   defaultSize: { w: 7, h: 4 },
@@ -48,7 +49,7 @@ export const onThisDayWidget: WidgetDefinition<OnThisDayConfig> = {
     const mm = String(now.getMonth() + 1).padStart(2, "0");
     const dd = String(now.getDate()).padStart(2, "0");
     const thisYear = now.getFullYear();
-    ctx.setSubtitle(`${now.getMonth() + 1}月${now.getDate()}日`);
+    ctx.setSubtitle(translateUi("{month}月{day}日", { month: now.getMonth() + 1, day: now.getDate() }));
 
     const items = app.vault.getMarkdownFiles()
       .filter((file) => isInScope(file, config.folder) && !isExcluded(file, config.excludeFolders))
@@ -66,7 +67,7 @@ export const onThisDayWidget: WidgetDefinition<OnThisDayConfig> = {
 
     const list = body.createDiv({ cls: "hp-list" });
     if (items.length === 0) {
-      list.createDiv({ cls: "hp-empty", text: "往年的今天还没有笔记" });
+      list.createDiv({ cls: "hp-empty", text: translateUi("往年的今天还没有笔记") });
       return;
     }
     for (const { file, iso } of items) {
@@ -76,37 +77,37 @@ export const onThisDayWidget: WidgetDefinition<OnThisDayConfig> = {
       setIcon(badge.createSpan({ cls: "hp-list-year-icon" }), "calendar");
       badge.createSpan({ text: String(year) });
       row.createDiv({ cls: "hp-list-title", text: file.basename });
-      row.createSpan({ cls: "hp-list-meta", text: `${thisYear - year} 年前` });
+      row.createSpan({ cls: "hp-list-meta", text: translateUi("{count} 年前", { count: thisYear - year }) });
       row.addEventListener("click", (event) => void ctx.openPath(file.path, { event }));
     }
   },
 
   renderSettings(container, ctx) {
     const { config } = ctx;
-    addNumberSetting(container, { name: "显示条数", value: config.limit, min: 1, max: 50, onChange: (value) => ctx.update({ limit: value }) });
+    addNumberSetting(container, { name: translateUi("显示条数"), value: config.limit, min: 1, max: 50, onChange: (value) => ctx.update({ limit: value }) });
     addPathSetting(container, ctx.app, {
-      name: "限定文件夹",
-      desc: "留空为全库。",
+      name: translateUi("限定文件夹"),
+      desc: translateUi("留空为全库。"),
       value: config.folder,
       suggest: { files: false, folders: true },
       onChange: (value) => ctx.update({ folder: value })
     });
     addTextareaSetting(container, {
-      name: "排除文件夹",
+      name: translateUi("排除文件夹"),
       value: config.excludeFolders.join("\n"),
       rows: 2,
       onChange: (value) => ctx.update({ excludeFolders: toStringList(value) })
     });
     addTextareaSetting(container, {
-      name: "创建日期字段",
-      desc: "frontmatter 中依次尝试的字段名，一行一个。",
+      name: translateUi("创建日期字段"),
+      desc: translateUi("frontmatter 中依次尝试的字段名，一行一个。"),
       value: config.dateFields.join("\n"),
       rows: 3,
       onChange: (value) => ctx.update({ dateFields: toStringList(value, 10) })
     });
-    new Setting(container).setName("识别文件名中的日期").setDesc("如 2024-09-14.md 视为该日创建。")
+    new Setting(container).setName(translateUi("识别文件名中的日期")).setDesc(translateUi("如 2024-09-14.md 视为该日创建。"))
       .addToggle((toggle) => toggle.setValue(config.useFilenameDate).onChange((value) => ctx.update({ useFilenameDate: value })));
-    new Setting(container).setName("回退到文件创建时间").setDesc("没有日期字段时使用文件系统 ctime（同步后可能不准）。")
+    new Setting(container).setName(translateUi("回退到文件创建时间")).setDesc(translateUi("没有日期字段时使用文件系统 ctime（同步后可能不准）。"))
       .addToggle((toggle) => toggle.setValue(config.fallbackCtime).onChange((value) => ctx.update({ fallbackCtime: value })));
   }
 };

@@ -1,3 +1,4 @@
+import { translate as translateUi } from "../i18n";
 import { Setting, TFile, setIcon } from "obsidian";
 import { clockLabel, dateLabel, daysBetweenToday, greetingForHour, greetingIcon, isIsoDate } from "../utils/date";
 import { earliestVaultDay, getTagCount } from "../utils/vault";
@@ -48,14 +49,14 @@ const DEFAULTS: HeroConfig = {
   showCountdown: true,
   since: "",
   target: "",
-  targetLabel: "目标",
+  targetLabel: translateUi("目标"),
   countdownMode: "until"
 };
 
 export const heroWidget: WidgetDefinition<HeroConfig> = {
   kind: "hero",
-  name: "欢迎横幅",
-  description: "问候语、实时时钟、天气、库龄与目标倒计时。",
+  name: translateUi("欢迎横幅"),
+  description: translateUi("问候语、实时时钟、天气、库龄与目标倒计时。"),
   icon: "sunrise",
   accent: "#7c3aed",
   defaultSize: { w: 12, h: 4 },
@@ -86,7 +87,7 @@ export const heroWidget: WidgetDefinition<HeroConfig> = {
     if (config.showGreeting) {
       const greeting = greetingForHour(now.getHours());
       const line = left.createDiv({ cls: "hp-hero-greeting" });
-      setIcon(line.createSpan({ cls: "hp-hero-greeting-icon" }), greetingIcon(greeting));
+      setIcon(line.createSpan({ cls: "hp-hero-greeting-icon" }), greetingIcon(greeting, now.getHours()));
       line.createSpan({ text: greeting });
       if (config.name.trim()) {
         line.createSpan({ text: "，" });
@@ -95,8 +96,8 @@ export const heroWidget: WidgetDefinition<HeroConfig> = {
     }
     if (config.showMeta) {
       const meta = left.createDiv({ cls: "hp-hero-meta" });
-      addMeta(meta, "file-text", `${app.vault.getMarkdownFiles().length.toLocaleString()} 篇笔记`);
-      addMeta(meta, "tag", `${getTagCount(app).toLocaleString()} 标签`);
+      addMeta(meta, "file-text", translateUi("{count} 篇笔记", { count: app.vault.getMarkdownFiles().length.toLocaleString() }));
+      addMeta(meta, "tag", translateUi("{count} 标签", { count: getTagCount(app).toLocaleString() }));
     }
 
     const wantWeather = config.showWeather && config.city.trim().length > 0;
@@ -122,7 +123,7 @@ export const heroWidget: WidgetDefinition<HeroConfig> = {
           line.createSpan({ cls: "hp-hero-weather-temp", text: `${weather.tempC}°` });
           line.createSpan({ cls: "hp-hero-weather-text", text: weather.text });
           const range = weather.high !== undefined && weather.low !== undefined ? ` · ${weather.low}~${weather.high}°` : "";
-          box.createDiv({ cls: "hp-hero-weather-meta", text: `体感 ${weather.feelsC}°${range} · ${weather.city}` });
+          box.createDiv({ cls: "hp-hero-weather-meta", text: translateUi("体感 {feels}°{range} · {city}", { feels: weather.feelsC, range, city: weather.city }) });
           // 按名称自动匹配到的位置记下来，之后直接按 id 取，不再每次解析地名。
           if (weather.resolved && !config.weatherLocation) {
             void ctx.saveConfig({ weatherLocation: weather.resolved.id, weatherLocationLabel: `${weather.resolved.name} · ${weather.resolved.detail}` });
@@ -136,19 +137,19 @@ export const heroWidget: WidgetDefinition<HeroConfig> = {
       const since = isIsoDate(config.since) ? config.since : earliestVaultDay(app);
       if (since) {
         const days = Math.max(0, -daysBetweenToday(since));
-        addChip(chips, "sprout", `已耕耘知识花园 ${days.toLocaleString()} 天`, `起算日 ${since}`);
+        addChip(chips, "sprout", translateUi("已耕耘知识花园 {count} 天", { count: days.toLocaleString() }), translateUi("起算日 {date}", { date: since }));
       }
     }
     if (config.showCountdown && isIsoDate(config.target)) {
       const raw = daysBetweenToday(config.target);
-      const label = config.targetLabel.trim() || "目标";
+      const label = config.targetLabel.trim() || translateUi("目标");
       const text = config.countdownMode === "since"
-        ? `${label}已过去 ${Math.abs(raw)} 天`
+        ? translateUi("{label}已过去 {count} 天", { label, count: Math.abs(raw) })
         : raw < 0
-          ? `${label}已逾期 ${Math.abs(raw)} 天`
+          ? translateUi("{label}已逾期 {count} 天", { label, count: Math.abs(raw) })
           : raw === 0
-            ? `${label}就是今天`
-            : `距${label}还有 ${raw} 天`;
+            ? translateUi("{label}就是今天", { label })
+            : translateUi("距{label}还有 {count} 天", { label, count: raw });
       addChip(chips, "flag", text, config.target);
     }
     if (chips.childElementCount === 0) chips.remove();
@@ -156,49 +157,49 @@ export const heroWidget: WidgetDefinition<HeroConfig> = {
 
   renderSettings(container, ctx) {
     const { config } = ctx;
-    new Setting(container).setName("称呼").setDesc("问候语里显示的名字，留空只显示时段问候。")
+    new Setting(container).setName(translateUi("称呼")).setDesc(translateUi("问候语里显示的名字，留空只显示时段问候。"))
       .addText((text) => text.setValue(config.name).onChange((value) => ctx.update({ name: value })));
     addPathSetting(container, ctx.app, {
-      name: "横幅背景图",
-      desc: "库内图片路径，留空使用渐变背景。",
+      name: translateUi("横幅背景图"),
+      desc: translateUi("库内图片路径，留空使用渐变背景。"),
       value: config.image,
       suggest: { files: true, extensions: ["png", "jpg", "jpeg", "gif", "webp", "svg", "avif"] },
       onChange: (value) => ctx.update({ image: value })
     });
 
-    addSectionHeading(container, "显示内容");
+    addSectionHeading(container, translateUi("显示内容"));
     const toggles: Array<[keyof HeroConfig, string]> = [
-      ["showGreeting", "问候语"],
-      ["showMeta", "笔记 / 标签数量"],
-      ["showClock", "实时时钟"],
-      ["showSeconds", "时钟显示秒"],
-      ["showVaultAge", "库龄徽章"],
-      ["showCountdown", "倒计时徽章"]
+      ["showGreeting", translateUi("问候语")],
+      ["showMeta", translateUi("笔记 / 标签数量")],
+      ["showClock", translateUi("实时时钟")],
+      ["showSeconds", translateUi("时钟显示秒")],
+      ["showVaultAge", translateUi("库龄徽章")],
+      ["showCountdown", translateUi("倒计时徽章")]
     ];
     for (const [key, label] of toggles) {
       new Setting(container).setName(label)
         .addToggle((toggle) => toggle.setValue(Boolean(config[key])).onChange((value) => ctx.update({ [key]: value })));
     }
 
-    addSectionHeading(container, "天气");
-    new Setting(container).setName("显示天气").setDesc("需要联网；数据 30 分钟缓存一次。")
+    addSectionHeading(container, translateUi("天气"));
+    new Setting(container).setName(translateUi("显示天气")).setDesc(translateUi("需要联网；数据 30 分钟缓存一次。"))
       .addToggle((toggle) => toggle.setValue(config.showWeather).onChange((value) => ctx.update({ showWeather: value })));
-    new Setting(container).setName("数据源")
-      .setDesc("中国气象局：国家站覆盖到县区，免密钥。Open-Meteo：全球，免密钥，中文县名需手动选站或填坐标。和风天气：需自己的 API Host 与 Key。")
+    new Setting(container).setName(translateUi("数据源"))
+      .setDesc(translateUi("中国气象局：国家站覆盖到县区，免密钥。Open-Meteo：全球，免密钥，中文县名需手动选站或填坐标。和风天气：需自己的 API Host 与 Key。"))
       .addDropdown((dropdown) => dropdown
-        .addOptions({ cma: "中国气象局（默认）", openmeteo: "Open-Meteo", qweather: "和风天气" })
+        .addOptions({ cma: translateUi("中国气象局（默认）"), openmeteo: "Open-Meteo", qweather: translateUi("和风天气") })
         .setValue(config.weatherSource)
         .onChange((value) => {
           ctx.update({ weatherSource: isWeatherSource(value) ? value : "cma", weatherLocation: "", weatherLocationLabel: "" });
           ctx.refresh();
         }));
     if (config.weatherSource === "qweather") {
-      new Setting(container).setName("和风 API Host").setDesc("控制台 → 设置里的专属地址，形如 abc123.xy.qweatherapi.com。")
+      new Setting(container).setName(translateUi("和风 API Host")).setDesc(translateUi("控制台 → 设置里的专属地址，形如 abc123.xy.qweatherapi.com。"))
         .addText((text) => {
           text.setPlaceholder("xxx.qweatherapi.com").setValue(config.qweatherHost).onChange((value) => ctx.update({ qweatherHost: value.trim() }));
           text.inputEl.addClass("hp-setting-input-wide");
         });
-      new Setting(container).setName("和风 API Key")
+      new Setting(container).setName(translateUi("和风 API Key"))
         .addText((text) => {
           text.setValue(config.qweatherKey).onChange((value) => ctx.update({ qweatherKey: value.trim() }));
           text.inputEl.type = "password";
@@ -207,19 +208,19 @@ export const heroWidget: WidgetDefinition<HeroConfig> = {
     }
     renderCitySetting(container, ctx);
 
-    addSectionHeading(container, "库龄与倒计时");
+    addSectionHeading(container, translateUi("库龄与倒计时"));
     addDateSetting(container, {
-      name: "库龄起算日",
-      desc: "留空时自动取库内最早文件的创建日期。",
+      name: translateUi("库龄起算日"),
+      desc: translateUi("留空时自动取库内最早文件的创建日期。"),
       value: config.since,
       onChange: (value) => ctx.update({ since: value })
     });
-    addDateSetting(container, { name: "目标日期", value: config.target, onChange: (value) => ctx.update({ target: value }) });
-    new Setting(container).setName("目标名称")
+    addDateSetting(container, { name: translateUi("目标日期"), value: config.target, onChange: (value) => ctx.update({ target: value }) });
+    new Setting(container).setName(translateUi("目标名称"))
       .addText((text) => text.setValue(config.targetLabel).onChange((value) => ctx.update({ targetLabel: value })));
-    new Setting(container).setName("计时方向")
+    new Setting(container).setName(translateUi("计时方向"))
       .addDropdown((dropdown) => dropdown
-        .addOptions({ until: "倒计时（还有 N 天）", since: "正计时（已过去 N 天）" })
+        .addOptions({ until: translateUi("倒计时（还有 N 天）"), since: translateUi("正计时（已过去 N 天）") })
         .setValue(config.countdownMode)
         .onChange((value) => ctx.update({ countdownMode: value === "since" ? "since" : "until" })));
   }
@@ -239,12 +240,12 @@ function weatherQuery(config: HeroConfig): WeatherQuery {
 function renderCitySetting(container: HTMLElement, ctx: WidgetSettingsContext<HeroConfig>): void {
   const { config } = ctx;
   const hintBySource: Record<WeatherSource, string> = {
-    cma: "例如：安吉、平谷、朝阳；重名时写“辽宁 朝阳”。留空不显示天气。",
-    openmeteo: "例如：Tokyo、北京，或直接填坐标“30.63,119.71”。留空不显示天气。",
-    qweather: "例如：安吉、东城；重名时写“湖州 安吉”。留空不显示天气。"
+    cma: translateUi("例如：安吉、平谷、朝阳；重名时写“辽宁 朝阳”。留空不显示天气。"),
+    openmeteo: translateUi("例如：Tokyo、北京，或直接填坐标“30.63,119.71”。留空不显示天气。"),
+    qweather: translateUi("例如：安吉、东城；重名时写“湖州 安吉”。留空不显示天气。")
   };
   let input: HTMLInputElement | null = null;
-  const setting = new Setting(container).setName("城市 / 区县").setDesc(hintBySource[config.weatherSource]);
+  const setting = new Setting(container).setName(translateUi("城市 / 区县")).setDesc(hintBySource[config.weatherSource]);
   setting.addText((text) => {
     input = text.inputEl;
     text.setValue(config.city).onChange((value) => {
@@ -258,16 +259,16 @@ function renderCitySetting(container: HTMLElement, ctx: WidgetSettingsContext<He
       void search();
     });
   });
-  setting.addButton((button) => button.setButtonText("查找").onClick(() => void search()));
+  setting.addButton((button) => button.setButtonText(translateUi("查找")).onClick(() => void search()));
 
   const status = container.createDiv({ cls: "hp-weather-status" });
   const list = container.createDiv({ cls: "hp-weather-candidates" });
   const paintStatus = (): void => {
     const draft = ctx.config;
     status.setText(draft.weatherLocation
-      ? `已选定：${draft.weatherLocationLabel || draft.weatherLocation}`
+      ? translateUi("已选定：{location}", { location: draft.weatherLocationLabel || draft.weatherLocation })
       : draft.city
-        ? "未选定站点：会按名字自动匹配第一个结果，点“查找”可以手动挑选。"
+        ? translateUi("未选定站点：会按名字自动匹配第一个结果，点“查找”可以手动挑选。")
         : "");
   };
   paintStatus();
@@ -276,17 +277,17 @@ function renderCitySetting(container: HTMLElement, ctx: WidgetSettingsContext<He
     const text = (input?.value ?? ctx.config.city).trim();
     list.empty();
     if (!text) {
-      status.setText("先输入城市 / 区县名。");
+      status.setText(translateUi("先输入城市 / 区县名。"));
       return;
     }
-    status.setText("查找中…");
+    status.setText(translateUi("查找中…"));
     try {
       const results = await searchWeatherLocations(weatherQuery(ctx.config), text);
       if (results.length === 0) {
-        status.setText("没找到。试试不带“县 / 区”，或换上一级城市名。");
+        status.setText(translateUi("没找到。试试不带“县 / 区”，或换上一级城市名。"));
         return;
       }
-      status.setText("点一个选定：");
+      status.setText(translateUi("点一个选定："));
       for (const item of results) {
         const pill = list.createEl("button", { cls: "hp-pill hp-weather-candidate", attr: { type: "button" } });
         pill.createSpan({ cls: "hp-weather-candidate-name", text: item.name });
@@ -300,7 +301,7 @@ function renderCitySetting(container: HTMLElement, ctx: WidgetSettingsContext<He
         });
       }
     } catch (error) {
-      status.setText(`查找失败：${error instanceof Error ? error.message : String(error)}`);
+      status.setText(translateUi("查找失败：{error}", { error: error instanceof Error ? error.message : String(error) }));
     }
   }
 }

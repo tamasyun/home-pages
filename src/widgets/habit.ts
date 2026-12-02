@@ -1,3 +1,4 @@
+import { translate as translateUi } from "../i18n";
 import { App, Notice, Setting, TFile, setIcon } from "obsidian";
 import { MONTH_LABELS, buildRecentDays, parseIsoDate, toIsoDate, todayIso } from "../utils/date";
 import { findDailyNote, getOrCreateDailyNote } from "../utils/vault";
@@ -16,7 +17,7 @@ export interface HabitConfig extends Record<string, unknown> {
 }
 
 const DEFAULTS: HabitConfig = {
-  habits: ["早起", "运动", "阅读", "复盘"],
+  habits: [translateUi("早起"), translateUi("运动"), translateUi("阅读"), translateUi("复盘")],
   range: "year",
   storage: "plugin",
   checkins: {},
@@ -24,12 +25,12 @@ const DEFAULTS: HabitConfig = {
 };
 
 const RANGE_DAYS: Record<HabitRange, number> = { week: 7, month: 30, year: 371 };
-const RANGE_LABEL: Record<HabitRange, string> = { week: "近 7 天", month: "近 30 天", year: "近一年" };
+const RANGE_LABEL: Record<HabitRange, string> = { week: translateUi("近 7 天"), month: translateUi("近 30 天"), year: translateUi("近一年") };
 
 export const habitWidget: WidgetDefinition<HabitConfig> = {
   kind: "habit",
-  name: "习惯打卡",
-  description: "今日打卡 + GitHub 风格热力图；可存在插件里或写入每日日记。",
+  name: translateUi("习惯打卡"),
+  description: translateUi("今日打卡 + GitHub 风格热力图；可存在插件里或写入每日日记。"),
   icon: "badge-check",
   accent: "#16a34a",
   defaultSize: { w: 6, h: 7 },
@@ -55,7 +56,7 @@ export const habitWidget: WidgetDefinition<HabitConfig> = {
     const days = buildRecentDays(RANGE_DAYS[config.range]);
     const doneByDate = await loadCheckins(ctx.app, config, days);
     if (!ctx.isAlive()) return;
-    ctx.setSubtitle(`${config.storage === "daily" ? "Daily Note" : "本地记录"} · ${RANGE_LABEL[config.range]}`);
+    ctx.setSubtitle(`${config.storage === "daily" ? "Daily Note" : translateUi("本地记录")} · ${RANGE_LABEL[config.range]}`);
 
     const wrap = body.createDiv({ cls: `hp-habit is-range-${config.range}` });
     const toolbar = wrap.createDiv({ cls: "hp-habit-toolbar" });
@@ -65,16 +66,16 @@ export const habitWidget: WidgetDefinition<HabitConfig> = {
       ? habitStreak((iso) => (config.checkins[iso] ?? []).some((habit) => habitSet.has(habit)), today)
       : habitStreak((iso) => (doneByDate.get(iso)?.size ?? 0) > 0, today, days.length);
     if (streak > 0) {
-      const badge = toolbar.createSpan({ cls: "hp-habit-streak", attr: { title: "连续有打卡的天数（今天还没打卡不算中断）" } });
+      const badge = toolbar.createSpan({ cls: "hp-habit-streak", attr: { title: translateUi("连续有打卡的天数（今天还没打卡不算中断）") } });
       setIcon(badge.createSpan({ cls: "hp-habit-streak-icon" }), "flame");
-      badge.createSpan({ text: `连续 ${streak} 天` });
+      badge.createSpan({ text: translateUi("连续 {count} 天", { count: streak }) });
     }
-    const noteButton = toolbar.createEl("button", { cls: "hp-pill", text: "日记", attr: { type: "button", title: "打开今天的日记" } });
+    const noteButton = toolbar.createEl("button", { cls: "hp-pill", text: translateUi("日记"), attr: { type: "button", title: translateUi("打开今天的日记") } });
     noteButton.addEventListener("click", () => void openDaily(ctx, today));
     for (const range of ["week", "month", "year"] as HabitRange[]) {
       const button = toolbar.createEl("button", {
         cls: `hp-pill${config.range === range ? " is-active" : ""}`,
-        text: range === "week" ? "周" : range === "month" ? "月" : "年",
+        text: range === "week" ? translateUi("周") : range === "month" ? translateUi("月") : translateUi("年"),
         attr: { type: "button" }
       });
       button.addEventListener("click", () => {
@@ -84,7 +85,7 @@ export const habitWidget: WidgetDefinition<HabitConfig> = {
     }
 
     const todayRow = wrap.createDiv({ cls: "hp-habit-today" });
-    todayRow.createDiv({ cls: "hp-habit-today-label", text: "今日" });
+    todayRow.createDiv({ cls: "hp-habit-today-label", text: translateUi("今日") });
     const todaySet = doneByDate.get(today) ?? new Set<string>();
     for (const habit of config.habits) {
       const done = todaySet.has(habit);
@@ -100,31 +101,31 @@ export const habitWidget: WidgetDefinition<HabitConfig> = {
   renderSettings(container, ctx) {
     const { config } = ctx;
     addTextareaSetting(container, {
-      name: "习惯列表",
-      desc: "一行一个，最多 12 个。",
+      name: translateUi("习惯列表"),
+      desc: translateUi("一行一个，最多 12 个。"),
       value: config.habits.join("\n"),
       rows: 5,
       onChange: (value) => ctx.update({ habits: toStringList(value, 12) })
     });
-    new Setting(container).setName("默认时间范围")
+    new Setting(container).setName(translateUi("默认时间范围"))
       .addDropdown((dropdown) => dropdown
-        .addOptions({ week: "近 7 天", month: "近 30 天", year: "近一年" })
+        .addOptions({ week: translateUi("近 7 天"), month: translateUi("近 30 天"), year: translateUi("近一年") })
         .setValue(config.range)
         .onChange((value) => ctx.update({ range: value === "week" || value === "month" ? value : "year" })));
-    new Setting(container).setName("数据存储位置")
-      .setDesc("本地记录：保存在插件数据中，零配置。Daily Note：读写当天日记里的打卡任务块（跟随核心“每日笔记”插件的文件夹与日期格式）。")
+    new Setting(container).setName(translateUi("数据存储位置"))
+      .setDesc(translateUi("本地记录：保存在插件数据中，零配置。Daily Note：读写当天日记里的打卡任务块（跟随核心“每日笔记”插件的文件夹与日期格式）。"))
       .addDropdown((dropdown) => dropdown
-        .addOptions({ plugin: "本地记录（插件数据）", daily: "Daily Note（每日日记）" })
+        .addOptions({ plugin: translateUi("本地记录（插件数据）"), daily: translateUi("Daily Note（每日日记）") })
         .setValue(config.storage)
         .onChange((value) => ctx.update({ storage: value === "daily" ? "daily" : "plugin" })));
-    new Setting(container).setName("日记中的打卡标题").setDesc("Daily Note 模式下托管的标题行，标题下的 - [ ] 任务即为习惯。")
+    new Setting(container).setName(translateUi("日记中的打卡标题")).setDesc(translateUi("Daily Note 模式下托管的标题行，标题下的 - [ ] 任务即为习惯。"))
       .addText((text) => text.setValue(config.heading).onChange((value) => ctx.update({ heading: value.trim() || DEFAULTS.heading })));
     const count = Object.values(config.checkins).reduce((sum, list) => sum + list.length, 0);
-    new Setting(container).setName("清空本地打卡记录").setDesc(`当前共 ${count} 条本地记录（不影响日记文件）。`)
-      .addButton((button) => button.setButtonText("清空").setWarning().onClick(() => {
+    new Setting(container).setName(translateUi("清空本地打卡记录")).setDesc(translateUi("当前共 {count} 条本地记录（不影响日记文件）。", { count }))
+      .addButton((button) => button.setButtonText(translateUi("清空")).setWarning().onClick(() => {
         ctx.update({ checkins: {} });
         ctx.refresh();
-        new Notice("本地打卡记录已清空（保存后生效）");
+        new Notice(translateUi("本地打卡记录已清空（保存后生效）"));
       }));
   }
 };
@@ -183,7 +184,7 @@ async function toggleCheckin(
     ctx.rerender();
   } catch (error) {
     console.error("Home Pages: failed to write habit checkin", error);
-    new Notice("写入日记失败，请检查每日笔记设置");
+    new Notice(translateUi("写入日记失败，请检查每日笔记设置"));
   }
 }
 
@@ -193,7 +194,7 @@ async function openDaily(ctx: WidgetContext<HabitConfig>, date: string): Promise
     await ctx.openPath(file.path);
   } catch (error) {
     console.error("Home Pages: failed to open daily note", error);
-    new Notice("打开日记失败");
+    new Notice(translateUi("打开日记失败"));
   }
 }
 
@@ -231,7 +232,7 @@ function renderCalendar(
 
   const cal = wrap.createDiv({ cls: "hp-habit-cal" });
   const dow = cal.createDiv({ cls: "hp-habit-dow" });
-  for (const label of ["日", "一", "二", "三", "四", "五", "六"]) dow.createDiv({ cls: "hp-habit-dow-label", text: label });
+  for (const label of [translateUi("周日"), translateUi("周一"), translateUi("周二"), translateUi("周三"), translateUi("周四"), translateUi("周五"), translateUi("周六")]) dow.createDiv({ cls: "hp-habit-dow-label", text: label });
   const right = cal.createDiv({ cls: "hp-habit-cal-right" });
   const monthRow = right.createDiv({ cls: "hp-habit-month-row" });
   monthRow.style.gridTemplateColumns = `repeat(${weeks}, var(--hp-cell))`;

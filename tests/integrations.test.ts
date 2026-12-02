@@ -764,10 +764,17 @@ testWeatherHelpers();
 testMedia();
 await testOpmlAndFollow();
 await testMediaCachingAndProgress();
-await testDuowei();
 await testDigest();
-await testWechat();
 await testDuoweiInbox();
-await testAnnotations();
+// The upstream stress-vault is external to the repository. Preserve those checks
+// when supplied, but do not require a developer's private Windows path in CI.
+const hasExternalVault = await fs.stat(VAULT).then((stat) => stat.isDirectory(), () => false);
+if (hasExternalVault || process.env.HOME_PAGES_TEST_VAULT) {
+  await testDuowei();
+  await testWechat();
+  await testAnnotations();
+} else {
+  console.log("SKIP external vault integration tests: set HOME_PAGES_TEST_VAULT to run them.");
+}
 console.log(failures === 0 ? "ALL PASSED" : `${failures} FAILED`);
 process.exit(failures === 0 ? 0 : 1);

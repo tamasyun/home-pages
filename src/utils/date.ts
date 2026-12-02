@@ -1,5 +1,6 @@
-export const WEEKDAY_LABELS = ["周日", "周一", "周二", "周三", "周四", "周五", "周六"];
-export const MONTH_LABELS = ["1月", "2月", "3月", "4月", "5月", "6月", "7月", "8月", "9月", "10月", "11月", "12月"];
+import { translate as translateUi } from "../i18n";
+export const WEEKDAY_LABELS = [translateUi("周日"), translateUi("周一"), translateUi("周二"), translateUi("周三"), translateUi("周四"), translateUi("周五"), translateUi("周六")];
+export const MONTH_LABELS = [translateUi("1月"), translateUi("2月"), translateUi("3月"), translateUi("4月"), translateUi("5月"), translateUi("6月"), translateUi("7月"), translateUi("8月"), translateUi("9月"), translateUi("10月"), translateUi("11月"), translateUi("12月")];
 
 export function toIsoDate(date: Date): string {
   return [
@@ -52,19 +53,20 @@ export function dayOfYear(date = new Date()): number {
 }
 
 export function greetingForHour(hour: number): string {
-  if (hour < 5) return "夜深了";
-  if (hour < 9) return "早上好";
-  if (hour < 12) return "上午好";
-  if (hour < 14) return "中午好";
-  if (hour < 18) return "下午好";
-  if (hour < 23) return "晚上好";
-  return "夜深了";
+  if (hour < 5) return translateUi("夜深了");
+  if (hour < 9) return translateUi("早上好");
+  if (hour < 12) return translateUi("上午好");
+  if (hour < 14) return translateUi("中午好");
+  if (hour < 18) return translateUi("下午好");
+  if (hour < 23) return translateUi("晚上好");
+  return translateUi("夜深了");
 }
 
-export function greetingIcon(greeting: string): string {
-  if (greeting.includes("早")) return "sunrise";
-  if (greeting.includes("晚")) return "sunset";
-  if (greeting.includes("夜")) return "moon";
+export function greetingIcon(greeting: string, hour?: number): string {
+  if (hour !== undefined) return hour < 5 || hour >= 23 ? "moon" : hour < 9 ? "sunrise" : hour >= 18 ? "sunset" : "sun";
+  if (greeting === translateUi("早上好")) return "sunrise";
+  if (greeting === translateUi("晚上好") && greeting !== translateUi("夜深了")) return "sunset";
+  if (greeting === translateUi("夜深了")) return "moon";
   return "sun";
 }
 
@@ -79,13 +81,13 @@ export function clockLabel(date: Date): string {
 export function formatRelativeTime(time: number): string {
   const diff = Math.max(0, Date.now() - time);
   const minute = 60_000;
-  if (diff < minute) return "刚刚";
-  if (diff < 60 * minute) return `${Math.round(diff / minute)} 分钟前`;
-  if (diff < 24 * 60 * minute) return `${Math.round(diff / (60 * minute))} 小时前`;
+  if (diff < minute) return translateUi("刚刚");
+  if (diff < 60 * minute) return translateUi("{count} 分钟前", { count: Math.round(diff / minute) });
+  if (diff < 24 * 60 * minute) return translateUi("{count} 小时前", { count: Math.round(diff / (60 * minute)) });
   const days = Math.round(diff / (24 * 60 * minute));
-  if (days < 30) return `${days} 天前`;
+  if (days < 30) return translateUi("{count} 天前", { count: days });
   const date = new Date(time);
-  return `${date.getMonth() + 1}月${date.getDate()}日`;
+  return translateUi("{month}月{day}日", { month: date.getMonth() + 1, day: date.getDate() });
 }
 
 /** 从任意值里提取 YYYY-MM-DD（frontmatter 日期、时间戳、Date、Dataview 日期对象）。 */

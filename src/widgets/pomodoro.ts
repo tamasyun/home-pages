@@ -1,3 +1,4 @@
+import { translate as translateUi } from "../i18n";
 import { Notice, Setting, setIcon } from "obsidian";
 import type HomePagesPlugin from "../main";
 import type { WidgetInstance } from "../types";
@@ -38,7 +39,7 @@ export interface PomodoroConfig extends Record<string, unknown> {
 
 const KIND = "pomodoro";
 const PHASES: PomodoroPhase[] = ["focus", "short", "long"];
-const PHASE_LABEL: Record<PomodoroPhase, string> = { focus: "专注", short: "短休息", long: "长休息" };
+const PHASE_LABEL: Record<PomodoroPhase, string> = { focus: translateUi("专注"), short: translateUi("短休息"), long: translateUi("长休息") };
 const HISTORY_DAYS = 90;
 /** 关着 Obsidian 时已到点超过这么久，再恢复时只结算不自动开始下一段。 */
 const STALE_MS = 60_000;
@@ -250,12 +251,12 @@ async function completePomodoro(plugin: HomePagesPlugin, widgetId: string): Prom
 function announce(config: PomodoroConfig, next: PomodoroSession, completedFocus: boolean, stale: boolean): void {
   const nextMinutes = phaseDurationMs(config, next.phase) / 60_000;
   const text = completedFocus
-    ? `🍅 番茄完成！${next.phase === "long" ? "长" : ""}休息 ${nextMinutes} 分钟${next.state === "running" ? "，已开始计时" : ""}`
-    : `休息结束，${next.state === "running" ? "下一个番茄已开始" : `开始下一个 ${nextMinutes} 分钟的番茄吧`}`;
-  new Notice(stale ? `番茄时钟：上次的${completedFocus ? "专注" : "休息"}已到点。${text}` : text, 8000);
+    ? `🍅 ${translateUi("番茄完成！{break} {minutes} 分钟{started}", { break: next.phase === "long" ? translateUi("长休息") : translateUi("休息"), minutes: nextMinutes, started: next.state === "running" ? translateUi("，已开始计时") : "" })}`
+    : translateUi("休息结束，{next}", { next: next.state === "running" ? translateUi("下一个番茄已开始") : translateUi("开始下一个 {minutes} 分钟的番茄吧", { minutes: nextMinutes }) });
+  new Notice(stale ? translateUi("番茄时钟：上次的{phase}已到点。{text}", { phase: completedFocus ? translateUi("专注") : translateUi("休息"), text }) : text, 8000);
   if (stale) return;
   if (config.sound) playChime();
-  if (config.notify) systemNotification("番茄时钟", text);
+  if (config.notify) systemNotification(translateUi("番茄时钟"), text);
 }
 
 function systemNotification(title: string, body: string): void {
@@ -308,8 +309,8 @@ export function playChime(): void {
 
 export const pomodoroWidget: WidgetDefinition<PomodoroConfig> = {
   kind: KIND,
-  name: "番茄时钟",
-  description: "专注 / 短休息 / 长休息循环计时，到点提示音 + 通知，记录每天完成的番茄数。",
+  name: translateUi("番茄时钟"),
+  description: translateUi("专注 / 短休息 / 长休息循环计时，到点提示音 + 通知，记录每天完成的番茄数。"),
   icon: "timer",
   accent: "#e11d48",
   defaultSize: { w: 4, h: 5 },
@@ -334,7 +335,7 @@ export const pomodoroWidget: WidgetDefinition<PomodoroConfig> = {
       const button = phases.createEl("button", {
         cls: `hp-pill${session.phase === phase ? " is-active" : ""}`,
         text: PHASE_LABEL[phase],
-        attr: { type: "button", title: `${phaseDurationMs(config, phase) / 60_000} 分钟` }
+        attr: { type: "button", title: translateUi("{count} 分钟", { count: phaseDurationMs(config, phase) / 60_000 }) }
       });
       button.addEventListener("click", () => {
         if (session.phase === phase) return;
@@ -355,7 +356,7 @@ export const pomodoroWidget: WidgetDefinition<PomodoroConfig> = {
     const side = main.createDiv({ cls: "hp-pomo-side" });
     const task = side.createEl("input", {
       cls: "hp-pomo-task",
-      attr: { type: "text", placeholder: "这个番茄要做什么？", maxlength: "80", spellcheck: "false", "aria-label": "当前任务" }
+      attr: { type: "text", placeholder: translateUi("这个番茄要做什么？"), maxlength: "80", spellcheck: "false", "aria-label": translateUi("当前任务") }
     });
     task.value = config.task;
     task.addEventListener("change", () => {
@@ -367,13 +368,13 @@ export const pomodoroWidget: WidgetDefinition<PomodoroConfig> = {
     });
 
     const rounds = side.createDiv({ cls: "hp-pomo-rounds" });
-    const dots = rounds.createDiv({ cls: "hp-pomo-dots", attr: { title: `本轮已完成 ${session.round}/${config.roundsBeforeLongBreak} 个番茄` } });
+    const dots = rounds.createDiv({ cls: "hp-pomo-dots", attr: { title: translateUi("本轮已完成 {done}/{total} 个番茄", { done: session.round, total: config.roundsBeforeLongBreak }) } });
     for (let index = 0; index < config.roundsBeforeLongBreak; index += 1) {
       const done = index < session.round;
       const active = !done && index === session.round && session.phase === "focus";
       dots.createSpan({ cls: `hp-pomo-dot${done ? " is-done" : active ? " is-active" : ""}` });
     }
-    rounds.createSpan({ cls: "hp-pomo-count", text: `今日 ${todayCount} · 本周 ${weekCount}` });
+    rounds.createSpan({ cls: "hp-pomo-count", text: translateUi("今日 {today} · 本周 {week}", { today: todayCount, week: weekCount }) });
 
     const controls = side.createDiv({ cls: "hp-pomo-controls" });
     const iconButton = (icon: string, label: string, onClick: () => void): HTMLButtonElement => {
@@ -382,24 +383,24 @@ export const pomodoroWidget: WidgetDefinition<PomodoroConfig> = {
       button.addEventListener("click", onClick);
       return button;
     };
-    iconButton("rotate-ccw", "重置本段", () => commit(ctx, { session: resetSession(config, session) }));
+    iconButton("rotate-ccw", translateUi("重置本段"), () => commit(ctx, { session: resetSession(config, session) }));
     const primary = controls.createEl("button", { cls: "hp-pomo-primary", attr: { type: "button" } });
     const primaryIcon = primary.createSpan({ cls: "hp-pomo-primary-icon" });
     const primaryText = primary.createSpan();
     if (session.state === "running") {
       setIcon(primaryIcon, "pause");
-      primaryText.setText("暂停");
+      primaryText.setText(translateUi("暂停"));
       primary.addEventListener("click", () => commit(ctx, { session: pauseSession(config, session, Date.now()) }));
     } else {
       setIcon(primaryIcon, "play");
-      primaryText.setText(session.state === "paused" ? "继续" : "开始");
+      primaryText.setText(session.state === "paused" ? translateUi("继续") : translateUi("开始"));
       primary.addEventListener("click", () => {
         // 在用户手势里先把 AudioContext 建好，到点时才允许出声。
         if (config.sound) ensureAudio();
         commit(ctx, { session: startSession(config, session, Date.now()) });
       });
     }
-    iconButton("skip-forward", session.phase === "focus" ? "跳过本段（不计数）" : "跳过休息", () => {
+    iconButton("skip-forward", session.phase === "focus" ? translateUi("跳过本段（不计数）") : translateUi("跳过休息"), () => {
       const result = advanceSession(config, session, { count: false, now: Date.now(), allowAutoStart: true });
       commit(ctx, { session: result.session });
     });
@@ -410,9 +411,9 @@ export const pomodoroWidget: WidgetDefinition<PomodoroConfig> = {
       clock.setText(formatClock(left));
       bar.style.strokeDashoffset = String(RING_LENGTH * (1 - (duration > 0 ? left / duration : 0)));
       const label = PHASE_LABEL[session.phase];
-      status.setText(session.state === "paused" ? `${label} · 已暂停` : session.state === "running" ? `${label}中` : label);
-      const position = session.phase === "focus" ? `第 ${Math.min(session.round + 1, config.roundsBeforeLongBreak)}/${config.roundsBeforeLongBreak} 个` : `${label} ${duration / 60_000} 分钟`;
-      ctx.setSubtitle(session.state === "idle" ? `今日 ${todayCount} 🍅` : `${position}${session.state === "paused" ? " · 已暂停" : ""}`);
+      status.setText(session.state === "paused" ? translateUi("{label} · 已暂停", { label }) : session.state === "running" ? translateUi("{label}中", { label }) : label);
+      const position = session.phase === "focus" ? translateUi("第 {current}/{total} 个", { current: Math.min(session.round + 1, config.roundsBeforeLongBreak), total: config.roundsBeforeLongBreak }) : translateUi("{label} {count} 分钟", { label, count: duration / 60_000 });
+      ctx.setSubtitle(session.state === "idle" ? translateUi("今日 {count} 🍅", { count: todayCount }) : `${position}${session.state === "paused" ? translateUi(" · 已暂停") : ""}`);
       // 到点由后台定时器结算；这里只在它迟到时补一脚。
       if (session.state === "running" && left <= 0) syncPomodoroTimer(plugin, widget.id);
     };
@@ -422,32 +423,32 @@ export const pomodoroWidget: WidgetDefinition<PomodoroConfig> = {
 
   renderSettings(container, ctx) {
     const { config } = ctx;
-    addNumberSetting(container, { name: "专注时长（分钟）", value: config.focusMinutes, min: 1, max: 120, onChange: (value) => ctx.update({ focusMinutes: value }) });
-    addNumberSetting(container, { name: "短休息（分钟）", value: config.shortBreakMinutes, min: 1, max: 30, onChange: (value) => ctx.update({ shortBreakMinutes: value }) });
-    addNumberSetting(container, { name: "长休息（分钟）", value: config.longBreakMinutes, min: 1, max: 60, onChange: (value) => ctx.update({ longBreakMinutes: value }) });
+    addNumberSetting(container, { name: translateUi("专注时长（分钟）"), value: config.focusMinutes, min: 1, max: 120, onChange: (value) => ctx.update({ focusMinutes: value }) });
+    addNumberSetting(container, { name: translateUi("短休息（分钟）"), value: config.shortBreakMinutes, min: 1, max: 30, onChange: (value) => ctx.update({ shortBreakMinutes: value }) });
+    addNumberSetting(container, { name: translateUi("长休息（分钟）"), value: config.longBreakMinutes, min: 1, max: 60, onChange: (value) => ctx.update({ longBreakMinutes: value }) });
     addNumberSetting(container, {
-      name: "几个番茄后长休息",
-      desc: "完成这么多个专注段后进入长休息。",
+      name: translateUi("几个番茄后长休息"),
+      desc: translateUi("完成这么多个专注段后进入长休息。"),
       value: config.roundsBeforeLongBreak,
       min: 1,
       max: 12,
       onChange: (value) => ctx.update({ roundsBeforeLongBreak: value })
     });
-    new Setting(container).setName("休息自动开始").setDesc("专注到点后立刻开始计时休息。")
+    new Setting(container).setName(translateUi("休息自动开始")).setDesc(translateUi("专注到点后立刻开始计时休息。"))
       .addToggle((toggle) => toggle.setValue(config.autoStartBreak).onChange((value) => ctx.update({ autoStartBreak: value })));
-    new Setting(container).setName("专注自动开始").setDesc("休息结束后自动开始下一个番茄。")
+    new Setting(container).setName(translateUi("专注自动开始")).setDesc(translateUi("休息结束后自动开始下一个番茄。"))
       .addToggle((toggle) => toggle.setValue(config.autoStartFocus).onChange((value) => ctx.update({ autoStartFocus: value })));
-    new Setting(container).setName("提示音").setDesc("到点时播放一段短提示音。")
-      .addButton((button) => button.setButtonText("试听").onClick(() => playChime()))
+    new Setting(container).setName(translateUi("提示音")).setDesc(translateUi("到点时播放一段短提示音。"))
+      .addButton((button) => button.setButtonText(translateUi("试听")).onClick(() => playChime()))
       .addToggle((toggle) => toggle.setValue(config.sound).onChange((value) => ctx.update({ sound: value })));
-    new Setting(container).setName("系统通知").setDesc("到点时弹出系统通知；Obsidian 内的提示总会显示。")
+    new Setting(container).setName(translateUi("系统通知")).setDesc(translateUi("到点时弹出系统通知；Obsidian 内的提示总会显示。"))
       .addToggle((toggle) => toggle.setValue(config.notify).onChange((value) => ctx.update({ notify: value })));
     const total = Object.values(config.history).reduce((sum, count) => sum + count, 0);
-    new Setting(container).setName("清空番茄记录").setDesc(`已记录 ${total} 个番茄（保留最近 ${HISTORY_DAYS} 天）。`)
-      .addButton((button) => button.setButtonText("清空").setWarning().onClick(() => {
+    new Setting(container).setName(translateUi("清空番茄记录")).setDesc(translateUi("已记录 {total} 个番茄（保留最近 {days} 天）。", { total, days: HISTORY_DAYS }))
+      .addButton((button) => button.setButtonText(translateUi("清空")).setWarning().onClick(() => {
         ctx.update({ history: {} });
         ctx.refresh();
-        new Notice("番茄记录已清空（保存后生效）");
+        new Notice(translateUi("番茄记录已清空（保存后生效）"));
       }));
   }
 };

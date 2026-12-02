@@ -1,3 +1,4 @@
+import { translate as t } from "../i18n";
 import { requestUrl } from "obsidian";
 
 /**
@@ -79,7 +80,7 @@ export async function searchWeatherLocations(query: WeatherQuery, text: string):
   if (query.source === "qweather") return qweatherLookup(query, name, hint);
   if (query.source === "openmeteo") {
     const coords = parseCoords(name);
-    if (coords) return [{ id: coordsId(coords), name, detail: "坐标" }];
+    if (coords) return [{ id: coordsId(coords), name, detail: t("坐标") }];
     return (await openMeteoSearch(name, hint)).map((item) => ({ id: coordsId(item), name: item.name, detail: item.detail }));
   }
   return cmaSearch(name, hint);
@@ -337,18 +338,18 @@ async function fetchOpenMeteo(query: WeatherQuery): Promise<WeatherInfo | undefi
 
 /** WMO weather_code → 图标 + 中文描述。 */
 export function wmoInfo(code: number, isDay = true): { icon: string; text: string } {
-  if (code === 0) return { icon: isDay ? "sun" : "moon", text: "晴" };
-  if (code === 1) return { icon: isDay ? "sun" : "moon", text: "晴间多云" };
-  if (code === 2) return { icon: isDay ? "cloud-sun" : "cloud-moon", text: "多云" };
-  if (code === 3) return { icon: "cloud", text: "阴" };
-  if (code === 45 || code === 48) return { icon: "cloud-fog", text: "雾" };
-  if (code >= 51 && code <= 57) return { icon: "cloud-drizzle", text: "毛毛雨" };
-  if (code >= 61 && code <= 67) return { icon: "cloud-rain", text: "雨" };
-  if (code >= 71 && code <= 77) return { icon: "cloud-snow", text: "雪" };
-  if (code >= 80 && code <= 82) return { icon: "cloud-rain-wind", text: "阵雨" };
-  if (code === 85 || code === 86) return { icon: "cloud-snow", text: "阵雪" };
-  if (code >= 95) return { icon: "cloud-lightning", text: "雷雨" };
-  return { icon: "cloud", text: "未知" };
+  if (code === 0) return { icon: isDay ? "sun" : "moon", text: t("晴") };
+  if (code === 1) return { icon: isDay ? "sun" : "moon", text: t("晴间多云") };
+  if (code === 2) return { icon: isDay ? "cloud-sun" : "cloud-moon", text: t("多云") };
+  if (code === 3) return { icon: "cloud", text: t("阴") };
+  if (code === 45 || code === 48) return { icon: "cloud-fog", text: t("雾") };
+  if (code >= 51 && code <= 57) return { icon: "cloud-drizzle", text: t("毛毛雨") };
+  if (code >= 61 && code <= 67) return { icon: "cloud-rain", text: t("雨") };
+  if (code >= 71 && code <= 77) return { icon: "cloud-snow", text: t("雪") };
+  if (code >= 80 && code <= 82) return { icon: "cloud-rain-wind", text: t("阵雨") };
+  if (code === 85 || code === 86) return { icon: "cloud-snow", text: t("阵雪") };
+  if (code >= 95) return { icon: "cloud-lightning", text: t("雷雨") };
+  return { icon: "cloud", text: t("未知") };
 }
 
 // ---- 和风天气 --------------------------------------------------------------------
@@ -363,7 +364,7 @@ function qweatherHeaders(query: WeatherQuery): Record<string, string> {
 
 async function qweatherLookup(query: WeatherQuery, name: string, hint: string): Promise<WeatherLocation[]> {
   const host = normalizeHost(query.qweatherHost);
-  if (!host || !query.qweatherKey.trim()) throw new Error("和风天气需要填写 API Host 和 Key");
+  if (!host || !query.qweatherKey.trim()) throw new Error(t("和风天气需要填写 API Host 和 Key"));
   const adm = hint ? `&adm=${encodeURIComponent(hint)}` : "";
   const response = await requestUrl({ url: `https://${host}/geo/v2/city/lookup?location=${encodeURIComponent(name)}&number=10${adm}`, headers: qweatherHeaders(query) });
   const json = response.json as { code?: string; location?: Array<{ id?: string; name?: string; adm1?: string; adm2?: string; country?: string }> };

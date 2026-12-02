@@ -1,3 +1,4 @@
+import { translate as t } from "../i18n";
 import { App, Modal, Setting, setIcon } from "obsidian";
 import type HomePagesPlugin from "../main";
 import type { WidgetInstance, WidgetKind } from "../types";
@@ -27,14 +28,14 @@ export class WidgetSettingsModal extends Modal {
   onOpen(): void {
     const definition = getWidgetDefinition(this.draft.kind);
     this.modalEl.addClass("hp-modal");
-    this.titleEl.setText(`配置组件 · ${definition?.name ?? this.draft.kind}`);
+    this.titleEl.setText(t("配置组件 · {name}", { name: definition?.name ?? this.draft.kind }));
     this.bodyEl = this.contentEl.createDiv({ cls: "hp-modal-body" });
     this.renderBody();
 
     const footer = this.contentEl.createDiv({ cls: "hp-modal-footer" });
     new Setting(footer)
-      .addButton((button) => button.setButtonText("取消").onClick(() => this.close()))
-      .addButton((button) => button.setButtonText("保存").setCta().onClick(async () => {
+      .addButton((button) => button.setButtonText(t("取消")).onClick(() => this.close()))
+      .addButton((button) => button.setButtonText(t("保存")).setCta().onClick(async () => {
         const definition = getWidgetDefinition(this.draft.kind);
         const normalized = definition?.normalizeConfig ? definition.normalizeConfig(this.draftConfig) : this.draftConfig;
         await this.onSave({ ...this.draft, config: { ...normalized } });
@@ -47,21 +48,21 @@ export class WidgetSettingsModal extends Modal {
     container.empty();
     const definition = getWidgetDefinition(this.draft.kind);
 
-    new Setting(container).setName("标题").setDesc("留空使用默认标题。")
+    new Setting(container).setName(t("标题")).setDesc(t("留空使用默认标题。"))
       .addText((text) => text.setPlaceholder(definition?.name ?? "").setValue(this.draft.title ?? "").onChange((value) => {
         this.draft.title = value.trim() || undefined;
       }));
-    new Setting(container).setName("宽度（列）").setDesc(`网格共 ${MAX_COLUMNS} 列。`)
+    new Setting(container).setName(t("宽度（列）")).setDesc(t("网格共 {count} 列。", { count: MAX_COLUMNS }))
       .addSlider((slider) => slider.setLimits(1, MAX_COLUMNS, 1).setValue(this.draft.w).setDynamicTooltip().onChange((value) => {
         this.draft.w = value;
       }));
-    new Setting(container).setName("高度（行）").setDesc("行高可在插件设置中调整。")
+    new Setting(container).setName(t("高度（行）")).setDesc(t("行高可在插件设置中调整。"))
       .addSlider((slider) => slider.setLimits(1, MAX_ROWS, 1).setValue(this.draft.h).setDynamicTooltip().onChange((value) => {
         this.draft.h = value;
       }));
 
     if (!definition) return;
-    container.createEl("h3", { cls: "hp-modal-section", text: "组件设置" });
+    container.createEl("h3", { cls: "hp-modal-section", text: t("组件设置") });
     const ctx: WidgetSettingsContext<Record<string, unknown>> = {
       app: this.app,
       plugin: this.plugin,
@@ -92,15 +93,15 @@ export class AddWidgetModal extends Modal {
 
   onOpen(): void {
     this.modalEl.addClass("hp-modal");
-    this.titleEl.setText("添加组件");
+    this.titleEl.setText(t("添加组件"));
 
     if (this.onPaste) {
       const topBar = this.contentEl.createDiv({ cls: "hp-add-topbar" });
-      topBar.createDiv({ cls: "hp-add-topbar-text", text: "想使用自定义代码或脚本卡片？" });
+      topBar.createDiv({ cls: "hp-add-topbar-text", text: t("想使用自定义代码或脚本卡片？") });
 
       const pasteBtn = topBar.createEl("button", {
         cls: "mod-cta",
-        text: "📋 粘贴代码新建组件"
+        text: t("📋 粘贴代码新建组件")
       });
       pasteBtn.addEventListener("click", () => {
         this.close();
@@ -114,8 +115,8 @@ export class AddWidgetModal extends Modal {
       const pasteCard = grid.createDiv({ cls: "hp-add-card hp-add-card-paste" });
       setIcon(pasteCard.createDiv({ cls: "hp-add-icon" }), "code-xml");
       const ptext = pasteCard.createDiv({ cls: "hp-add-text" });
-      ptext.createDiv({ cls: "hp-add-name", text: "＋ 粘贴代码新建组件" });
-      ptext.createDiv({ cls: "hp-add-desc", text: "直接粘贴一段 JavaScript 脚本创建并加入当前首页" });
+      ptext.createDiv({ cls: "hp-add-name", text: t("＋ 粘贴代码新建组件") });
+      ptext.createDiv({ cls: "hp-add-desc", text: t("直接粘贴一段 JavaScript 脚本创建并加入当前首页") });
       pasteCard.addEventListener("click", () => {
         this.close();
         this.onPaste?.();
@@ -131,14 +132,14 @@ export class AddWidgetModal extends Modal {
       const nameRow = text.createDiv({ cls: "hp-add-name-row" });
       nameRow.createDiv({ cls: "hp-add-name", text: definition.name });
       if (isCustom) {
-        nameRow.createSpan({ cls: "hp-add-card-custom-tag", text: "自定义" });
+        nameRow.createSpan({ cls: "hp-add-card-custom-tag", text: t("自定义") });
       }
       text.createDiv({ cls: "hp-add-desc", text: definition.description });
 
       if (isCustom && this.plugin) {
         const delBtn = card.createEl("button", {
           cls: "hp-add-card-del",
-          attr: { type: "button", "aria-label": "删除自定义组件", title: "删除自定义组件" }
+          attr: { type: "button", "aria-label": t("删除自定义组件"), title: t("删除自定义组件") }
         });
         setIcon(delBtn, "trash-2");
         delBtn.addEventListener("click", (event) => {
@@ -174,9 +175,9 @@ export class ConfirmModal extends Modal {
     this.titleEl.setText(this.options.title);
     this.contentEl.createEl("p", { text: this.options.message });
     new Setting(this.contentEl)
-      .addButton((button) => button.setButtonText("取消").onClick(() => this.close()))
+      .addButton((button) => button.setButtonText(t("取消")).onClick(() => this.close()))
       .addButton((button) => {
-        button.setButtonText(this.options.confirmText ?? "确定").onClick(async () => {
+        button.setButtonText(this.options.confirmText ?? t("确定")).onClick(async () => {
           await this.onConfirm();
           this.close();
         });
@@ -219,8 +220,8 @@ export class PromptModal extends Modal {
       });
     });
     new Setting(this.contentEl)
-      .addButton((button) => button.setButtonText("取消").onClick(() => this.close()))
-      .addButton((button) => button.setButtonText(this.options.confirmText ?? "确定").setCta().onClick(() => void this.submit()));
+      .addButton((button) => button.setButtonText(t("取消")).onClick(() => this.close()))
+      .addButton((button) => button.setButtonText(this.options.confirmText ?? t("确定")).setCta().onClick(() => void this.submit()));
     window.setTimeout(() => inputEl?.focus(), 0);
   }
 

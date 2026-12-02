@@ -1,3 +1,4 @@
+import { translate as translateUi } from "../i18n";
 import { App, TFile } from "obsidian";
 import { todayIso } from "../utils/date";
 import { isExcluded, isInScope } from "../utils/vault";
@@ -8,11 +9,11 @@ import { formatValue, loadDoc, type DuoweiDoc, type DuoweiField, type DuoweiReco
 export type DigestSection = "today" | "overdue" | "upcoming" | "active" | "recent";
 
 export const SECTION_META: Record<DigestSection, { label: string; icon: string; tone: string }> = {
-  today: { label: "今天", icon: "calendar-check", tone: "#2563eb" },
-  overdue: { label: "已逾期", icon: "alarm-clock-off", tone: "#dc2626" },
-  upcoming: { label: "即将到期", icon: "calendar-clock", tone: "#d97706" },
-  active: { label: "进行中", icon: "loader", tone: "#7c3aed" },
-  recent: { label: "最近更新", icon: "history", tone: "#0d9488" }
+  today: { label: translateUi("今天"), icon: "calendar-check", tone: "#2563eb" },
+  overdue: { label: translateUi("已逾期"), icon: "alarm-clock-off", tone: "#dc2626" },
+  upcoming: { label: translateUi("即将到期"), icon: "calendar-clock", tone: "#d97706" },
+  active: { label: translateUi("进行中"), icon: "loader", tone: "#7c3aed" },
+  recent: { label: translateUi("最近更新"), icon: "history", tone: "#0d9488" }
 };
 
 export interface DigestOptions {
@@ -111,7 +112,7 @@ function recordTitle(doc: DuoweiDoc, record: DuoweiRecord): string {
     ?? doc.fields[0];
   if (!field) return record.id;
   const text = formatValue(field, record.values[field.id]).map((chip) => chip.text).join(" ").trim();
-  return text || "（无标题）";
+  return text || translateUi("（无标题）");
 }
 
 function recordStatus(doc: DuoweiDoc, record: DuoweiRecord): { field: DuoweiField; text: string; color?: string } | null {

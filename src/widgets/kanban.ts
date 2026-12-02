@@ -1,3 +1,4 @@
+import { translate as translateUi } from "../i18n";
 import { App, Menu, Notice, Setting, TFile, TFolder, normalizePath, setIcon } from "obsidian";
 import { todayIso } from "../utils/date";
 import { ensureFolder } from "../utils/vault";
@@ -30,9 +31,9 @@ export interface TaskRecord {
 const DEFAULTS: KanbanConfig = {
   source: "首页待办.md",
   limit: 60,
-  todoTitle: "待办",
-  doingTitle: "进行中",
-  doneTitle: "已完成",
+  todoTitle: translateUi("待办"),
+  doingTitle: translateUi("进行中"),
+  doneTitle: translateUi("已完成"),
   inboxName: "待办收集箱.md",
   hideDone: false
 };
@@ -42,8 +43,8 @@ const DRAG_MIME = "application/x-home-pages-task";
 
 export const kanbanWidget: WidgetDefinition<KanbanConfig> = {
   kind: "kanban",
-  name: "任务看板",
-  description: "把笔记里的 - [ ] 待办按 [ ] / [/] / [x] 分成三列，拖拽改状态、回车新增。",
+  name: translateUi("任务看板"),
+  description: translateUi("把笔记里的 - [ ] 待办按 [ ] / [/] / [x] 分成三列，拖拽改状态、回车新增。"),
   icon: "columns-3",
   accent: "#2563eb",
   defaultSize: { w: 6, h: 7 },
@@ -62,12 +63,12 @@ export const kanbanWidget: WidgetDefinition<KanbanConfig> = {
     if (!ctx.isAlive()) return;
     ctx.setSubtitle(label);
     const sourceFile = config.source.trim() ? app.vault.getAbstractFileByPath(normalizePath(config.source.trim())) : null;
-    if (sourceFile instanceof TFile) ctx.addHeaderAction("external-link", `打开 ${sourceFile.basename}`, (event) => void ctx.openPath(sourceFile.path, { event }));
+    if (sourceFile instanceof TFile) ctx.addHeaderAction("external-link", translateUi("打开 {name}", { name: sourceFile.basename }), (event) => void ctx.openPath(sourceFile.path, { event }));
 
     const allColumns: Array<{ id: TaskStatus; title: string }> = [
-      { id: "todo", title: config.todoTitle || "待办" },
-      { id: "doing", title: config.doingTitle || "进行中" },
-      { id: "done", title: config.doneTitle || "已完成" }
+      { id: "todo", title: config.todoTitle || translateUi("待办") },
+      { id: "doing", title: config.doingTitle || translateUi("进行中") },
+      { id: "done", title: config.doneTitle || translateUi("已完成") }
     ];
     const columns = allColumns.filter((column) => !(config.hideDone && column.id === "done"));
 
@@ -82,9 +83,9 @@ export const kanbanWidget: WidgetDefinition<KanbanConfig> = {
       const list = columnEl.createDiv({ cls: "hp-kanban-list" });
       bindDropTarget(list, ctx, column.id);
       for (const record of items) renderCard(list, ctx, record, column.id);
-      if (items.length === 0) list.createDiv({ cls: "hp-kanban-empty", text: "添加或拖入待办" });
+      if (items.length === 0) list.createDiv({ cls: "hp-kanban-empty", text: translateUi("添加或拖入待办") });
       const addRow = columnEl.createDiv({ cls: "hp-kanban-add" });
-      const addButton = addRow.createDiv({ cls: "hp-kanban-add-btn", text: "＋ 添加待办" });
+      const addButton = addRow.createDiv({ cls: "hp-kanban-add-btn", text: translateUi("＋ 添加待办") });
       addButton.addEventListener("click", () => beginAdd(ctx, column.id, addRow));
     }
   },
@@ -92,21 +93,21 @@ export const kanbanWidget: WidgetDefinition<KanbanConfig> = {
   renderSettings(container, ctx) {
     const { config } = ctx;
     addPathSetting(container, ctx.app, {
-      name: "待办来源",
-      desc: "一个笔记文件，或一个文件夹（扫描其中所有笔记的 - [ ] 任务）。留空为全库。",
+      name: translateUi("待办来源"),
+      desc: translateUi("一个笔记文件，或一个文件夹（扫描其中所有笔记的 - [ ] 任务）。留空为全库。"),
       value: config.source,
       suggest: { files: true, folders: true, extensions: ["md"] },
       onChange: (value) => ctx.update({ source: value })
     });
-    new Setting(container).setName("新增待办写入的文件").setDesc("来源是文件夹或全库时，新待办会追加到该文件（自动创建）。")
+    new Setting(container).setName(translateUi("新增待办写入的文件")).setDesc(translateUi("来源是文件夹或全库时，新待办会追加到该文件（自动创建）。"))
       .addText((text) => text.setValue(config.inboxName).onChange((value) => ctx.update({ inboxName: value.trim() })));
-    addNumberSetting(container, { name: "最多显示条数", value: config.limit, min: 10, max: 500, step: 10, onChange: (value) => ctx.update({ limit: value }) });
-    new Setting(container).setName("隐藏“已完成”列")
+    addNumberSetting(container, { name: translateUi("最多显示条数"), value: config.limit, min: 10, max: 500, step: 10, onChange: (value) => ctx.update({ limit: value }) });
+    new Setting(container).setName(translateUi("隐藏“已完成”列"))
       .addToggle((toggle) => toggle.setValue(config.hideDone).onChange((value) => ctx.update({ hideDone: value })));
-    addSectionHeading(container, "列标题");
-    new Setting(container).setName("待办列").addText((text) => text.setValue(config.todoTitle).onChange((value) => ctx.update({ todoTitle: value })));
-    new Setting(container).setName("进行中列").addText((text) => text.setValue(config.doingTitle).onChange((value) => ctx.update({ doingTitle: value })));
-    new Setting(container).setName("已完成列").addText((text) => text.setValue(config.doneTitle).onChange((value) => ctx.update({ doneTitle: value })));
+    addSectionHeading(container, translateUi("列标题"));
+    new Setting(container).setName(translateUi("待办列")).addText((text) => text.setValue(config.todoTitle).onChange((value) => ctx.update({ todoTitle: value })));
+    new Setting(container).setName(translateUi("进行中列")).addText((text) => text.setValue(config.doingTitle).onChange((value) => ctx.update({ doingTitle: value })));
+    new Setting(container).setName(translateUi("已完成列")).addText((text) => text.setValue(config.doneTitle).onChange((value) => ctx.update({ doneTitle: value })));
   }
 };
 
@@ -114,13 +115,13 @@ export const kanbanWidget: WidgetDefinition<KanbanConfig> = {
 
 function resolveFiles(app: App, source: string): { files: TFile[]; label: string } {
   const path = source.trim().replace(/\/+$/g, "");
-  if (!path) return { files: app.vault.getMarkdownFiles(), label: "全库" };
+  if (!path) return { files: app.vault.getMarkdownFiles(), label: translateUi("全库") };
   const target = app.vault.getAbstractFileByPath(normalizePath(path));
   if (target instanceof TFile) return { files: [target], label: target.basename };
   if (target instanceof TFolder) {
     return { files: app.vault.getMarkdownFiles().filter((file) => file.path.startsWith(`${target.path}/`)), label: `${target.path}/` };
   }
-  return { files: [], label: `${path}（尚未创建）` };
+  return { files: [], label: translateUi("{path}（尚未创建）", { path }) };
 }
 
 async function loadTasks(app: App, config: KanbanConfig): Promise<{ records: TaskRecord[]; label: string }> {
@@ -154,7 +155,7 @@ async function loadTasks(app: App, config: KanbanConfig): Promise<{ records: Tas
     if (b.date) return 1;
     return 0;
   });
-  return { records: records.slice(0, config.limit), label: `${label} · ${records.length} 条` };
+  return { records: records.slice(0, config.limit), label: translateUi("{label} · {count} 条", { label, count: records.length }) };
 }
 
 /** 解析 Tasks 插件 emoji / Dataview inline / 纯 ISO 日期，并从标题中剥掉。 */
@@ -190,11 +191,11 @@ function statusChar(status: TaskStatus): string {
 export function rewriteTaskLine(content: string, update: { line: number; expected: string; status?: TaskStatus; text?: string }): string {
   const newline = content.includes("\r\n") ? "\r\n" : "\n";
   const lines = content.split(/\r?\n/g);
-  if (update.line < 0 || update.line >= lines.length) throw new Error("任务行已不存在");
+  if (update.line < 0 || update.line >= lines.length) throw new Error(translateUi("任务行已不存在"));
   const current = lines[update.line];
-  if (current !== update.expected) throw new Error("文件已被修改，请刷新后重试");
+  if (current !== update.expected) throw new Error(translateUi("文件已被修改，请刷新后重试"));
   const match = current.match(TASK_RE);
-  if (!match) throw new Error("该行已不是任务");
+  if (!match) throw new Error(translateUi("该行已不是任务"));
   if (update.status !== undefined) lines[update.line] = `${match[1]}${statusChar(update.status)}${match[3]}${match[4]}`;
   else if (update.text !== undefined) lines[update.line] = `${match[1]}${match[2]}${match[3]}${update.text}`;
   return lines.join(newline);
@@ -203,7 +204,7 @@ export function rewriteTaskLine(content: string, update: { line: number; expecte
 async function updateTask(ctx: WidgetContext<KanbanConfig>, record: TaskRecord, patch: { status?: TaskStatus; text?: string }): Promise<void> {
   const file = ctx.app.vault.getAbstractFileByPath(record.path);
   if (!(file instanceof TFile)) {
-    new Notice("任务所在文件不存在");
+    new Notice(translateUi("任务所在文件不存在"));
     ctx.rerender();
     return;
   }
@@ -211,7 +212,7 @@ async function updateTask(ctx: WidgetContext<KanbanConfig>, record: TaskRecord, 
     await ctx.app.vault.process(file, (content) => rewriteTaskLine(content, { line: record.line, expected: record.raw, ...patch }));
   } catch (error) {
     console.error("Home Pages: failed to update task", error);
-    new Notice(error instanceof Error ? error.message : "更新任务失败");
+    new Notice(error instanceof Error ? error.message : translateUi("更新任务失败"));
   }
   ctx.rerender();
 }
@@ -224,14 +225,14 @@ async function deleteTask(ctx: WidgetContext<KanbanConfig>, record: TaskRecord):
     await ctx.app.vault.process(file, (content) => {
       const newline = content.includes("\r\n") ? "\r\n" : "\n";
       const lines = content.split(/\r?\n/g);
-      if (lines[record.line] !== record.raw) throw new Error("文件已被修改，请刷新后重试");
+      if (lines[record.line] !== record.raw) throw new Error(translateUi("文件已被修改，请刷新后重试"));
       lines.splice(record.line, 1);
       return lines.join(newline);
     });
-    new Notice("已删除任务行");
+    new Notice(translateUi("已删除任务行"));
   } catch (error) {
     console.error("Home Pages: failed to delete task", error);
-    new Notice(error instanceof Error ? error.message : "删除任务失败");
+    new Notice(error instanceof Error ? error.message : translateUi("删除任务失败"));
   }
   ctx.rerender();
 }
@@ -261,7 +262,7 @@ async function addTask(ctx: WidgetContext<KanbanConfig>, status: TaskStatus, tex
     });
   } catch (error) {
     console.error("Home Pages: failed to add task", error);
-    new Notice("添加待办失败");
+    new Notice(translateUi("添加待办失败"));
   }
   ctx.rerender();
 }
@@ -270,21 +271,21 @@ async function addTask(ctx: WidgetContext<KanbanConfig>, status: TaskStatus, tex
 
 function renderCard(list: HTMLElement, ctx: WidgetContext<KanbanConfig>, record: TaskRecord, columnId: TaskStatus): void {
   const card = list.createDiv({ cls: "hp-kanban-card", attr: { draggable: "true" } });
-  const check = card.createEl("button", { cls: `hp-kanban-check${columnId === "done" ? " is-done" : ""}`, attr: { type: "button", "aria-label": "切换完成" } });
+  const check = card.createEl("button", { cls: `hp-kanban-check${columnId === "done" ? " is-done" : ""}`, attr: { type: "button", "aria-label": translateUi("切换完成") } });
   setIcon(check, columnId === "done" ? "check-circle-2" : "circle");
   check.addEventListener("click", (event) => {
     event.stopPropagation();
     void updateTask(ctx, record, { status: columnId === "done" ? "todo" : "done" });
   });
   const content = card.createDiv({ cls: "hp-kanban-content" });
-  const title = content.createDiv({ cls: "hp-kanban-title", text: record.title, attr: { title: "双击编辑" } });
+  const title = content.createDiv({ cls: "hp-kanban-title", text: record.title, attr: { title: translateUi("双击编辑") } });
   if (record.date) {
     const today = todayIso();
     const overdue = columnId !== "done" && record.date < today;
     const isToday = columnId !== "done" && record.date === today;
     content.createDiv({
       cls: `hp-kanban-meta${overdue ? " is-overdue" : isToday ? " is-today" : ""}`,
-      text: overdue ? `逾期 · ${record.date}` : isToday ? `今天 · ${record.date}` : record.date
+      text: overdue ? translateUi("逾期 · {date}", { date: record.date }) : isToday ? translateUi("今天 · {date}", { date: record.date }) : record.date
     });
   } else if (!ctx.config.source.trim() || ctx.app.vault.getAbstractFileByPath(ctx.config.source.trim()) instanceof TFolder) {
     content.createDiv({ cls: "hp-kanban-meta", text: record.path.replace(/\.md$/i, "") });
@@ -293,7 +294,7 @@ function renderCard(list: HTMLElement, ctx: WidgetContext<KanbanConfig>, record:
     event.preventDefault();
     beginEdit(ctx, record, title);
   });
-  const open = card.createEl("button", { cls: "hp-kanban-open clickable-icon", attr: { type: "button", "aria-label": "打开笔记" } });
+  const open = card.createEl("button", { cls: "hp-kanban-open clickable-icon", attr: { type: "button", "aria-label": translateUi("打开笔记") } });
   setIcon(open, "external-link");
   open.addEventListener("click", (event) => {
     event.stopPropagation();
@@ -306,18 +307,18 @@ function renderCard(list: HTMLElement, ctx: WidgetContext<KanbanConfig>, record:
     event.stopPropagation();
     const menu = new Menu();
     const targets: Array<[TaskStatus, string]> = [
-      ["todo", ctx.config.todoTitle || "待办"],
-      ["doing", ctx.config.doingTitle || "进行中"],
-      ["done", ctx.config.doneTitle || "已完成"]
+      ["todo", ctx.config.todoTitle || translateUi("待办")],
+      ["doing", ctx.config.doingTitle || translateUi("进行中")],
+      ["done", ctx.config.doneTitle || translateUi("已完成")]
     ];
     for (const [status, label] of targets) {
       if (status === columnId) continue;
-      menu.addItem((item) => item.setTitle(`移到「${label}」`).setIcon("arrow-right").onClick(() => void updateTask(ctx, record, { status })));
+      menu.addItem((item) => item.setTitle(translateUi("移到「{label}」", { label })).setIcon("arrow-right").onClick(() => void updateTask(ctx, record, { status })));
     }
     menu.addSeparator();
-    menu.addItem((item) => item.setTitle("编辑文字").setIcon("pencil").onClick(() => beginEdit(ctx, record, title)));
-    menu.addItem((item) => item.setTitle("打开笔记").setIcon("external-link").onClick(() => void ctx.openPath(record.path, { line: record.line })));
-    menu.addItem((item) => item.setTitle("删除任务行").setIcon("trash-2").onClick(() => void deleteTask(ctx, record)));
+    menu.addItem((item) => item.setTitle(translateUi("编辑文字")).setIcon("pencil").onClick(() => beginEdit(ctx, record, title)));
+    menu.addItem((item) => item.setTitle(translateUi("打开笔记")).setIcon("external-link").onClick(() => void ctx.openPath(record.path, { line: record.line })));
+    menu.addItem((item) => item.setTitle(translateUi("删除任务行")).setIcon("trash-2").onClick(() => void deleteTask(ctx, record)));
     menu.showAtMouseEvent(event);
   });
   card.addEventListener("dragstart", (event) => {
@@ -360,7 +361,7 @@ function bindDropTarget(list: HTMLElement, ctx: WidgetContext<KanbanConfig>, sta
 
 function beginAdd(ctx: WidgetContext<KanbanConfig>, status: TaskStatus, addRow: HTMLElement): void {
   addRow.empty();
-  const input = addRow.createEl("input", { cls: "hp-kanban-input", attr: { type: "text", placeholder: "新待办，回车添加" } });
+  const input = addRow.createEl("input", { cls: "hp-kanban-input", attr: { type: "text", placeholder: translateUi("新待办，回车添加") } });
   input.focus();
   let finished = false;
   const finish = (save: boolean): void => {

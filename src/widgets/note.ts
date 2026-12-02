@@ -1,3 +1,4 @@
+import { translate as t } from "../i18n";
 import { Component, Keymap, MarkdownRenderer, Setting, TFile } from "obsidian";
 import { stripFrontmatter } from "../utils/vault";
 import { addPathSetting } from "../ui/settingHelpers";
@@ -14,8 +15,8 @@ const DEFAULTS: NoteConfig = { path: "", hideFrontmatter: true, heading: "" };
 
 export const noteWidget: WidgetDefinition<NoteConfig> = {
   kind: "note",
-  name: "笔记嵌入",
-  description: "把任意笔记（或其中某个标题下的内容）渲染在首页上，Dataview 等也能用。",
+  name: t("笔记嵌入"),
+  description: t("把任意笔记（或其中某个标题下的内容）渲染在首页上，Dataview 等也能用。"),
   icon: "file-text",
   accent: "#64748b",
   defaultSize: { w: 6, h: 6 },
@@ -28,7 +29,7 @@ export const noteWidget: WidgetDefinition<NoteConfig> = {
     const file = path ? app.vault.getAbstractFileByPath(path) : null;
     if (!(file instanceof TFile)) {
       ctx.setSubtitle("");
-      body.createDiv({ cls: "hp-empty", text: path ? `笔记不存在：${path}` : "点击右上角齿轮选择要嵌入的笔记" });
+      body.createDiv({ cls: "hp-empty", text: path ? t("笔记不存在：{path}", { path }) : t("点击右上角齿轮选择要嵌入的笔记") });
       return;
     }
     ctx.setSubtitle(file.basename);
@@ -36,7 +37,7 @@ export const noteWidget: WidgetDefinition<NoteConfig> = {
     try {
       source = await app.vault.cachedRead(file);
     } catch {
-      body.createDiv({ cls: "hp-empty", text: "读取失败" });
+      body.createDiv({ cls: "hp-empty", text: t("读取失败") });
       return;
     }
     if (!ctx.isAlive()) return;
@@ -57,21 +58,21 @@ export const noteWidget: WidgetDefinition<NoteConfig> = {
       const href = link.dataset.href ?? link.getAttribute("href") ?? "";
       if (href) void app.workspace.openLinkText(href, file.path, Keymap.isModEvent(event));
     });
-    const openButton = body.createDiv({ cls: "hp-note-open", text: "打开笔记 ↗" });
+    const openButton = body.createDiv({ cls: "hp-note-open", text: t("打开笔记 ↗") });
     openButton.addEventListener("click", (event) => void ctx.openPath(file.path, { event }));
   },
 
   renderSettings(container, ctx) {
     const { config } = ctx;
     addPathSetting(container, ctx.app, {
-      name: "笔记路径",
+      name: t("笔记路径"),
       value: config.path,
       suggest: { files: true, extensions: ["md"] },
       onChange: (value) => ctx.update({ path: value })
     });
-    new Setting(container).setName("只显示某个标题下的内容").setDesc("填写标题文字（不含 #），留空渲染整篇。")
+    new Setting(container).setName(t("只显示某个标题下的内容")).setDesc(t("填写标题文字（不含 #），留空渲染整篇。"))
       .addText((text) => text.setValue(config.heading).onChange((value) => ctx.update({ heading: value })));
-    new Setting(container).setName("隐藏 frontmatter")
+    new Setting(container).setName(t("隐藏 frontmatter"))
       .addToggle((toggle) => toggle.setValue(config.hideFrontmatter).onChange((value) => ctx.update({ hideFrontmatter: value })));
   }
 };

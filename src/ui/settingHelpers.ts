@@ -1,3 +1,4 @@
+import { translate as t } from "../i18n";
 import { App, Setting, setIcon } from "obsidian";
 import { PathSuggest, PathSuggestOptions } from "./PathSuggest";
 
@@ -89,7 +90,7 @@ export function addIconSetting(
   options: { name: string; desc?: string; value: string; onChange: (value: string) => void }
 ): Setting {
   const setting = new Setting(container).setName(options.name);
-  setting.setDesc(options.desc ?? "lucide 图标名，例如 file-text / folder / star / calendar");
+  setting.setDesc(options.desc ?? t("lucide 图标名，例如 file-text / folder / star / calendar"));
   const preview = setting.controlEl.createSpan({ cls: "hp-icon-preview" });
   const paint = (name: string): void => {
     preview.empty();
